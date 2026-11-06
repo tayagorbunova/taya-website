@@ -1,0 +1,508 @@
+.dr-page {
+  --dr-bg: #e9e8e5;
+  --dr-paper: #f5f3ee;
+  --dr-ink: #1d1d1f;
+  --dr-muted: #6e6e73;
+  --dr-line: #56699c;
+  --dr-accent: #f2735a;
+  --dr-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --dr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1rem 1rem 6.5rem;
+  overflow: hidden;
+  background: var(--dr-bg);
+  color: var(--dr-ink);
+  font-family: var(--dr-mono);
+}
+
+.dr-page[data-colour="graphite"] {
+  --dr-line: #3d3d42;
+}
+
+.dr-page[data-colour="teal"] {
+  --dr-line: #2e8a7c;
+}
+
+/* Cyanotype: a blue print with paper-white lines */
+
+.dr-page[data-version="cyanotype"] {
+  --dr-paper: #43598f;
+  --dr-ink: #f5f3ee;
+  --dr-muted: rgb(245 243 238 / 0.62);
+  --dr-line: #f5f3ee;
+}
+
+.dr-page[data-version="cyanotype"][data-colour="prussian"] {
+  --dr-paper: #1f3b63;
+}
+
+.dr-page[data-version="cyanotype"][data-colour="night"] {
+  --dr-paper: #1b1f29;
+}
+
+.dr-page {
+  --dr-faint: color-mix(in srgb, var(--dr-line) 34%, transparent);
+  --dr-tint: color-mix(in srgb, var(--dr-line) 9%, transparent);
+  --dr-block: color-mix(in srgb, var(--dr-line) 16%, transparent);
+}
+
+.dr-fit__inner {
+  transform-origin: 0 0;
+}
+
+.dr-sheet {
+  position: relative;
+  width: 1640px;
+  height: 1100px;
+  background: var(--dr-paper);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 30px 60px -36px rgb(0 0 0 / 0.4);
+  animation: dr-in 600ms var(--dr-ease) both;
+}
+
+@keyframes dr-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+.dr-svg {
+  position: absolute;
+  inset: 0;
+}
+
+/* Lines */
+
+.dr-svg :is(line, rect, circle, path) {
+  vector-effect: non-scaling-stroke;
+}
+
+.dr-line,
+.dr-faint {
+  fill: none;
+  stroke: var(--dr-line);
+  stroke-width: 1;
+}
+
+.dr-faint {
+  stroke: var(--dr-faint);
+}
+
+.dr-thick {
+  stroke-width: 2;
+}
+
+.dr-dashed {
+  stroke-dasharray: 4 3;
+}
+
+.dr-border {
+  stroke-width: 1.5;
+}
+
+.dr-fill {
+  fill: var(--dr-block);
+}
+
+.dr-paper {
+  fill: var(--dr-paper);
+}
+
+.dr-solid,
+.dr-solid-fill {
+  fill: var(--dr-line);
+}
+
+.dr-hatch {
+  fill: url(#dr-hatch);
+}
+
+.dr-hatch-line {
+  stroke: var(--dr-faint);
+  stroke-width: 1;
+}
+
+.dr-hatch-fill {
+  fill: url(#dr-hatch);
+  opacity: 0.5;
+}
+
+.dr-grid {
+  fill: transparent;
+}
+
+.dr-sheet[data-grid] .dr-grid {
+  fill: url(#dr-grid);
+}
+
+.dr-grid-line {
+  fill: none;
+  stroke: var(--dr-tint);
+  stroke-width: 1;
+}
+
+/* Text */
+
+.dr-text {
+  fill: var(--dr-line);
+  font-family: var(--dr-mono);
+  font-size: 12px;
+}
+
+.dr-small {
+  font-size: 10px;
+}
+
+.dr-caps {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.dr-heading {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.dr-figure {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.dr-ref {
+  fill: var(--dr-muted);
+}
+
+.dr-on-hatch {
+  paint-order: stroke;
+  stroke: var(--dr-paper);
+  stroke-width: 5px;
+}
+
+.dr-ds[data-primary] .dr-button {
+  fill: var(--dr-line);
+}
+
+.dr-ds[data-primary] .dr-button-text {
+  fill: var(--dr-paper);
+}
+
+/* Parts light up with a pale tint, nothing more */
+
+.dr-region {
+  fill: transparent;
+  stroke: none;
+  transition: fill 240ms var(--dr-ease);
+}
+
+.dr-region.dr-lit {
+  fill: var(--dr-tint);
+}
+
+.dr-plan [data-part],
+.dr-foundation {
+  cursor: pointer;
+}
+
+.dr-sheet[data-active="design-system"] :is(.dr-ds .dr-line, .dr-line.dr-ds) {
+  stroke: var(--dr-accent);
+}
+
+.dr-widget {
+  animation: dr-fade 320ms var(--dr-ease) both;
+}
+
+@keyframes dr-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Callouts */
+
+.dr-callout {
+  cursor: pointer;
+}
+
+.dr-leader {
+  fill: none;
+  stroke: var(--dr-line);
+  stroke-width: 1;
+  transition: stroke 200ms;
+}
+
+.dr-anchor {
+  fill: var(--dr-line);
+}
+
+.dr-balloon {
+  fill: var(--dr-paper);
+  stroke: var(--dr-line);
+  stroke-width: 1;
+  transition:
+    fill 200ms,
+    stroke 200ms;
+}
+
+.dr-balloon-text {
+  fill: var(--dr-line);
+  font-family: var(--dr-mono);
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.dr-callout[data-active] .dr-leader {
+  stroke: var(--dr-accent);
+}
+
+.dr-callout[data-active] :is(.dr-balloon, .dr-anchor) {
+  fill: var(--dr-accent);
+  stroke: var(--dr-accent);
+}
+
+.dr-callout[data-active] .dr-balloon-text {
+  fill: #fff;
+}
+
+.dr-dimension line {
+  stroke: var(--dr-faint);
+  stroke-width: 1;
+}
+
+.dr-dimension text {
+  fill: var(--dr-muted);
+  font-family: var(--dr-mono);
+  font-size: 11px;
+}
+
+/* Axonometric layers */
+
+.dr-plane {
+  fill: var(--dr-paper);
+  fill-opacity: 0.9;
+}
+
+.dr-layer {
+  transition:
+    transform 520ms var(--dr-ease),
+    opacity 300ms var(--dr-ease);
+}
+
+.dr-layer[data-muted] {
+  opacity: 0.4;
+}
+
+.dr-layer[data-active] .dr-plane-edge {
+  stroke: var(--dr-accent);
+}
+
+.dr-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.dr-axo-label {
+  fill: var(--dr-ink);
+  font-size: 13px;
+}
+
+/* The written parts */
+
+.dr-header {
+  position: absolute;
+}
+
+.dr-header h1 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dr-header p {
+  margin-block-start: 4px;
+  color: var(--dr-muted);
+  font-size: 12px;
+}
+
+.dr-column {
+  position: absolute;
+  display: grid;
+  gap: 30px;
+}
+
+.dr-caption {
+  margin-block-end: 8px;
+  color: var(--dr-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.dr-table :is(th, td) {
+  padding: 4px 7px;
+  border: 1px solid var(--dr-faint);
+  text-align: start;
+  vertical-align: top;
+}
+
+.dr-table th {
+  color: var(--dr-muted);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dr-revisions td:first-child,
+.dr-revisions td:nth-child(2) {
+  color: var(--dr-muted);
+}
+
+.dr-key ol {
+  list-style: none;
+}
+
+.dr-key li {
+  border-block-start: 1px solid var(--dr-faint);
+}
+
+.dr-key li:last-child {
+  border-block-end: 1px solid var(--dr-faint);
+}
+
+.dr-key button {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.dr-key button:focus-visible {
+  outline: 2px solid var(--dr-accent);
+  outline-offset: 2px;
+}
+
+.dr-key__number {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--dr-line);
+  border-radius: 50%;
+  color: var(--dr-line);
+  font-size: 10.5px;
+  font-weight: 500;
+  transition:
+    background 200ms,
+    border-color 200ms,
+    color 200ms;
+}
+
+.dr-key li[data-active] .dr-key__number {
+  border-color: var(--dr-accent);
+  background: var(--dr-accent);
+  color: #fff;
+}
+
+.dr-key__pkg {
+  color: var(--dr-muted);
+  font-size: 10.5px;
+}
+
+.dr-key__note {
+  display: grid;
+  gap: 6px;
+  padding: 2px 0 12px 30px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  animation: dr-fade 260ms var(--dr-ease) both;
+}
+
+.dr-key__summary {
+  font-weight: 500;
+}
+
+.dr-key__tags {
+  color: var(--dr-muted);
+  font-size: 10.5px;
+}
+
+.dr-general ol {
+  columns: 2;
+  column-gap: 48px;
+  padding-inline-start: 1.6em;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.dr-general li {
+  margin-block-end: 6px;
+  break-inside: avoid;
+}
+
+.dr-general li::marker {
+  color: var(--dr-muted);
+}
+
+.dr-title-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1.5px solid var(--dr-line);
+  font-size: 11.5px;
+}
+
+.dr-title-block__cell {
+  display: grid;
+  gap: 1px;
+  padding: 5px 8px;
+  border: 0.5px solid var(--dr-faint);
+}
+
+.dr-title-block__cell[data-wide] {
+  grid-column: span 2;
+}
+
+.dr-title-block__cell span {
+  color: var(--dr-muted);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dr-title-block__cell strong {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-page *,
+  .dr-page *::before,
+  .dr-page *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

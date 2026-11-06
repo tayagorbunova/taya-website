@@ -1,0 +1,132 @@
+.souvenir {
+  --souvenir-paper: #ffffff;
+  --souvenir-text: #121212;
+  --souvenir-muted: #75746e;
+}
+
+.souvenir[data-sheet="ink"] {
+  --souvenir-paper: #161616;
+  --souvenir-text: #f2f1ed;
+  --souvenir-muted: #a3a29b;
+}
+
+.souvenir[data-sheet="yellow"] {
+  --souvenir-paper: #f3c300;
+  --souvenir-text: #121212;
+  --souvenir-muted: #5e4c00;
+}
+
+.souvenir__stage {
+  place-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  width: min(46rem, calc(100vw - 2rem));
+  padding-block-end: 4rem;
+}
+
+.souvenir__frame {
+  width: calc(736px * var(--souvenir-scale));
+  height: calc(480px * var(--souvenir-scale));
+}
+
+.souvenir__sheet {
+  position: relative;
+  width: 736px;
+  height: 480px;
+  padding: 2rem;
+  overflow: visible;
+  background: var(--souvenir-paper);
+  color: var(--souvenir-text);
+  box-shadow:
+    0 2px 3px rgb(0 0 0 / 10%),
+    0 20px 50px rgb(0 0 0 / 12%);
+  scale: var(--souvenir-scale);
+  transform-origin: 0 0;
+}
+
+.souvenir__sheet::before {
+  content: "";
+  position: absolute;
+  inset: 1rem;
+  border: 1px solid var(--souvenir-text);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.souvenir__micro {
+  position: absolute;
+  inset-inline: 2rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--souvenir-muted);
+}
+
+.souvenir__micro--top {
+  inset-block-start: 1.75rem;
+}
+
+.souvenir__micro--bottom {
+  inset-block-end: 1.75rem;
+}
+
+.souvenir__name {
+  position: absolute;
+  inset-block-end: 7.5rem;
+  inset-inline-start: 1.75rem;
+  font-size: var(--souvenir-name);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+.souvenir__role {
+  position: absolute;
+  inset-block-end: 5.5rem;
+  inset-inline-start: 2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.souvenir__intro {
+  position: absolute;
+  inset-block-end: 3.25rem;
+  inset-inline-start: 2rem;
+  max-width: 24rem;
+  color: var(--souvenir-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.souvenir__slot {
+  position: absolute;
+}
+
+.souvenir__hole {
+  position: absolute;
+  inset: 0;
+}
+
+.souvenir__stamp {
+  transition:
+    translate 500ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    rotate 500ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    filter 300ms;
+}
+
+.souvenir__stamp:hover:not([data-torn]) {
+  translate: 0 -2px;
+}
+
+.souvenir__stamp[data-torn] {
+  z-index: 5;
+  translate: 1.25rem -1.75rem;
+  rotate: var(--r);
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 22%));
+}

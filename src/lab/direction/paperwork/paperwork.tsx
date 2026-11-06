@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { contact, formatPeriod, jobs, offHours, person, projects, skills } from "@/content/resume";
 import { RubberStamp } from "@/stamps/rubber-stamp";
 import { Stamp } from "@/stamps/stamp";
-import type { VersionProps } from "../version-props";
+import type { VersionProps } from "../../version-props";
 import "./paperwork.css";
 
 const ROUTING = [

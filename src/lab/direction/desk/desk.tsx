@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { contact, formatPeriod, jobs, offHours, person, projects, skills } from "@/content/resume";
 import { Stamp } from "@/stamps/stamp";
-import type { VersionProps } from "../version-props";
+import type { VersionProps } from "../../version-props";
 import "./desk.css";
 
 type ItemId = "note" | "badge" | "resume" | "envelope" | "stamps" | "projects";

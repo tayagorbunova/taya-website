@@ -1,0 +1,150 @@
+.cards {
+  --cards-bg: #161616;
+  --cards-text: #f2f1ed;
+  --cards-muted: #a3a29b;
+  --cards-glassine: linear-gradient(rgb(255 255 255 / 16%), rgb(255 255 255 / 7%));
+  --cards-glassine-edge: rgb(255 255 255 / 25%);
+}
+
+.cards[data-card="white"] {
+  --cards-bg: #ffffff;
+  --cards-text: #141414;
+  --cards-muted: #75746e;
+  --cards-glassine: linear-gradient(rgb(0 0 0 / 5%), rgb(0 0 0 / 2%));
+  --cards-glassine-edge: rgb(0 0 0 / 14%);
+}
+
+.cards__stage {
+  place-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+  padding-block-end: 4rem;
+}
+
+.cards__deck {
+  position: relative;
+  display: grid;
+  width: min(28rem, calc(100vw - 2rem - 4 * var(--cards-offset)));
+}
+
+.cards__card {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.25rem;
+  min-height: 15rem;
+  padding: 1.25rem;
+  border-radius: 0.375rem;
+  background: var(--cards-bg);
+  color: var(--cards-text);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 14%),
+    0 8px 20px rgb(0 0 0 / 10%);
+  translate: calc(var(--depth) * var(--cards-offset)) calc(var(--depth) * var(--cards-offset));
+  rotate: calc(var(--cards-tilt) * var(--tilt));
+  transition:
+    translate 450ms cubic-bezier(0.33, 1, 0.68, 1),
+    rotate 450ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.cards__card[data-top] {
+  cursor: pointer;
+  animation: cards-arrive 450ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.cards__card:not([data-top]) > * {
+  visibility: hidden;
+}
+
+@keyframes cards-arrive {
+  from {
+    translate: calc(var(--cards-offset) * 1) -1.5rem;
+    opacity: 0.6;
+  }
+}
+
+.cards__strip {
+  position: relative;
+  align-self: center;
+}
+
+.cards__strip::after {
+  content: "";
+  position: absolute;
+  inset-inline: -1.25rem -0.5rem;
+  inset-block: 55% -0.5rem;
+  border-top: 1px solid var(--cards-glassine-edge);
+  background: var(--cards-glassine);
+  pointer-events: none;
+}
+
+.cards__text {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+}
+
+.cards__number {
+  color: var(--cards-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cards__title {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.cards__summary {
+  display: grid;
+  gap: 0.125rem;
+  margin-block-start: 0.25rem;
+  font-size: 0.8125rem;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.cards__open {
+  justify-self: start;
+  margin-block-start: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #e4321b;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.cards__controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cards__count {
+  min-width: 3rem;
+  color: var(--obj-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@media (max-width: 30rem) {
+  .cards__card {
+    grid-template-columns: 1fr;
+  }
+
+  .cards__strip {
+    justify-self: start;
+  }
+}

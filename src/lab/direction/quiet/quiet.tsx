@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { contact, jobs, offHours, person, projects, skills } from "@/content/resume";
 import { Postmark } from "@/stamps/postmark";
 import { Stamp } from "@/stamps/stamp";
-import type { VersionProps } from "../version-props";
+import type { VersionProps } from "../../version-props";
 import "./quiet.css";
 
 export function Quiet({ values }: VersionProps) {

@@ -17,7 +17,7 @@ createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to={`${LAB_ROUTE}/direction`} replace />} />
+        <Route path="/" element={<Navigate to={`${LAB_ROUTE}/swivel`} replace />} />
         <Route path={LAB_ROUTE} element={<LabIndex />} />
         <Route path={`${LAB_ROUTE}/:id`} element={<LabRoute />} />
       </Routes>

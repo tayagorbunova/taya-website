@@ -1,0 +1,185 @@
+.folder {
+  --folder-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --folder-dark: color-mix(in srgb, var(--folder-colour) 72%, #000000);
+  --folder-light: color-mix(in srgb, var(--folder-colour) 88%, #ffffff);
+}
+
+.folder__stage {
+  place-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  padding-block-end: 4rem;
+}
+
+.folder__object {
+  position: relative;
+  width: min(22rem, 86vw);
+  height: 17rem;
+  perspective: 1600px;
+}
+
+.folder__back {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+  background: var(--folder-dark);
+  box-shadow:
+    0 2px 3px rgb(0 0 0 / 14%),
+    0 20px 44px rgb(0 0 0 / 16%);
+}
+
+.folder__stamps {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+}
+
+.folder__stamp {
+  position: absolute;
+  inset-block-end: 22%;
+  inset-inline-start: 50%;
+  z-index: var(--i);
+  translate: calc(-50% + (var(--i) - 2) * 3.4rem) 30%;
+  rotate: calc((var(--i) - 2) * 4deg);
+  transition:
+    translate var(--folder-speed) var(--folder-ease) calc(var(--i) * 50ms),
+    rotate 300ms var(--folder-ease);
+}
+
+.folder[data-open] .folder__stamp {
+  translate: calc(-50% + (var(--i) - 2) * 3.4rem) 0;
+}
+
+.folder__stamp .photo-stamp {
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 25%));
+}
+
+.folder[data-open] .folder__stamp:hover,
+.folder[data-open] .folder__stamp:focus-within {
+  z-index: 10;
+  translate: calc(-50% + (var(--i) - 2) * 3.4rem) var(--folder-lift);
+  rotate: 0deg;
+  transition:
+    translate 350ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    rotate 300ms var(--folder-ease);
+}
+
+.folder__pocket {
+  position: absolute;
+  inset: 42% 0 0;
+  z-index: 11;
+  display: grid;
+  align-items: end;
+  padding: 1rem 1.25rem;
+  border-radius: 0.25rem 0.25rem 0.5rem 0.5rem;
+  background: linear-gradient(var(--folder-light), var(--folder-colour) 30%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    0 -6px 14px rgb(0 0 0 / 18%);
+  pointer-events: none;
+}
+
+.folder__pocket-label {
+  display: grid;
+  color: rgb(255 255 255 / 85%);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.folder__pocket-label small {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.folder__flap {
+  position: absolute;
+  inset-block: 0;
+  z-index: 20;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform var(--folder-speed) var(--folder-ease);
+}
+
+.folder__flap--left {
+  inset-inline-start: 0;
+  transform-origin: left center;
+}
+
+.folder__flap--right {
+  inset-inline-end: 0;
+  transform-origin: right center;
+}
+
+.folder__flap:focus-visible {
+  outline: 2px solid var(--obj-text);
+  outline-offset: 4px;
+}
+
+.folder__flap-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  padding: 1.25rem;
+  background: var(--folder-colour);
+  color: rgb(255 255 255 / 88%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%);
+  text-align: start;
+}
+
+.folder__flap--left .folder__flap-face {
+  border-radius: 0.5rem 0 0 0.5rem;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%),
+    inset -1px 0 0 rgb(0 0 0 / 30%);
+}
+
+.folder__flap--right .folder__flap-face {
+  border-radius: 0 0.5rem 0.5rem 0;
+  align-items: end;
+}
+
+.folder__mark {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.folder__flap-text {
+  display: grid;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.folder__flap-text small {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.folder[data-open] .folder__flap--left {
+  transform: rotateY(-118deg);
+}
+
+.folder[data-open] .folder__flap--right {
+  transform: rotateY(118deg);
+}
+
+.folder[data-open] .folder__flap-face {
+  background: linear-gradient(to right, var(--folder-dark), var(--folder-colour));
+}
+
+.folder[data-open] .folder__flap :is(.folder__mark, .folder__flap-text) {
+  opacity: 0;
+  transition: opacity 150ms;
+}

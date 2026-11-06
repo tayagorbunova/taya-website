@@ -33,6 +33,7 @@
 
 .postmark {
   flex: none;
+  max-width: none;
   overflow: visible;
 }
 

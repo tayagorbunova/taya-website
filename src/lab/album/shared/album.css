@@ -1,0 +1,196 @@
+.alb {
+  --alb-bg: #f6f5f1;
+  --alb-surface: #ffffff;
+  --alb-text: #0c0c0c;
+  --alb-muted: #6d6c67;
+  --alb-rule: #0c0c0c;
+  --alb-soft-rule: rgb(0 0 0 / 12%);
+  --alb-shadow: 0 1px 1px rgb(0 0 0 / 6%), 0 6px 18px rgb(0 0 0 / 7%);
+  --alb-glassine: linear-gradient(rgb(255 255 255 / 38%), rgb(255 255 255 / 20%));
+  --alb-glassine-edge: rgb(0 0 0 / 18%);
+  --alb-red: #e4321b;
+  --alb-blue: #1d4fd6;
+
+  min-height: 100dvh;
+  padding: 1.5rem 1rem 9rem;
+  background: var(--alb-bg);
+  color: var(--alb-text);
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.alb[data-theme="dark"] {
+  --alb-bg: #111111;
+  --alb-surface: #1b1b1a;
+  --alb-text: #f2f1ed;
+  --alb-muted: #918f88;
+  --alb-rule: #f2f1ed;
+  --alb-soft-rule: rgb(255 255 255 / 14%);
+  --alb-shadow: 0 1px 1px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+  --alb-glassine: linear-gradient(rgb(255 255 255 / 11%), rgb(255 255 255 / 5%));
+  --alb-glassine-edge: rgb(255 255 255 / 22%);
+}
+
+.alb__inner {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+/* Header shared by most variations */
+
+.alb-header {
+  display: grid;
+  gap: 1.5rem;
+  padding-block-end: 2rem;
+  border-bottom: 3px solid var(--alb-rule);
+}
+
+.alb-header__name {
+  font-size: clamp(3.5rem, 13vw, 9rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  margin-inline-start: -0.04em;
+}
+
+.alb-header__lede {
+  display: grid;
+  gap: 1rem;
+}
+
+.alb-header__role {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.alb-header__intro {
+  max-width: 32rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.alb-header__skills {
+  color: var(--alb-muted);
+  font-size: 0.875rem;
+}
+
+.alb-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--alb-rule);
+}
+
+.alb-label h2 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.alb-label span {
+  color: var(--alb-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.alb-muted {
+  color: var(--alb-muted);
+}
+
+.alb-contact {
+  display: grid;
+  gap: 1rem;
+}
+
+.alb-contact__email {
+  font-size: clamp(1.75rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-decoration: underline;
+  text-decoration-color: var(--alb-red);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+  overflow-wrap: anywhere;
+}
+
+.alb-contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  font-weight: 500;
+}
+
+.alb-contact__links a {
+  text-decoration: none;
+}
+
+.alb-contact__links a:hover {
+  text-decoration: underline;
+}
+
+/* Stamp face shared by every variation */
+
+.collection-stamp {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: 100%;
+  height: 100%;
+  padding: 0.35em 0.45em;
+  font-family: "Inter Tight", system-ui, sans-serif;
+}
+
+.collection-stamp__value {
+  font-size: 2.6em;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.collection-stamp__title {
+  align-self: end;
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.collection-stamp__country {
+  margin-block-start: 0.3em;
+  font-size: 0.62em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+@media (min-width: 48rem) {
+  .alb {
+    padding: 2rem 2rem 9rem;
+  }
+
+  .alb-header__lede {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    align-items: end;
+  }
+
+  .alb-header__role {
+    grid-column: 1 / span 6;
+  }
+
+  .alb-header__intro {
+    grid-column: 8 / span 5;
+  }
+
+  .alb-header__skills {
+    grid-column: 8 / span 5;
+  }
+}

@@ -1,7 +1,7 @@
 import type { CSSProperties, PropsWithChildren } from "react";
 import { contact, formatPeriod, jobs, offHours, person, projects, skills } from "@/content/resume";
 import { Stamp } from "@/stamps/stamp";
-import type { VersionProps } from "../version-props";
+import type { VersionProps } from "../../version-props";
 import "./poster.css";
 
 const PALETTES: Record<string, [string, string, string, string]> = {

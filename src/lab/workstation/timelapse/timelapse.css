@@ -1,0 +1,535 @@
+.tl {
+  --tl-move: 900ms var(--wsk-ease);
+
+  position: relative;
+  width: 1564px;
+  height: 890px;
+}
+
+.tl__board {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+/* A softer dim than the shared one, so the flash reads as a nudge */
+
+.tl .wsk-console[data-dims] .wsk-region:not([data-lit]) {
+  opacity: 0.6;
+}
+
+/* Stickers and asides on the console */
+
+.tl__sticker {
+  position: absolute;
+  translate: -100% 0;
+  padding: 2px 10px;
+  border: 1.5px solid var(--wsk-note);
+  border-radius: var(--wsk-r-small);
+  background: var(--wsk-paper);
+  color: var(--wsk-note);
+  font-size: 18px;
+  white-space: nowrap;
+  rotate: 2deg;
+  box-shadow: 2px 3px 0 -1px color-mix(in srgb, var(--wsk-note) 30%, transparent);
+  animation: tl-stick 520ms var(--wsk-ease) both;
+  pointer-events: none;
+}
+
+.wsk-page:not([data-look="pencil"]) .tl__sticker {
+  font-size: 12px;
+  rotate: 0deg;
+}
+
+@keyframes tl-stick {
+  from {
+    opacity: 0;
+    scale: 1.4;
+    rotate: -6deg;
+  }
+}
+
+.tl__aside {
+  position: absolute;
+  translate: 0 -50%;
+  color: var(--wsk-note);
+  font-size: 19px;
+  white-space: nowrap;
+  animation: wsk-pop 360ms var(--wsk-ease) both;
+  pointer-events: none;
+}
+
+.wsk-page:not([data-look="pencil"]) .tl__aside {
+  font-size: 12px;
+}
+
+/* Side column */
+
+.tl__side {
+  position: absolute;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 700px;
+}
+
+.tl__label {
+  margin-block-end: 8px;
+  color: var(--wsk-note);
+  font-size: 19px;
+}
+
+.wsk-page:not([data-look="pencil"]) .tl__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* The milestone note */
+
+.tl__note {
+  position: relative;
+  min-height: 228px;
+  padding: 18px 22px 16px;
+  border: 1.5px solid var(--wsk-ink);
+  border-radius: var(--wsk-r);
+  background: var(--wsk-paper);
+  font-size: 15px;
+  line-height: 1.4;
+  rotate: -1deg;
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.28);
+  animation: tl-swap 520ms var(--wsk-ease) both;
+}
+
+.wsk-page[data-look="blueprint"] .tl__note {
+  background: var(--wsk-bg);
+  box-shadow: none;
+  font-size: 12.5px;
+}
+
+.wsk-page[data-look="wireframe"] .tl__note {
+  border-color: var(--wsk-faint);
+  font-size: 13.5px;
+  rotate: 0deg;
+}
+
+@keyframes tl-swap {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    rotate: 3deg;
+  }
+}
+
+.tl__year {
+  color: var(--wsk-accent);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tl__title {
+  margin-block: 4px 10px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wsk-page:not([data-look="pencil"]) .tl__year {
+  font-size: 13px;
+}
+
+.wsk-page:not([data-look="pencil"]) .tl__title {
+  font-family: var(--wsk-ui);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tl__line {
+  margin-block-end: 6px;
+}
+
+/* Stack badge */
+
+.tl__stack dl {
+  display: grid;
+  border: var(--wsk-stroke) solid var(--wsk-ink);
+  border-radius: var(--wsk-r-small);
+}
+
+.tl__stack-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: baseline;
+  padding: 5px 12px;
+  border-block-end: 1px dashed var(--wsk-faint);
+  font-size: 14px;
+}
+
+.tl__stack-row:last-child {
+  border-block-end: 0;
+}
+
+.tl__stack-row dt {
+  color: var(--wsk-ink-2);
+  font-size: 0.9em;
+}
+
+.tl__stack-row dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin: 0;
+  font-family: var(--wsk-mono);
+  font-size: 0.85em;
+}
+
+.tl__stack-row s {
+  color: var(--wsk-ink-2);
+}
+
+.tl__stack-row[data-changed] dd span {
+  color: var(--wsk-accent);
+  animation: wsk-pop 420ms var(--wsk-ease) both;
+}
+
+/* Repos diagram */
+
+.tl__repos {
+  flex: 1;
+}
+
+.tl__repos-field {
+  position: relative;
+  height: 256px;
+}
+
+.tl__mono {
+  position: absolute;
+  inset: 0 2px 4px;
+  border: 1.8px solid var(--wsk-ink);
+  border-radius: var(--wsk-r);
+  opacity: 0;
+  scale: 1.04;
+  transition:
+    opacity 500ms var(--wsk-ease) 300ms,
+    scale 700ms var(--wsk-ease) 300ms;
+}
+
+.tl__repos[data-merged] .tl__mono {
+  opacity: 1;
+  scale: 1;
+}
+
+.tl__mono-name {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 14px;
+  font-family: var(--wsk-mono);
+  font-size: 13px;
+}
+
+.tl__pkg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 28px;
+  border: var(--wsk-stroke) solid var(--wsk-ink);
+  border-radius: var(--wsk-r-small);
+  background: var(--wsk-paper);
+  transition:
+    transform var(--tl-move),
+    width var(--tl-move),
+    opacity 400ms var(--wsk-ease),
+    border-color 400ms,
+    background 400ms;
+}
+
+/* Each loose repo has a "lid", like a little package box */
+.tl__pkg::before {
+  content: "";
+  position: absolute;
+  inset: 3px 4px auto;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--wsk-faint);
+  transition: opacity 400ms;
+}
+
+.tl__pkg-version {
+  padding-block-start: 4px;
+  font-family: var(--wsk-mono);
+  font-size: 9.5px;
+  color: var(--wsk-ink-2);
+  transition: opacity 300ms;
+}
+
+.tl__pkg[data-extra] {
+  opacity: 0;
+}
+
+.tl__repos[data-merged] .tl__pkg {
+  width: 48px;
+  background: var(--wsk-fill);
+  border-color: var(--wsk-ink-2);
+}
+
+.tl__repos[data-merged] .tl__pkg[data-extra] {
+  opacity: 1;
+  border-style: dashed;
+  background: var(--wsk-paper);
+  transition-delay: 700ms;
+}
+
+.tl__repos[data-merged] .tl__pkg-version {
+  opacity: 0;
+}
+
+.tl__repos[data-merged] .tl__pkg::before {
+  opacity: 0;
+}
+
+/* About 25 of them I moved in myself */
+.tl__pkg::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--wsk-note);
+  opacity: 0;
+  scale: 0.3;
+  transition:
+    opacity 300ms,
+    scale 400ms var(--wsk-ease);
+}
+
+.tl__pkg[data-mine]::after {
+  opacity: 1;
+  scale: 1;
+  transition-delay: 900ms;
+}
+
+.tl__legend {
+  position: absolute;
+  inset-block-start: 9px;
+  inset-inline-end: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--wsk-ink-2);
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 400ms 900ms;
+}
+
+.tl__repos[data-merged] .tl__legend {
+  opacity: 1;
+}
+
+.tl__legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--wsk-note);
+}
+
+/* The year slider */
+
+.tl__timeline {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: start;
+  gap: 40px;
+  padding-inline-end: 70px;
+}
+
+.tl__play {
+  margin-block-start: 12px;
+  padding: 4px 14px;
+  border: 1.5px solid var(--wsk-ink);
+  border-radius: var(--wsk-r-small);
+  background: var(--wsk-paper);
+  color: var(--wsk-ink);
+  font-size: 19px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wsk-page:not([data-look="pencil"]) .tl__play {
+  font-size: 12px;
+}
+
+.tl__play:hover {
+  border-color: var(--wsk-accent);
+  color: var(--wsk-accent);
+}
+
+.tl__play:focus-visible {
+  outline: 2px solid var(--wsk-note);
+  outline-offset: 3px;
+}
+
+.tl__slider {
+  position: relative;
+  height: 120px;
+}
+
+.tl__track {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline: -10px;
+  width: calc(100% + 20px);
+  height: 40px;
+  overflow: visible;
+}
+
+.tl__track path {
+  fill: none;
+  stroke: var(--wsk-ink-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.tl__track .tl__track-done {
+  stroke: var(--wsk-ink);
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 450ms var(--wsk-ease);
+}
+
+.tl__ticks {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+}
+
+.tl__ticks li {
+  position: absolute;
+  inset-block-start: 0;
+  translate: -50% 0;
+}
+
+.tl__tick {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wsk-ink-2);
+  cursor: pointer;
+}
+
+/* The tick mark itself */
+.tl__tick::before {
+  content: "";
+  width: 2px;
+  height: 22px;
+  margin-block: 15px 14px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.tl__tick-year {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tl__tick-name {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.wsk-page:not([data-look="pencil"]) .tl__tick-year {
+  font-size: 16px;
+}
+
+.wsk-page:not([data-look="pencil"]) .tl__tick-name {
+  font-size: 11.5px;
+}
+
+.tl__tick[data-past] {
+  color: var(--wsk-ink);
+}
+
+.tl__tick[data-active] {
+  color: var(--wsk-accent);
+}
+
+.tl__tick:hover {
+  color: var(--wsk-note);
+}
+
+.tl__thumb {
+  position: absolute;
+  inset-block-start: 2px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  translate: -50% 0;
+  border: 2.5px solid var(--wsk-ink);
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  background: var(--wsk-paper);
+  color: var(--wsk-ink);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 2px 3px 0 0 var(--wsk-ink);
+  transition:
+    left 450ms var(--wsk-ease),
+    scale 200ms var(--wsk-ease);
+  pointer-events: none;
+}
+
+.wsk-page:not([data-look="pencil"]) .tl__thumb {
+  font-size: 11px;
+  border-radius: 50%;
+}
+
+/* The real control: a native range over the track, invisible but focusable and draggable */
+.tl__input {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: -24px;
+  width: calc(100% + 48px);
+  height: 52px;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  cursor: grab;
+}
+
+/* Native thumb as wide as the drawn one, so both land on the same spot */
+.tl__input::-webkit-slider-thumb {
+  width: 48px;
+  height: 48px;
+  appearance: none;
+}
+
+.tl__input::-moz-range-thumb {
+  width: 48px;
+  height: 48px;
+  border: 0;
+}
+
+.tl__input:active {
+  cursor: grabbing;
+}
+
+.tl__slider:has(.tl__input:active) .tl__thumb {
+  scale: 1.12;
+}
+
+.tl__slider:has(.tl__input:focus-visible) .tl__thumb {
+  outline: 3px solid var(--wsk-note);
+  outline-offset: 4px;
+}

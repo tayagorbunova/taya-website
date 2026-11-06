@@ -5,7 +5,7 @@ import { Desk } from "./desk/desk";
 import { Paperwork } from "./paperwork/paperwork";
 import { Poster } from "./poster/poster";
 import { Quiet } from "./quiet/quiet";
-import type { VersionProps } from "./version-props";
+import type { VersionProps } from "../version-props";
 
 const versions: Record<string, ComponentType<VersionProps>> = {
   quiet: Quiet,

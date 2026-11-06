@@ -1,0 +1,732 @@
+.zoom {
+  --zoom-sticky: #f5e07a;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 1200px;
+}
+
+.wsk-page[data-look="blueprint"] .zoom {
+  --zoom-sticky: rgb(255 210 63 / 0.16);
+}
+
+.wsk-page[data-look="wireframe"] .zoom {
+  --zoom-sticky: #fff1a6;
+}
+
+/* The viewport and the camera roots */
+
+.zoom__view {
+  position: relative;
+  width: 1200px;
+  height: 720px;
+  overflow: hidden;
+  border: var(--wsk-stroke) solid var(--wsk-ink);
+  border-radius: var(--wsk-r);
+  background: var(--wsk-paper);
+  contain: paint;
+}
+
+.zoom__root,
+.zoom__layer,
+.zoom__nest,
+.zoom__root > .zoom__fade {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 1200px;
+  height: 720px;
+  transform-origin: 0 0;
+}
+
+.zoom__root[data-off],
+.zoom__layer[data-off] {
+  visibility: hidden;
+}
+
+/* Each deeper scene fades in late on the way down and out early on the way up */
+.zoom__fade {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity calc(var(--zoom-speed) * 0.35) ease;
+}
+
+.zoom__fade[data-on] {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity calc(var(--zoom-speed) * 0.45) ease calc(var(--zoom-speed) * 0.4);
+}
+
+/* Paper behind a nested scene, soft at the edges so it melts into the level around it */
+.zoom-scene__paper {
+  position: absolute;
+  inset: 0;
+  background: var(--wsk-paper);
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+
+/* The code covers the component completely, a few pixels past its edges so nothing bleeds through */
+.zoom-scene__paper--solid {
+  inset: -4px;
+  mask-image: none;
+}
+
+/* Click targets: the next thing in */
+
+.zoom__hint {
+  position: absolute;
+  padding: 0;
+  border: 2px dashed var(--wsk-accent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--wsk-accent) 7%, transparent);
+  cursor: zoom-in;
+  animation:
+    zoom-hint-in 380ms var(--wsk-ease) both,
+    zoom-hint-pulse 2s ease-in-out 600ms infinite;
+}
+
+.zoom__hint:hover,
+.zoom__hint:focus-visible {
+  background: color-mix(in srgb, var(--wsk-accent) 14%, transparent);
+  outline: none;
+}
+
+.zoom__hint[data-label-only] {
+  border-color: transparent;
+  background: none;
+  pointer-events: none;
+  animation: zoom-hint-in 380ms var(--wsk-ease) both;
+}
+
+.zoom__hint[data-label-only] .zoom__hint-label {
+  border: 1.5px dashed var(--wsk-accent);
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+
+.zoom__hint-label {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  translate: -50% -6px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: var(--wsk-paper);
+  color: var(--wsk-accent);
+  font-family: var(--wsk-hand);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wsk-page[data-look="pencil"] .zoom__hint-label {
+  font-size: 26px;
+  line-height: 1;
+}
+
+@keyframes zoom-hint-in {
+  from {
+    opacity: 0;
+    scale: 1.15;
+  }
+}
+
+@keyframes zoom-hint-pulse {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--wsk-accent) 18%, transparent);
+  }
+}
+
+/* Caption and controls */
+
+.zoom__strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.zoom__caption {
+  flex: 1;
+  min-width: 0;
+  padding-inline-start: 4px;
+  animation: zoom-caption-in 480ms var(--wsk-ease) both;
+}
+
+@keyframes zoom-caption-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.98;
+  }
+}
+
+.zoom__eyebrow {
+  display: flex;
+  gap: 10px;
+  color: var(--wsk-note);
+  font-family: var(--wsk-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.zoom__step {
+  color: var(--wsk-ink-2);
+}
+
+.zoom__line {
+  margin-block-start: 4px;
+  color: var(--wsk-ink);
+  font-family: var(--wsk-hand);
+  font-size: 17px;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.wsk-page[data-look="pencil"] .zoom__line {
+  font-size: 31px;
+  line-height: 1.05;
+}
+
+.wsk-page[data-look="wireframe"] .zoom__line {
+  font-family: var(--wsk-ui);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.zoom__controls {
+  display: grid;
+  flex: none;
+  gap: 14px;
+  width: 470px;
+  padding-block-start: 8px;
+}
+
+.zoom__ruler {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-block-start: var(--wsk-stroke) solid var(--wsk-ink);
+  list-style: none;
+}
+
+/* The "you are here" bead slides along the ruler */
+.zoom__ruler::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc((var(--zoom-at) + 0.5) / 6 * 100%);
+  width: 12px;
+  height: 12px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--wsk-accent);
+  transition: inset-inline-start var(--zoom-speed) cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.zoom__stop {
+  position: relative;
+  width: 100%;
+  padding: 12px 0 0;
+  border: 0;
+  background: none;
+  color: var(--wsk-ink-2);
+  font-family: var(--wsk-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.zoom__stop::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  height: 7px;
+  border-inline-start: var(--wsk-stroke) solid var(--wsk-ink);
+}
+
+.zoom__stop:hover,
+.zoom__stop:focus-visible {
+  color: var(--wsk-note);
+  outline: none;
+}
+
+.zoom__stop[data-active] {
+  color: var(--wsk-ink);
+  font-weight: 600;
+}
+
+.wsk-page[data-look="pencil"] .zoom__stop {
+  font-family: var(--wsk-hand);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.zoom__buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zoom__keys {
+  margin-inline-end: auto;
+  color: var(--wsk-ink-2);
+  font-family: var(--wsk-mono);
+  font-size: 11px;
+}
+
+.zoom__button {
+  height: 32px;
+  padding-inline: 14px;
+  border: var(--wsk-stroke) solid var(--wsk-ink);
+  border-radius: var(--wsk-r-small);
+  background: var(--wsk-paper);
+  color: var(--wsk-ink);
+  font-family: var(--wsk-ui);
+  font-size: var(--wsk-ui-size);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.zoom__button:hover:not(:disabled) {
+  background: var(--wsk-fill);
+}
+
+.zoom__button:focus-visible {
+  outline: 2px solid var(--wsk-accent);
+  outline-offset: 2px;
+}
+
+.zoom__button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Floor: lines stay thin however close the camera gets */
+
+.zoom-floor {
+  display: block;
+}
+
+.zoom-floor :is(path, rect, circle) {
+  vector-effect: non-scaling-stroke;
+}
+
+.zoom-floor__wall {
+  fill: none;
+  stroke: var(--wsk-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zoom-floor__line {
+  fill: none;
+  stroke: var(--wsk-ink-2);
+  stroke-width: 1;
+}
+
+.zoom-floor__zone {
+  fill: var(--wsk-fill);
+  stroke: var(--wsk-ink-2);
+  stroke-width: 1;
+  stroke-dasharray: 5 5;
+}
+
+.zoom-floor__top {
+  fill: var(--wsk-paper);
+  stroke: var(--wsk-ink);
+  stroke-width: 1.1;
+}
+
+.zoom-floor__chair {
+  fill: var(--wsk-paper);
+  stroke: var(--wsk-ink-2);
+  stroke-width: 1;
+}
+
+.zoom-floor__screen {
+  fill: var(--wsk-ink);
+}
+
+.zoom-floor__desk[data-mine] .zoom-floor__top {
+  fill: color-mix(in srgb, var(--wsk-accent) 22%, var(--wsk-paper));
+  stroke: var(--wsk-accent);
+  stroke-width: 1.6;
+}
+
+.zoom-floor__desk[data-mine] .zoom-floor__chair {
+  stroke: var(--wsk-accent);
+}
+
+.zoom-floor__plant {
+  fill: none;
+  stroke: var(--wsk-ink-2);
+  stroke-width: 1;
+}
+
+.zoom-floor__label {
+  fill: var(--wsk-ink);
+  font-family: var(--wsk-hand);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.zoom-floor__label--small {
+  fill: var(--wsk-ink-2);
+  font-size: 10px;
+}
+
+.wsk-page[data-look="pencil"] .zoom-floor__label {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.wsk-page[data-look="pencil"] .zoom-floor__label--small {
+  font-size: 21px;
+  font-weight: 400;
+}
+
+/* Desk */
+
+.zoom-desk,
+.zoom-desk__drawing {
+  position: absolute;
+  inset: 0;
+}
+
+.zoom-desk__drawing :is(path, rect, ellipse, circle) {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zoom-desk__surface {
+  fill: var(--wsk-fill);
+  stroke: var(--wsk-ink);
+  stroke-width: calc(var(--wsk-stroke) * 1.8);
+}
+
+.zoom-desk__fill,
+.zoom-desk__bezel {
+  fill: var(--wsk-paper);
+  stroke: var(--wsk-ink);
+  stroke-width: calc(var(--wsk-stroke) * 1.8);
+}
+
+.zoom-desk__bezel {
+  fill: var(--wsk-ink);
+}
+
+.wsk-page[data-look="blueprint"] .zoom-desk__bezel {
+  fill: var(--wsk-bg);
+}
+
+.zoom-desk__line {
+  fill: none;
+  stroke: var(--wsk-ink);
+  stroke-width: calc(var(--wsk-stroke) * 1.8);
+}
+
+.zoom-desk__faint {
+  fill: none;
+  stroke: var(--wsk-ink-2);
+  stroke-width: calc(var(--wsk-stroke) * 1.2);
+}
+
+.zoom-desk__dot {
+  fill: var(--wsk-accent);
+}
+
+.zoom-desk__sticky rect {
+  fill: var(--zoom-sticky);
+  stroke: color-mix(in srgb, var(--wsk-ink) 30%, transparent);
+  stroke-width: 1;
+}
+
+.wsk-page[data-look="blueprint"] .zoom-desk__sticky rect {
+  stroke: var(--wsk-accent);
+}
+
+.zoom-desk__sticky text {
+  fill: var(--wsk-ink);
+  font-family: var(--wsk-hand);
+  font-size: 15px;
+}
+
+.wsk-page[data-look="pencil"] .zoom-desk__sticky text {
+  font-size: 28px;
+}
+
+.zoom-desk__screen {
+  position: absolute;
+  width: 1120px;
+  height: 700px;
+  transform-origin: 0 0;
+}
+
+/* Component */
+
+.zoom-component,
+.zoom-code {
+  position: absolute;
+  inset: 0;
+}
+
+.zoom-component__marks {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.zoom-component__card {
+  fill: var(--wsk-paper);
+  stroke: var(--wsk-faint);
+  stroke-width: 5;
+}
+
+.zoom-component__ring {
+  fill: none;
+  stroke: var(--wsk-accent);
+  stroke-width: 4;
+  stroke-dasharray: 12 9;
+}
+
+.zoom-component__arrow {
+  fill: none;
+  stroke: var(--wsk-note);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zoom-component__row {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 59px;
+  cursor: pointer;
+}
+
+.zoom-component__input {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 92px;
+  height: 92px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.zoom-component__box {
+  display: grid;
+  flex: none;
+  border: calc(var(--wsk-stroke) * 5) solid var(--wsk-ink);
+  border-radius: 20px;
+  background: var(--wsk-paper);
+}
+
+.zoom-component__box svg {
+  width: 100%;
+  height: 100%;
+}
+
+.zoom-component__input:focus-visible + .zoom-component__box {
+  outline: 5px solid var(--wsk-accent);
+  outline-offset: 12px;
+}
+
+.zoom-component__tick {
+  fill: none;
+  stroke: var(--wsk-ink);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 320ms var(--wsk-ease);
+}
+
+.zoom-component__input:checked + .zoom-component__box .zoom-component__tick {
+  stroke-dashoffset: 0;
+}
+
+.zoom-component__label {
+  color: var(--wsk-ink);
+  font-family: var(--wsk-ui);
+  font-size: calc(var(--wsk-ui-size) * 5);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.zoom-component__note {
+  position: absolute;
+  color: var(--wsk-note);
+  font-family: var(--wsk-hand);
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.wsk-page[data-look="pencil"] .zoom-component__note {
+  font-size: 36px;
+  line-height: 1.02;
+}
+
+.zoom-component__note kbd {
+  padding: 0 8px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  font-family: var(--wsk-mono);
+  font-size: 0.75em;
+}
+
+.zoom-component__voice {
+  position: absolute;
+  display: grid;
+  gap: 8px;
+  width: 500px;
+}
+
+.zoom-component__voice .zoom-component__note {
+  position: static;
+}
+
+.zoom-component__note--small {
+  font-size: 15px;
+}
+
+.wsk-page[data-look="pencil"] .zoom-component__note--small {
+  font-size: 28px;
+}
+
+.zoom-component__said {
+  padding: 14px 18px;
+  border: calc(var(--wsk-stroke) * 1.5) solid var(--wsk-ink);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--wsk-paper);
+  color: var(--wsk-ink);
+  font-family: var(--wsk-mono);
+  font-size: 19px;
+}
+
+.zoom-component__pkg {
+  display: inline-block;
+  margin-block-end: 6px;
+  padding: 2px 14px;
+  border: 2px solid currentColor;
+  border-radius: 20px;
+  font-family: var(--wsk-mono);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+/* Code */
+
+.zoom-code__editor {
+  position: absolute;
+  inset-block-start: 52px;
+  inset-inline-start: 48px;
+  width: 1104px;
+  height: 616px;
+  overflow: hidden;
+  border: calc(var(--wsk-stroke) * 1.5) solid var(--wsk-ink);
+  border-radius: var(--wsk-r);
+  background: var(--wsk-paper);
+}
+
+.zoom-code__tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 20px;
+  border-block-end: var(--wsk-stroke) solid var(--wsk-faint);
+  background: var(--wsk-fill);
+  font-family: var(--wsk-mono);
+  font-size: 15px;
+}
+
+.zoom-code__file {
+  padding: 3px 12px;
+  border: var(--wsk-stroke) solid var(--wsk-ink);
+  border-radius: var(--wsk-r-small);
+  background: var(--wsk-paper);
+  font-weight: 600;
+}
+
+.zoom-code__path {
+  color: var(--wsk-ink-2);
+}
+
+.zoom-code__body {
+  margin: 0;
+  padding-block: 22px;
+  color: var(--wsk-ink);
+  font-family: var(--wsk-mono);
+  font-size: 19px;
+  line-height: 30px;
+  white-space: pre;
+}
+
+.zoom-code__line {
+  display: block;
+  font-family: inherit;
+}
+
+.zoom-code__line[data-marked] {
+  background: color-mix(in srgb, var(--wsk-accent) 13%, transparent);
+  box-shadow: inset 4px 0 0 var(--wsk-accent);
+}
+
+.zoom-code__number {
+  display: inline-block;
+  width: 72px;
+  padding-inline-end: 26px;
+  color: var(--wsk-ink-2);
+  text-align: end;
+  user-select: none;
+}
+
+.zoom-code__kw {
+  color: var(--wsk-note);
+  font-weight: 600;
+}
+
+/* Blueprint and wireframe have one accent colour, so keywords go bold in ink instead */
+.wsk-page:not([data-look="pencil"]) .zoom-code__kw {
+  color: var(--wsk-ink);
+  font-weight: 700;
+}
+
+.zoom-code__str,
+.zoom-code__tag {
+  color: var(--wsk-accent);
+}
+
+.zoom-code__type {
+  font-weight: 600;
+}
+
+.zoom-code__fn {
+  color: var(--wsk-note);
+}
+
+.zoom-code__note {
+  text-shadow:
+    0 0 6px var(--wsk-paper),
+    0 0 2px var(--wsk-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom__hint {
+    animation: none;
+  }
+}

@@ -1,0 +1,41 @@
+.stickers__row {
+  place-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding-block-end: 5rem;
+  padding-inline: calc(var(--sticker-overlap) / 2);
+}
+
+.stickers__item {
+  margin-inline: calc(var(--sticker-overlap) / -2);
+  rotate: calc(var(--sticker-tilt) * var(--tilt));
+  transition:
+    rotate 450ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    translate 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stickers__item:hover,
+.stickers__item:focus-visible {
+  z-index: 5;
+  rotate: 0deg;
+  scale: 1.07;
+  translate: 0 -0.375rem;
+}
+
+.stickers__item:active {
+  scale: 0.97;
+}
+
+.stickers__sticker {
+  display: block;
+  filter: drop-shadow(3px 0 0 #ffffff) drop-shadow(-3px 0 0 #ffffff) drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff) drop-shadow(0 6px 10px rgb(0 0 0 / 18%));
+}
+
+.stickers[data-theme="dark"] .stickers__sticker {
+  filter: drop-shadow(3px 0 0 #ffffff) drop-shadow(-3px 0 0 #ffffff) drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff) drop-shadow(0 8px 14px rgb(0 0 0 / 60%));
+}

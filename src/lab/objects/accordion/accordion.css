@@ -1,0 +1,205 @@
+.accordion {
+  --acc-width: 10.5rem;
+  --acc-height: 17rem;
+  --acc-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.accordion__stage {
+  place-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  width: 100%;
+  padding-block-end: 4rem;
+}
+
+.accordion__scroller {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding-block: 1rem;
+  perspective: 2000px;
+}
+
+.accordion__book {
+  position: relative;
+  width: var(--acc-width);
+  height: var(--acc-height);
+  transition: translate 900ms var(--acc-ease);
+}
+
+.accordion__panel {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--acc-width);
+  height: var(--acc-height);
+  padding: 0;
+  border: 0;
+  z-index: calc(20 - var(--i));
+  cursor: pointer;
+  transition:
+    translate 900ms var(--acc-ease) calc(var(--i) * 40ms),
+    transform 900ms var(--acc-ease) calc(var(--i) * 40ms);
+}
+
+.accordion__panel:focus-visible {
+  outline: 2px solid var(--obj-text);
+  outline-offset: 3px;
+}
+
+.accordion__cover {
+  display: grid;
+  justify-items: end;
+  padding: 1rem;
+  border-radius: 0.25rem;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 4%) 0 2px, transparent 2px 6px),
+    var(--acc-cover);
+  box-shadow:
+    0 2px 3px rgb(0 0 0 / 14%),
+    0 18px 36px rgb(0 0 0 / 16%);
+}
+
+.accordion__slip {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 0.375rem;
+  background: #f7f5ef;
+  color: #141414;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.accordion__slip small {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #75746e;
+}
+
+.accordion__page {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  padding: 0.875rem;
+  background: #f7f5ef;
+  color: #141414;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+  text-align: start;
+}
+
+.accordion__page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgb(0 0 0 / 7%), transparent 35%);
+  pointer-events: none;
+}
+
+.accordion__page:nth-child(odd)::after {
+  background: linear-gradient(to left, rgb(0 0 0 / 9%), transparent 35%);
+}
+
+.accordion__number {
+  color: #75746e;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.accordion__vertical {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.accordion__seal {
+  grid-row: 2;
+  grid-column: 1;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border: 3px solid var(--acc-seal);
+  border-radius: 0.375rem;
+  outline: 1px solid var(--acc-seal);
+  outline-offset: -7px;
+  color: var(--acc-seal);
+  rotate: var(--seal-tilt);
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+}
+
+.accordion__seal span {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.accordion__seal small {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.accordion__photo {
+  grid-row: 3;
+  grid-column: 1;
+}
+
+.accordion__date {
+  grid-row: 3;
+  grid-column: 2;
+  align-self: end;
+  color: #75746e;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.accordion[data-open] .accordion__panel {
+  translate: calc(var(--i) * var(--acc-width)) 0;
+}
+
+.accordion[data-open] .accordion__page:nth-child(even) {
+  transform: rotateY(var(--acc-fold));
+}
+
+.accordion[data-open] .accordion__page:nth-child(odd) {
+  transform: rotateY(calc(var(--acc-fold) * -1));
+}
+
+.accordion[data-open] .accordion__scroller {
+  justify-items: start;
+  overflow-x: auto;
+}
+
+.accordion[data-open] .accordion__book {
+  width: calc(var(--acc-width) * var(--acc-panels));
+}
+
+@media (min-width: 66rem) {
+  .accordion[data-open] .accordion__scroller {
+    justify-items: center;
+    overflow: visible;
+  }
+
+  .accordion[data-open] .accordion__book {
+    width: var(--acc-width);
+    translate: calc(var(--acc-width) * (var(--acc-panels) - 1) / -2) 0;
+  }
+}
