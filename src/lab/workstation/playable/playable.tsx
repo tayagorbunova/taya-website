@@ -1,13 +1,27 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type SubmitEvent } from "react";
 import type { VersionProps } from "../../version-props";
 import { Console } from "../shared/console";
-import { CARDS, CHECKLIST, CONVERSATION, CUSTOMER_REPLIES, TASKS, TRANSACTIONS, type Message, type TabId } from "../shared/data";
+import {
+  CARDS,
+  CHECKLIST,
+  CONVERSATION,
+  CUSTOMER_REPLIES,
+  TASKS,
+  TRANSACTIONS,
+  type Message,
+  type TabId,
+} from "../shared/data";
 import { Icon } from "../shared/icons";
 import { SCENE } from "../shared/layout";
 import { VISIBLE_PARTS, findPart, type PartId } from "../shared/parts";
 import { Fit, SketchPage } from "../shared/sketch";
 import { useAnchors } from "../shared/use-anchors";
-import { AccountsWidget, ComplianceWidget, TasksWidget, type ChecklistItem } from "../shared/widgets";
+import {
+  AccountsWidget,
+  ComplianceWidget,
+  TasksWidget,
+  type ChecklistItem,
+} from "../shared/widgets";
 import "./playable.css";
 
 const HINT_H = 44;
@@ -75,10 +89,14 @@ export function Playable({ values }: VersionProps) {
   const running = items.some((item) => item.busy);
 
   useEffect(() => {
-    if (!openPin) return;
+    if (!openPin) {
+      return;
+    }
 
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpenPin(null);
+      if (event.key === "Escape") {
+        setOpenPin(null);
+      }
     }
 
     window.addEventListener("keydown", onKey);
@@ -95,11 +113,13 @@ export function Playable({ values }: VersionProps) {
   }
 
   // One reply per burst: a new message restarts the wait
-  function send(event: FormEvent) {
+  function send(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = draft.trim();
 
-    if (!text) return;
+    if (!text) {
+      return;
+    }
 
     setDraft("");
     addMessage("agent", text);
@@ -117,20 +137,28 @@ export function Playable({ values }: VersionProps) {
   function toggleCard(id: string) {
     const card = cards.find((item) => item.id === id);
 
-    if (!card) return;
+    if (!card) {
+      return;
+    }
 
-    setCards((list) => list.map((item) => (item.id === id ? { ...item, frozen: !item.frozen } : item)));
+    setCards((list) =>
+      list.map((item) => (item.id === id ? { ...item, frozen: !item.frozen } : item)),
+    );
     addMessage("system", `Card ··${card.last4} ${card.frozen ? "unfrozen" : "frozen"} by you`);
   }
 
   function reviewNext() {
     const next = items.find((item) => !item.done);
 
-    if (!next || running) return;
+    if (!next || running) {
+      return;
+    }
 
     setItems((list) => list.map((item) => (item.id === next.id ? { ...item, busy: true } : item)));
     reviews.after(REVIEW_MS, () =>
-      setItems((list) => list.map((item) => (item.id === next.id ? { ...item, busy: false, done: true } : item))),
+      setItems((list) =>
+        list.map((item) => (item.id === next.id ? { ...item, busy: false, done: true } : item)),
+      ),
     );
   }
 
@@ -148,7 +176,9 @@ export function Playable({ values }: VersionProps) {
   function onBoardClick(event: MouseEvent<HTMLDivElement>) {
     const target = event.target as HTMLElement;
 
-    if (!target.closest(".play__pin, .play__note")) setOpenPin(null);
+    if (!target.closest(".play__pin, .play__note")) {
+      setOpenPin(null);
+    }
 
     if (target.closest(".wsk-topbar .wsk-button")) {
       showToast();
@@ -167,7 +197,9 @@ export function Playable({ values }: VersionProps) {
     setOpenPin((current) => (current === part ? null : part));
     const next = findPart(part);
 
-    if (next.tab) setTab(next.tab);
+    if (next.tab) {
+      setTab(next.tab);
+    }
   }
 
   const openPart = openPin ? findPart(openPin) : null;
@@ -184,7 +216,11 @@ export function Playable({ values }: VersionProps) {
             </svg>
           </p>
 
-          <div className="play__board" data-held={heldConfirmed ? "done" : "pending"} onClick={onBoardClick}>
+          <div
+            className="play__board"
+            data-held={heldConfirmed ? "done" : "pending"}
+            onClick={onBoardClick}
+          >
             <Console
               ref={consoleRef}
               tab={tab}
@@ -207,7 +243,13 @@ export function Playable({ values }: VersionProps) {
                 </form>
               }
               widgets={{
-                accounts: <AccountsWidget cards={cards} onToggleCard={toggleCard} heldConfirmed={heldConfirmed} />,
+                accounts: (
+                  <AccountsWidget
+                    cards={cards}
+                    onToggleCard={toggleCard}
+                    heldConfirmed={heldConfirmed}
+                  />
+                ),
                 compliance: <ComplianceWidget items={items} onRun={reviewNext} running={running} />,
                 tasks: <TasksWidget tasks={tasks} onToggleTask={toggleTask} />,
               }}
@@ -224,7 +266,9 @@ export function Playable({ values }: VersionProps) {
                 {VISIBLE_PARTS.map((part, index) => {
                   const anchor = anchors[part.id];
 
-                  if (!anchor) return null;
+                  if (!anchor) {
+                    return null;
+                  }
 
                   return (
                     <button
@@ -248,11 +292,19 @@ export function Playable({ values }: VersionProps) {
                     className="play__note"
                     style={{
                       width: NOTE_W,
-                      left: openAnchor.x + 18 + NOTE_W > SCENE.width ? openAnchor.x - 18 - NOTE_W : openAnchor.x + 18,
+                      left:
+                        openAnchor.x + 18 + NOTE_W > SCENE.width
+                          ? openAnchor.x - 18 - NOTE_W
+                          : openAnchor.x + 18,
                       top: Math.max(8, Math.min(openAnchor.y - 14, SCENE.height - NOTE_H)),
                     }}
                   >
-                    <button type="button" className="play__close" onClick={() => setOpenPin(null)} aria-label="Close note">
+                    <button
+                      type="button"
+                      className="play__close"
+                      onClick={() => setOpenPin(null)}
+                      aria-label="Close note"
+                    >
                       <Icon name="close" size={14} />
                     </button>
                     <p className="play__eyebrow wsk-hand">

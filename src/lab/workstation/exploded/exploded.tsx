@@ -83,7 +83,15 @@ const LAYERS: Layer[] = [
   },
 ];
 
-const PLATFORM = ["API clients", "Auth and permissions", "Forms", "Analytics", "Error tracking", "Hotkeys", "WebSockets"];
+const PLATFORM = [
+  "API clients",
+  "Auth and permissions",
+  "Forms",
+  "Analytics",
+  "Error tracking",
+  "Hotkeys",
+  "WebSockets",
+];
 
 // The stack's transform, mirrored here so labels and hover targets can be placed in flat scene pixels
 type Pose = { tilt: number; turn: number; gap: number; s: number; tx: number; ty: number };
@@ -130,7 +138,12 @@ function fit(tilt: number, turn: number, gap: number, box: Rect): Pose {
     }
   });
 
-  const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const [left, right, top, bottom] = [
+    Math.min(...xs),
+    Math.max(...xs),
+    Math.min(...ys),
+    Math.max(...ys),
+  ];
   const s = Math.min(1, box.w / (right - left), box.h / (bottom - top));
 
   return {
@@ -163,12 +176,16 @@ function spreadLabels(ys: number[]) {
   const order = ys.map((y, index) => ({ y, index })).sort((a, b) => a.y - b.y);
 
   order.forEach((item, i) => {
-    if (i > 0) item.y = Math.max(item.y, order[i - 1]!.y + LABEL_GAP);
+    if (i > 0) {
+      item.y = Math.max(item.y, order[i - 1]!.y + LABEL_GAP);
+    }
   });
 
   const overflow = order[order.length - 1]!.y - (H - 150);
 
-  if (overflow > 0) order.forEach((item) => (item.y -= overflow));
+  if (overflow > 0) {
+    order.forEach((item) => (item.y -= overflow));
+  }
 
   order.forEach((item, i) => {
     item.y = Math.max(item.y, 40 + i * LABEL_GAP);
@@ -176,159 +193,11 @@ function spreadLabels(ys: number[]) {
 
   const placed: number[] = [];
 
-  for (const item of order) placed[item.index] = item.y;
+  for (const item of order) {
+    placed[item.index] = item.y;
+  }
 
   return placed;
-}
-
-export function Exploded({ values }: VersionProps) {
-  const look = String(values.look);
-  const spread = Number(values.spread);
-  const tilt = Number(values.tilt);
-  const [flat, setFlat] = useState(false);
-  const [hovered, setHovered] = useState<LayerId | null>(null);
-  const apart = fit(tilt, TURN, spread, APART);
-  // A hair of gap when flat keeps the layers from fighting over the same depth
-  const pose = flat ? fit(0, 0, 0.6, TOGETHER) : apart;
-  const active = flat ? null : hovered;
-  const activeLayer = LAYERS.find((layer) => layer.id === active);
-
-  const anchors = LAYERS.map((layer, index) =>
-    project(apart, layerZ(index, spread) + (layer.id === active ? LIFT : 0), layer.anchor.x, layer.anchor.y),
-  );
-  const labelYs = spreadLabels(anchors.map((anchor) => anchor.y));
-
-  const stackStyle: CSSProperties = {
-    left: W / 2 - SCENE.width / 2,
-    top: H / 2 - SCENE.height / 2,
-    transform: `translate(${pose.tx}px, ${pose.ty}px) scale3d(${pose.s}, ${pose.s}, ${pose.s}) rotateX(${pose.tilt}deg) rotateZ(${pose.turn}deg)`,
-  };
-
-  function toggle() {
-    setFlat((current) => !current);
-    setHovered(null);
-  }
-
-  function hoverProps(id: LayerId) {
-    return {
-      onPointerEnter: () => setHovered(id),
-      onPointerLeave: () => setHovered((current) => (current === id ? null : current)),
-    };
-  }
-
-  return (
-    <SketchPage look={look} wobble={0} version="exploded">
-      <Fit width={W} height={H}>
-        <div className="exp" data-flat={flat || undefined} data-hover={active ?? undefined} onClick={toggle}>
-          <div className="exp__stage" style={{ perspective: PERSPECTIVE }}>
-            <div className="exp__stack" style={stackStyle}>
-              {LAYERS.map((layer, index) => (
-                <div
-                  key={layer.id}
-                  className="exp__layer"
-                  data-layer={layer.id}
-                  data-hover={layer.id === active || undefined}
-                  data-above={(activeLayer && index < LAYERS.indexOf(activeLayer)) || undefined}
-                  style={{ transform: `translateZ(${layerZ(index, pose.gap) + (layer.id === active ? LIFT : 0)}px)` }}
-                >
-                  {layer.only ? <Console only={layer.only} /> : layer.id === "ui" ? <DesignSheet /> : <PlatformPlate />}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Hover targets, drawn flat where each layer rests so a lifted layer never slides out from under the pointer */}
-          <svg className="exp__hits" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-            {[...LAYERS].reverse().map((layer) => {
-              const z = layerZ(LAYERS.indexOf(layer), spread);
-
-              return (
-                <g key={layer.id} {...hoverProps(layer.id)}>
-                  {layer.hits.map((rect) => (
-                    <polygon key={`${rect.x}-${rect.y}`} points={quad(apart, z, rect)} />
-                  ))}
-                </g>
-              );
-            })}
-          </svg>
-
-          <svg className="exp__leaders" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-            {LAYERS.map((layer, index) => {
-              const anchor = anchors[index]!;
-              const y = labelYs[index]!;
-
-              return (
-                <g key={layer.id} data-hover={layer.id === active || undefined}>
-                  <circle cx={anchor.x} cy={anchor.y} r={4} />
-                  <polyline points={`${anchor.x},${anchor.y} ${LABEL_X - 34},${y} ${LABEL_X - 8},${y}`} />
-                </g>
-              );
-            })}
-          </svg>
-
-          <ol className="exp__labels">
-            {LAYERS.map((layer, index) => (
-              <li key={layer.id} style={{ left: LABEL_X, top: labelYs[index] }}>
-                <button
-                  type="button"
-                  className="exp__label"
-                  data-hover={layer.id === active || undefined}
-                  tabIndex={flat ? -1 : undefined}
-                  onFocus={() => setHovered(layer.id)}
-                  onBlur={() => setHovered(null)}
-                  {...hoverProps(layer.id)}
-                >
-                  <span className="exp__label-title wsk-hand">
-                    <span className="exp__label-number">{index + 1}</span> {layer.title}
-                  </span>
-                  <span className="exp__label-pkg">{layer.pkg}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-
-          <header className="exp__caption">
-            <p className="exp__eyebrow wsk-hand">{OVERVIEW.where}</p>
-            <h2 className="exp__title wsk-hand">The console, taken apart</h2>
-            <p className="exp__line">{OVERVIEW.lines[1]}</p>
-            <button
-              type="button"
-              className="exp__toggle wsk-hand"
-              onClick={(event) => {
-                event.stopPropagation();
-                toggle();
-              }}
-            >
-              {flat ? "Take it apart" : "Put it back together"}
-            </button>
-          </header>
-
-          <aside className="exp__note" data-open={activeLayer ? true : undefined}>
-            {activeLayer ? <LayerNote layer={activeLayer} /> : <DefaultNote flat={flat} />}
-          </aside>
-
-          <dl className="exp__block">
-            <div>
-              <dt>Drawing</dt>
-              <dd>Workstation, assembly</dd>
-            </div>
-            <div>
-              <dt>Layers</dt>
-              <dd>5</dd>
-            </div>
-            <div>
-              <dt>Scale</dt>
-              <dd>Not to scale</dd>
-            </div>
-            <div>
-              <dt>Data</dt>
-              <dd>All invented</dd>
-            </div>
-          </dl>
-        </div>
-      </Fit>
-    </SketchPage>
-  );
 }
 
 function LayerNote({ layer }: { layer: Layer }) {
@@ -366,7 +235,9 @@ function DefaultNote({ flat }: { flat: boolean }) {
   return (
     <div className="exp__note-body exp__note-body--quiet" key={flat ? "flat" : "apart"}>
       <p className="exp__hint wsk-hand">
-        {flat ? "One screen again. Click anywhere to take it apart." : "Hover a layer to read about it. Click anywhere to put it back together."}
+        {flat
+          ? "One screen again. Click anywhere to take it apart."
+          : "Hover a layer to read about it. Click anywhere to put it back together."}
       </p>
       <p className="exp__note-small">{OVERVIEW.note}</p>
     </div>
@@ -448,5 +319,181 @@ function PlatformPlate() {
         ))}
       </ul>
     </section>
+  );
+}
+
+function LayerFace({ layer }: { layer: Layer }) {
+  if (layer.only) {
+    return <Console only={layer.only} />;
+  }
+
+  if (layer.id === "ui") {
+    return <DesignSheet />;
+  }
+
+  return <PlatformPlate />;
+}
+
+export function Exploded({ values }: VersionProps) {
+  const look = String(values.look);
+  const spread = Number(values.spread);
+  const tilt = Number(values.tilt);
+  const [flat, setFlat] = useState(false);
+  const [hovered, setHovered] = useState<LayerId | null>(null);
+  const apart = fit(tilt, TURN, spread, APART);
+  // A hair of gap when flat keeps the layers from fighting over the same depth
+  const pose = flat ? fit(0, 0, 0.6, TOGETHER) : apart;
+  const active = flat ? null : hovered;
+  const activeLayer = LAYERS.find((layer) => layer.id === active);
+
+  const anchors = LAYERS.map((layer, index) =>
+    project(
+      apart,
+      layerZ(index, spread) + (layer.id === active ? LIFT : 0),
+      layer.anchor.x,
+      layer.anchor.y,
+    ),
+  );
+  const labelYs = spreadLabels(anchors.map((anchor) => anchor.y));
+
+  const stackStyle: CSSProperties = {
+    left: W / 2 - SCENE.width / 2,
+    top: H / 2 - SCENE.height / 2,
+    transform: `translate(${pose.tx}px, ${pose.ty}px) scale3d(${pose.s}, ${pose.s}, ${pose.s}) rotateX(${pose.tilt}deg) rotateZ(${pose.turn}deg)`,
+  };
+
+  function toggle() {
+    setFlat((current) => !current);
+    setHovered(null);
+  }
+
+  function hoverProps(id: LayerId) {
+    return {
+      onPointerEnter: () => setHovered(id),
+      onPointerLeave: () => setHovered((current) => (current === id ? null : current)),
+    };
+  }
+
+  return (
+    <SketchPage look={look} wobble={0} version="exploded">
+      <Fit width={W} height={H}>
+        <div
+          className="exp"
+          data-flat={flat || undefined}
+          data-hover={active ?? undefined}
+          onClick={toggle}
+        >
+          <div className="exp__stage" style={{ perspective: PERSPECTIVE }}>
+            <div className="exp__stack" style={stackStyle}>
+              {LAYERS.map((layer, index) => (
+                <div
+                  key={layer.id}
+                  className="exp__layer"
+                  data-layer={layer.id}
+                  data-hover={layer.id === active || undefined}
+                  data-above={(activeLayer && index < LAYERS.indexOf(activeLayer)) || undefined}
+                  style={{
+                    transform: `translateZ(${layerZ(index, pose.gap) + (layer.id === active ? LIFT : 0)}px)`,
+                  }}
+                >
+                  <LayerFace layer={layer} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Hover targets, drawn flat where each layer rests so a lifted layer never slides out from under the pointer */}
+          <svg className="exp__hits" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+            {[...LAYERS].reverse().map((layer) => {
+              const z = layerZ(LAYERS.indexOf(layer), spread);
+
+              return (
+                <g key={layer.id} {...hoverProps(layer.id)}>
+                  {layer.hits.map((rect) => (
+                    <polygon key={`${rect.x}-${rect.y}`} points={quad(apart, z, rect)} />
+                  ))}
+                </g>
+              );
+            })}
+          </svg>
+
+          <svg className="exp__leaders" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+            {LAYERS.map((layer, index) => {
+              const anchor = anchors[index]!;
+              const y = labelYs[index]!;
+
+              return (
+                <g key={layer.id} data-hover={layer.id === active || undefined}>
+                  <circle cx={anchor.x} cy={anchor.y} r={4} />
+                  <polyline
+                    points={`${anchor.x},${anchor.y} ${LABEL_X - 34},${y} ${LABEL_X - 8},${y}`}
+                  />
+                </g>
+              );
+            })}
+          </svg>
+
+          <ol className="exp__labels">
+            {LAYERS.map((layer, index) => (
+              <li key={layer.id} style={{ left: LABEL_X, top: labelYs[index] }}>
+                <button
+                  type="button"
+                  className="exp__label"
+                  data-hover={layer.id === active || undefined}
+                  tabIndex={flat ? -1 : undefined}
+                  onFocus={() => setHovered(layer.id)}
+                  onBlur={() => setHovered(null)}
+                  {...hoverProps(layer.id)}
+                >
+                  <span className="exp__label-title wsk-hand">
+                    <span className="exp__label-number">{index + 1}</span> {layer.title}
+                  </span>
+                  <span className="exp__label-pkg">{layer.pkg}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+
+          <header className="exp__caption">
+            <p className="exp__eyebrow wsk-hand">{OVERVIEW.where}</p>
+            <h2 className="exp__title wsk-hand">The console, taken apart</h2>
+            <p className="exp__line">{OVERVIEW.lines[1]}</p>
+            <button
+              type="button"
+              className="exp__toggle wsk-hand"
+              onClick={(event) => {
+                event.stopPropagation();
+                toggle();
+              }}
+            >
+              {flat ? "Take it apart" : "Put it back together"}
+            </button>
+          </header>
+
+          <aside className="exp__note" data-open={activeLayer ? true : undefined}>
+            {activeLayer ? <LayerNote layer={activeLayer} /> : <DefaultNote flat={flat} />}
+          </aside>
+
+          <dl className="exp__block">
+            <div>
+              <dt>Drawing</dt>
+              <dd>Workstation, assembly</dd>
+            </div>
+            <div>
+              <dt>Layers</dt>
+              <dd>5</dd>
+            </div>
+            <div>
+              <dt>Scale</dt>
+              <dd>Not to scale</dd>
+            </div>
+            <div>
+              <dt>Data</dt>
+              <dd>All invented</dd>
+            </div>
+          </dl>
+        </div>
+      </Fit>
+    </SketchPage>
   );
 }

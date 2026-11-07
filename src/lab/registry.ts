@@ -11,7 +11,19 @@ import { swivel } from "./swivel/definition.ts";
 import { workstation } from "./workstation/definition.ts";
 import type { Controls, Exploration, Stage, State, Version } from "./types.ts";
 
-export const EXPLORATIONS: Exploration[] = [inside, drawing, workstation, swivel, sleeve, paper, portrait, folder, objects, album, direction];
+export const EXPLORATIONS: Exploration[] = [
+  inside,
+  drawing,
+  workstation,
+  swivel,
+  sleeve,
+  paper,
+  portrait,
+  folder,
+  objects,
+  album,
+  direction,
+];
 
 export function findExploration(id: string) {
   const exploration = EXPLORATIONS.find((candidate) => candidate.id === id);

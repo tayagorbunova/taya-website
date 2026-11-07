@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from "react";
-import { person } from "@/content/resume";
-import { Postmark } from "@/stamps/postmark";
-import { RubberStamp } from "@/stamps/rubber-stamp";
+import { person } from "@/lab/shared/resume";
+import { Postmark } from "@/lab/shared/stamps/postmark";
+import { RubberStamp } from "@/lab/shared/stamps/rubber-stamp";
 import type { VersionProps } from "../../version-props";
 import { INKS } from "../../album/shared/colours";
 import { PhotoStamp } from "../shared/photo-stamp";

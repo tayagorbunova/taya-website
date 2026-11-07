@@ -95,7 +95,8 @@
   height: 380px;
   border-radius: 2px;
   background:
-    repeating-linear-gradient(to bottom, transparent 0 20px, rgb(0 0 0 / 6%) 20px 21px) 0 30px / 100% 100% no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0 20px, rgb(0 0 0 / 6%) 20px 21px) 0 30px /
+      100% 100% no-repeat,
     #fbfaf6;
   box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
   rotate: -1deg;
@@ -142,8 +143,7 @@
   width: 260px;
   height: 280px;
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 18%), rgb(255 255 255 / 0%) 12%),
-    var(--mf-colour);
+    linear-gradient(180deg, rgb(255 255 255 / 18%), rgb(255 255 255 / 0%) 12%), var(--mf-colour);
   color: var(--mf-text);
   cursor: pointer;
   transform: perspective(900px) rotateX(0deg);

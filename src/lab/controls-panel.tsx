@@ -16,12 +16,21 @@ function formatValue(control: Control, value: number | string) {
   return control.kind === "range" ? `${value}${control.unit}` : String(value);
 }
 
-export function ControlsPanel({ explorationId, optionName, valuesKey, controls, values }: ControlsPanelProps) {
+export function ControlsPanel({
+  explorationId,
+  optionName,
+  valuesKey,
+  controls,
+  values,
+}: ControlsPanelProps) {
   const [copy, setCopy] = useState<CopyResult | null>(null);
   const fallbackRef = useRef<HTMLTextAreaElement>(null);
   const entries = Object.entries(controls);
   const settings = entries
-    .map(([name, control]) => `${control.label.toLowerCase()} ${formatValue(control, values[name] ?? control.default)}`)
+    .map(
+      ([name, control]) =>
+        `${control.label.toLowerCase()} ${formatValue(control, values[name] ?? control.default)}`,
+    )
     .join(", ");
   const line = `${explorationId} / ${optionName}: ${settings}`;
   const result = copy !== null && copy.line === line ? copy.status : null;
@@ -43,7 +52,11 @@ export function ControlsPanel({ explorationId, optionName, valuesKey, controls, 
   }
 
   if (entries.length === 0) {
-    return <p id="lab-controls" className="lab-controls">No controls for this one.</p>;
+    return (
+      <p id="lab-controls" className="lab-controls">
+        No controls for this one.
+      </p>
+    );
   }
 
   return (
@@ -63,7 +76,15 @@ export function ControlsPanel({ explorationId, optionName, valuesKey, controls, 
                 max={control.max}
                 step={control.step}
                 value={value}
-                onChange={(event) => setValue(explorationId, valuesKey, name, Number(event.target.value), control.default)}
+                onChange={(event) =>
+                  setValue(
+                    explorationId,
+                    valuesKey,
+                    name,
+                    Number(event.target.value),
+                    control.default,
+                  )
+                }
               />
             )}
             {control.kind === "colour" && (
@@ -71,14 +92,18 @@ export function ControlsPanel({ explorationId, optionName, valuesKey, controls, 
                 id={inputId}
                 type="color"
                 value={String(value)}
-                onChange={(event) => setValue(explorationId, valuesKey, name, event.target.value, control.default)}
+                onChange={(event) =>
+                  setValue(explorationId, valuesKey, name, event.target.value, control.default)
+                }
               />
             )}
             {control.kind === "choice" && (
               <select
                 id={inputId}
                 value={String(value)}
-                onChange={(event) => setValue(explorationId, valuesKey, name, event.target.value, control.default)}
+                onChange={(event) =>
+                  setValue(explorationId, valuesKey, name, event.target.value, control.default)
+                }
               >
                 {control.options.map((option) => (
                   <option key={option}>{option}</option>

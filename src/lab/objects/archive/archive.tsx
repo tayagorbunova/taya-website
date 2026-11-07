@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { contact, person } from "@/content/resume";
+import { contact, person } from "@/lab/shared/resume";
 import type { VersionProps } from "../../version-props";
 import { Loupe } from "../shared/loupe";
 import { PhotoStamp } from "../shared/photo-stamp";
@@ -77,7 +77,11 @@ export function Archive({ values }: VersionProps) {
               >
                 <span className="obj-label">{section.title}</span>
                 <Loupe isEnabled={values.loupe === "on"}>
-                  <PhotoStamp section={section} width={placement.width} ink={pops[section.id] ?? section.ink} />
+                  <PhotoStamp
+                    section={section}
+                    width={placement.width}
+                    ink={pops[section.id] ?? section.ink}
+                  />
                 </Loupe>
               </button>
             );

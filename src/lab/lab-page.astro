@@ -1,18 +1,32 @@
-<!doctype html>
+---
+import { LabApp } from "./lab-app";
+
+export function getStaticPaths() {
+  const ids = Object.keys(import.meta.glob("./*/page.tsx")).map((path) => path.split("/")[1]);
+
+  return [undefined, ...ids].map((path) => ({ params: { path } }));
+}
+---
+
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Taya</title>
+    <title>Lab</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Caveat:wght@500;700&family=Patrick+Hand&family=DM+Sans:opsz,wght@9..40,400..700&family=Geist+Mono:wght@400;500&family=Geist:wght@400..600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400..900&family=Schibsted+Grotesk:wght@400..800&display=swap"
     />
+    <style is:global>
+      /* Astro's dev toolbar sits on top of the lab's bar, and it can only be turned off for the whole dev server. */
+      astro-dev-toolbar {
+        display: none;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <LabApp client:only="react" />
   </body>
 </html>

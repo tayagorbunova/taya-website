@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Stamp } from "@/stamps/stamp";
+import { Stamp } from "@/lab/shared/stamps/stamp";
 import { INKS } from "../../album/shared/colours";
 import type { Ink, StampSection } from "./stamp-sections";
 import "./objects.css";
@@ -14,7 +14,13 @@ type PhotoStampProps = {
   style?: CSSProperties;
 };
 
-export function PhotoStamp({ section, width, ink = section.ink, className, style }: PhotoStampProps) {
+export function PhotoStamp({
+  section,
+  width,
+  ink = section.ink,
+  className,
+  style,
+}: PhotoStampProps) {
   const height = Math.round(width * 1.25);
 
   return (
@@ -30,7 +36,10 @@ export function PhotoStamp({ section, width, ink = section.ink, className, style
       <div
         className="photo-stamp__face"
         data-ink={ink}
-        style={{ color: LIGHT_TEXT.includes(ink) ? "#ffffff" : "#141414", fontSize: Math.max(7, width / 15) }}
+        style={{
+          color: LIGHT_TEXT.includes(ink) ? "#ffffff" : "#141414",
+          fontSize: Math.max(7, width / 15),
+        }}
       >
         <div className="photo-stamp__row">
           <span>{section.title}</span>

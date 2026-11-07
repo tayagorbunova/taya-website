@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
-import { person } from "@/content/resume";
-import { Stamp } from "@/stamps/stamp";
+import { person } from "@/lab/shared/resume";
+import { Stamp } from "@/lab/shared/stamps/stamp";
 import type { VersionProps } from "../../version-props";
 import { Loupe } from "../shared/loupe";
 import { PhotoStamp } from "../shared/photo-stamp";
@@ -26,7 +26,10 @@ export function Souvenir({ values }: VersionProps) {
   const [activeId, setActiveId] = useState<SectionId | null>(null);
   const { ref, scale } = useFitScale(SHEET_WIDTH);
   const hasLoupe = values.loupe === "on";
-  const style = { "--souvenir-name": `${values.name}rem`, "--souvenir-scale": scale } as CSSProperties;
+  const style = {
+    "--souvenir-name": `${values.name}rem`,
+    "--souvenir-scale": scale,
+  } as CSSProperties;
 
   function tear(id: SectionId) {
     setTorn((current) => (current.includes(id) ? current : [...current, id]));
@@ -71,7 +74,9 @@ export function Souvenir({ values }: VersionProps) {
                     aria-label={`Open ${section.title}`}
                     onClick={() => tear(section.id)}
                   >
-                    <span className="obj-label">{isTorn ? section.title : `Tear off: ${section.title}`}</span>
+                    <span className="obj-label">
+                      {isTorn ? section.title : `Tear off: ${section.title}`}
+                    </span>
                     <Loupe isEnabled={hasLoupe}>
                       <PhotoStamp section={section} width={STAMP_WIDTH} />
                     </Loupe>

@@ -1,4 +1,4 @@
-import { contact, person, skills } from "@/content/resume";
+import { contact, person, skills } from "@/lab/shared/resume";
 import type { VersionProps } from "../../version-props";
 import { CollectionStamp } from "../shared/collection-stamp";
 import { sections, type CollectionItem } from "../shared/collection";
@@ -50,7 +50,11 @@ export function Catalogue({ values }: VersionProps) {
               <p className="catalogue__note">{SECTION_NOTES[section.id]}</p>
               <ul className="catalogue__entries">
                 {section.items.map((item) => (
-                  <li key={item.id} className="catalogue__entry" style={{ gridTemplateColumns: `${size}px minmax(0, 1fr)` }}>
+                  <li
+                    key={item.id}
+                    className="catalogue__entry"
+                    style={{ gridTemplateColumns: `${size}px minmax(0, 1fr)` }}
+                  >
                     <CollectionStamp
                       item={item}
                       colour={stampColour(scheme, theme, item.number)}

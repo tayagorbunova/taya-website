@@ -1,6 +1,11 @@
 import type { Control, Exploration } from "../types.ts";
 
-const detail: Control = { kind: "choice", label: "Detail", options: ["labelled", "outline"], default: "labelled" };
+const detail: Control = {
+  kind: "choice",
+  label: "Detail",
+  options: ["labelled", "outline"],
+  default: "labelled",
+};
 
 export const drawing: Exploration = {
   id: "drawing",
@@ -12,7 +17,12 @@ export const drawing: Exploration = {
         id: "sheet",
         name: "Drawing sheet",
         controls: {
-          line: { kind: "choice", label: "Line", options: ["slate", "graphite", "teal"], default: "slate" },
+          line: {
+            kind: "choice",
+            label: "Line",
+            options: ["slate", "graphite", "teal"],
+            default: "slate",
+          },
           detail,
           grid: { kind: "choice", label: "Grid", options: ["off", "on"], default: "off" },
         },
@@ -21,7 +31,12 @@ export const drawing: Exploration = {
         id: "cyanotype",
         name: "Cyanotype",
         controls: {
-          tone: { kind: "choice", label: "Tone", options: ["slate", "prussian", "night"], default: "slate" },
+          tone: {
+            kind: "choice",
+            label: "Tone",
+            options: ["slate", "prussian", "night"],
+            default: "slate",
+          },
           detail,
           grid: { kind: "choice", label: "Grid", options: ["off", "on"], default: "on" },
         },
@@ -30,9 +45,22 @@ export const drawing: Exploration = {
         id: "axonometric",
         name: "Axonometric",
         controls: {
-          line: { kind: "choice", label: "Line", options: ["slate", "graphite", "teal"], default: "slate" },
+          line: {
+            kind: "choice",
+            label: "Line",
+            options: ["slate", "graphite", "teal"],
+            default: "slate",
+          },
           detail,
-          spread: { kind: "range", label: "Spread", min: 40, max: 200, step: 10, unit: "px", default: 120 },
+          spread: {
+            kind: "range",
+            label: "Spread",
+            min: 40,
+            max: 200,
+            step: 10,
+            unit: "px",
+            default: 120,
+          },
         },
       },
     ],

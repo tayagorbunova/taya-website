@@ -582,8 +582,7 @@ input.wsk-composer__input::placeholder {
 .wsk-card[data-frozen] {
   border-style: dashed;
   background:
-    repeating-linear-gradient(135deg, transparent 0 7px, var(--wsk-faint) 7px 8px),
-    var(--wsk-paper);
+    repeating-linear-gradient(135deg, transparent 0 7px, var(--wsk-faint) 7px 8px), var(--wsk-paper);
 }
 
 .wsk-card__chip {

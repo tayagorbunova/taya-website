@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Stamp } from "@/stamps/stamp";
+import { Stamp } from "@/lab/shared/stamps/stamp";
 import type { CollectionItem } from "./collection";
 import type { StampColour } from "./colours";
 import "./album.css";
@@ -13,7 +13,14 @@ type CollectionStampProps = {
   style?: CSSProperties;
 };
 
-export function CollectionStamp({ item, colour, width, showTitle = true, className, style }: CollectionStampProps) {
+export function CollectionStamp({
+  item,
+  colour,
+  width,
+  showTitle = true,
+  className,
+  style,
+}: CollectionStampProps) {
   const height = Math.round(width * 1.22);
 
   return (

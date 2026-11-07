@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { person } from "@/content/resume";
+import { person } from "@/lab/shared/resume";
 import type { VersionProps } from "../../version-props";
 import { INKS } from "../../album/shared/colours";
 import { PhotoStamp } from "../shared/photo-stamp";
@@ -53,7 +53,12 @@ export function Accordion({ values }: VersionProps) {
                 key={section.id}
                 type="button"
                 className="accordion__panel accordion__page"
-                style={{ "--i": index + 1, "--seal-tilt": `${SEAL_TILTS[index] ?? 0}deg` } as CSSProperties}
+                style={
+                  {
+                    "--i": index + 1,
+                    "--seal-tilt": `${SEAL_TILTS[index] ?? 0}deg`,
+                  } as CSSProperties
+                }
                 tabIndex={isOpen ? 0 : -1}
                 aria-label={`Open ${section.title}`}
                 onClick={() => setActiveId(section.id)}
@@ -72,7 +77,9 @@ export function Accordion({ values }: VersionProps) {
             ))}
           </div>
         </div>
-        <p className="obj-hint">{isOpen ? "Pick a page, or click the cover to fold it" : "Click the book to unfold it"}</p>
+        <p className="obj-hint">
+          {isOpen ? "Pick a page, or click the cover to fold it" : "Click the book to unfold it"}
+        </p>
       </div>
 
       <ObjectsFooter />

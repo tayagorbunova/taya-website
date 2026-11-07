@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { person } from "@/content/resume";
+import { person } from "@/lab/shared/resume";
 import type { VersionProps } from "../../version-props";
 import { Loupe } from "../shared/loupe";
 import { PhotoStamp } from "../shared/photo-stamp";
@@ -57,7 +57,11 @@ export function Pack({ values }: VersionProps) {
             <ol className="pack__index">
               {STAMP_SECTIONS.map((section) => (
                 <li key={section.id}>
-                  <button type="button" tabIndex={isOut ? 0 : -1} onClick={() => setActiveId(section.id)}>
+                  <button
+                    type="button"
+                    tabIndex={isOut ? 0 : -1}
+                    onClick={() => setActiveId(section.id)}
+                  >
                     <span className="pack__index-number">{section.number}</span>
                     <span className="pack__index-title">{section.title}</span>
                     <span className="pack__index-note">{sectionSummary(section.id)[0]}</span>

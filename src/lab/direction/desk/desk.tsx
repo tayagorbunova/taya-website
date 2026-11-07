@@ -1,6 +1,21 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
-import { contact, formatPeriod, jobs, offHours, person, projects, skills } from "@/content/resume";
-import { Stamp } from "@/stamps/stamp";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
+import {
+  contact,
+  formatPeriod,
+  jobs,
+  offHours,
+  person,
+  projects,
+  skills,
+} from "@/lab/shared/resume";
+import { Stamp } from "@/lab/shared/stamps/stamp";
 import type { VersionProps } from "../../version-props";
 import "./desk.css";
 
@@ -80,7 +95,14 @@ function ItemFace({ id }: { id: ItemId }) {
       return (
         <div className="desk-envelope">
           <span className="desk-envelope__flap" aria-hidden="true" />
-          <Stamp className="desk-envelope__stamp" width={58} height={70} notch={2.6} paper="var(--desk-ink)" inset={6}>
+          <Stamp
+            className="desk-envelope__stamp"
+            width={58}
+            height={70}
+            notch={2.6}
+            paper="var(--desk-ink)"
+            inset={6}
+          >
             <span className="desk-envelope__postage">T</span>
           </Stamp>
           <p className="desk-envelope__to">
@@ -242,7 +264,10 @@ export function Desk({ values }: VersionProps) {
     }
 
     drag.hasMoved = true;
-    setOffsets((current) => ({ ...current, [drag.id]: { x: drag.baseX + dx, y: drag.baseY + dy } }));
+    setOffsets((current) => ({
+      ...current,
+      [drag.id]: { x: drag.baseX + dx, y: drag.baseY + dy },
+    }));
   }
 
   function handlePointerUp(item: DeskItem) {
@@ -257,9 +282,7 @@ export function Desk({ values }: VersionProps) {
 
   return (
     <div className="desk" style={style}>
-      <p className="desk__caption">
-        The desk of {person.name} · drag things around, click to open
-      </p>
+      <p className="desk__caption">The desk of {person.name} · drag things around, click to open</p>
       <div className="desk__stage">
         {ITEMS.map((item) => {
           const offset = offsets[item.id] ?? { x: 0, y: 0 };

@@ -11,7 +11,20 @@ export const INKS = {
 type Ink = keyof typeof INKS;
 
 const SEQUENCES: Record<string, Ink[]> = {
-  pops: ["ink", "paper", "red", "grey", "ink", "blue", "paper", "ink", "yellow", "grey", "green", "paper"],
+  pops: [
+    "ink",
+    "paper",
+    "red",
+    "grey",
+    "ink",
+    "blue",
+    "paper",
+    "ink",
+    "yellow",
+    "grey",
+    "green",
+    "paper",
+  ],
   "all colour": ["red", "blue", "yellow", "green"],
   mono: ["ink", "paper", "grey"],
 };
@@ -28,10 +41,11 @@ export function stampColour(scheme: string, theme: string, number: number): Stam
   const sequence = SEQUENCES[scheme] ?? SEQUENCES.pops!;
   const ink = sequence[(number - 1) % sequence.length]!;
   const needsEdge = (theme === "light" && ink === "paper") || (theme === "dark" && ink === "ink");
+  const edgeInk = theme === "light" ? "#cfcec8" : "#4a4a47";
 
   return {
     paper: INKS[ink],
     text: LIGHT_TEXT.includes(ink) ? "#ffffff" : "#161616",
-    edge: needsEdge ? (theme === "light" ? "#cfcec8" : "#4a4a47") : "none",
+    edge: needsEdge ? edgeInk : "none",
   };
 }

@@ -28,10 +28,20 @@ export function Postmark({ label, middle, size = 64, waves = 0, className, style
       aria-hidden="true"
     >
       <defs>
-        <path id={arcId} d={`M ${r - textRadius} ${r} A ${textRadius} ${textRadius} 0 0 1 ${r + textRadius} ${r}`} />
+        <path
+          id={arcId}
+          d={`M ${r - textRadius} ${r} A ${textRadius} ${textRadius} 0 0 1 ${r + textRadius} ${r}`}
+        />
       </defs>
       <circle cx={r} cy={r} r={r - 0.5} fill="none" stroke="currentColor" strokeWidth="1.25" />
-      <circle cx={r} cy={r} r={r - size * 0.09} fill="none" stroke="currentColor" strokeWidth="0.6" />
+      <circle
+        cx={r}
+        cy={r}
+        r={r - size * 0.09}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="0.6"
+      />
       <text className="postmark__label" style={{ fontSize: size * 0.11 }}>
         <textPath href={`#${arcId}`} startOffset="50%" textAnchor="middle">
           {label}
@@ -56,7 +66,13 @@ export function Postmark({ label, middle, size = 64, waves = 0, className, style
         ).join(" ");
 
         return (
-          <path key={index} d={`M ${size + 4} ${y} ${d}`} fill="none" stroke="currentColor" strokeWidth="1" />
+          <path
+            key={index}
+            d={`M ${size + 4} ${y} ${d}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
         );
       })}
     </svg>

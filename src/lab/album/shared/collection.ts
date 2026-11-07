@@ -1,4 +1,4 @@
-import { formatPeriod, jobs, offHours, projects } from "@/content/resume";
+import { formatPeriod, jobs, offHours, projects } from "@/lab/shared/resume";
 
 export type CollectionItem = {
   id: string;

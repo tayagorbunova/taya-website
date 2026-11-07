@@ -1,10 +1,28 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type RefObject,
+} from "react";
 import type { VersionProps } from "../../version-props";
 import { Console } from "../shared/console";
 import { REGIONS, SCENE, type Rect } from "../shared/layout";
 import { OVERVIEW, findPart } from "../shared/parts";
 import { Fit, SketchPage } from "../shared/sketch";
-import { IDENTITY, VIEW, compose, easeInOut, frame, placeRect, toCss, zoomPath, type Cam, type Place } from "./camera";
+import {
+  IDENTITY,
+  VIEW,
+  compose,
+  easeInOut,
+  frame,
+  placeRect,
+  toCss,
+  zoomPath,
+  type Cam,
+  type Place,
+} from "./camera";
 import { BOX, CODE_SLOT, COMPONENT_RATIO, Code, Component } from "./component";
 import { Desk, SCREEN } from "./desk";
 import { Floor, MY_DESK } from "./floor";
@@ -82,7 +100,9 @@ function measure(root: HTMLElement): Measured {
   const row = root.querySelectorAll<HTMLElement>(".wsk-compliance .wsk-check-row")[3];
   const box = row?.querySelector<HTMLElement>(".wsk-checkbox");
 
-  if (!list || !row || !box) return FALLBACK;
+  if (!list || !row || !box) {
+    return FALLBACK;
+  }
 
   const listAt = offsetWithin(list, root);
   const rowAt = offsetWithin(row, root);
@@ -90,7 +110,12 @@ function measure(root: HTMLElement): Measured {
   const top = REGIONS.tabs.y;
 
   return {
-    panel: { x: REGIONS.tabs.x, y: top, w: REGIONS.tabs.w, h: listAt.y + list.offsetHeight + 20 - top },
+    panel: {
+      x: REGIONS.tabs.x,
+      y: top,
+      w: REGIONS.tabs.w,
+      h: listAt.y + list.offsetHeight + 20 - top,
+    },
     row: { x: rowAt.x, y: rowAt.y, w: row.offsetWidth, h: row.offsetHeight },
     box: { x: boxAt.x + box.offsetWidth / 2, y: boxAt.y + box.offsetHeight / 2 },
   };
@@ -103,18 +128,24 @@ function useMeasured(consoleRef: RefObject<HTMLElement | null>, look: string) {
     const root = consoleRef.current;
     let cancelled = false;
 
-    if (!root) return;
+    if (!root) {
+      return;
+    }
 
     const update = () => {
-      if (!cancelled) setMeasured(measure(root));
+      if (!cancelled) {
+        setMeasured(measure(root));
+      }
     };
     const observer = new ResizeObserver(update);
     const list = root.querySelector(".wsk-compliance .wsk-list");
 
     update();
-    document.fonts.ready.then(update);
+    void document.fonts.ready.then(update);
 
-    if (list) observer.observe(list);
+    if (list) {
+      observer.observe(list);
+    }
 
     return () => {
       cancelled = true;
@@ -157,18 +188,33 @@ function geometry(measured: Measured) {
   ];
 
   // What to click at each level to go one deeper
-  const hints: Rect[] = [MY_DESK, consoleRect, panel, placeRect(screen, measured.row), placeRect(component, box)];
+  const hints: Rect[] = [
+    MY_DESK,
+    consoleRect,
+    panel,
+    placeRect(screen, measured.row),
+    placeRect(component, box),
+  ];
 
   return { frames, hints, component };
 }
 
 function onScreen(cam: Cam, rect: Rect): Rect {
-  return { x: cam.s * rect.x + cam.x, y: cam.s * rect.y + cam.y, w: rect.w * cam.s, h: rect.h * cam.s };
+  return {
+    x: cam.s * rect.x + cam.x,
+    y: cam.s * rect.y + cam.y,
+    w: rect.w * cam.s,
+    h: rect.h * cam.s,
+  };
 }
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-type Flight = { path: (t: number) => Cam; start: number; duration: number; animations: Animation[] };
+type Flight = {
+  path: (t: number) => Cam;
+  duration: number;
+  animations: Animation[];
+};
 
 export function Zoom({ values }: VersionProps) {
   const look = String(values.look);
@@ -191,7 +237,9 @@ export function Zoom({ values }: VersionProps) {
   function go(next: number) {
     const target = Math.max(0, Math.min(LAST, next));
 
-    if (target === levelRef.current) return;
+    if (target === levelRef.current) {
+      return;
+    }
 
     levelRef.current = target;
     setLevel(target);
@@ -202,9 +250,14 @@ export function Zoom({ values }: VersionProps) {
   function currentCam() {
     const flight = flightRef.current;
 
-    if (!flight) return camRef.current;
+    if (!flight) {
+      return camRef.current;
+    }
 
-    return flight.path(easeInOut(Math.min(1, (performance.now() - flight.start) / flight.duration)));
+    const elapsed = flight.animations[0]!.currentTime;
+    const progress = typeof elapsed === "number" ? elapsed / flight.duration : 0;
+
+    return flight.path(easeInOut(Math.min(1, progress)));
   }
 
   function place(cam: Cam) {
@@ -222,7 +275,9 @@ export function Zoom({ values }: VersionProps) {
     shownRef.current = level;
 
     if (first || !levelChanged) {
-      if (!flightRef.current) place(target);
+      if (!flightRef.current) {
+        place(target);
+      }
 
       return;
     }
@@ -239,7 +294,10 @@ export function Zoom({ values }: VersionProps) {
     place(target);
 
     if (reducedMotion()) {
-      viewRef.current!.animate([{ opacity: 0.1 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
+      viewRef.current!.animate([{ opacity: 0.1 }, { opacity: 1 }], {
+        duration: 320,
+        easing: "ease-out",
+      });
       settle();
 
       return;
@@ -262,12 +320,14 @@ export function Zoom({ values }: VersionProps) {
         { duration },
       ),
     ];
-    const flight: Flight = { path, start: performance.now(), duration, animations };
+    const flight: Flight = { path, duration, animations };
 
     flightRef.current = flight;
     animations[0]!.finished.then(
       () => {
-        if (flightRef.current === flight) settle();
+        if (flightRef.current === flight) {
+          settle();
+        }
       },
       () => {},
     );
@@ -276,11 +336,17 @@ export function Zoom({ values }: VersionProps) {
   // Keyboard: + and −, or ArrowUp and ArrowDown. The lab owns ArrowLeft/Right, digits, R and H.
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
 
-      if (event.key === "+" || event.key === "=" || event.key === "ArrowUp") go(levelRef.current + 1);
-      else if (event.key === "-" || event.key === "_" || event.key === "ArrowDown") go(levelRef.current - 1);
-      else return;
+      if (event.key === "+" || event.key === "=" || event.key === "ArrowUp") {
+        go(levelRef.current + 1);
+      } else if (event.key === "-" || event.key === "_" || event.key === "ArrowDown") {
+        go(levelRef.current - 1);
+      } else {
+        return;
+      }
 
       event.preventDefault();
     }
@@ -301,7 +367,9 @@ export function Zoom({ values }: VersionProps) {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => (locked = false), 280);
 
-      if (locked || Math.abs(event.deltaY) < 3) return;
+      if (locked || Math.abs(event.deltaY) < 3) {
+        return;
+      }
 
       locked = true;
       go(levelRef.current + (event.deltaY < 0 ? 1 : -1));
@@ -324,11 +392,21 @@ export function Zoom({ values }: VersionProps) {
         <div className="zoom" style={{ "--zoom-speed": `${speed}ms` } as CSSProperties}>
           <div ref={viewRef} className="zoom__view" data-moving={moving || undefined}>
             {/* Root one: floor, desk, console. Hidden once the camera is past the console. */}
-            <div ref={floorRootRef} className="zoom__root" data-off={span[0] > 3 || undefined} aria-hidden="true" inert>
+            <div
+              ref={floorRootRef}
+              className="zoom__root"
+              data-off={span[0] > 3 || undefined}
+              aria-hidden="true"
+              inert
+            >
               <div className="zoom__layer" data-off={span[0] > 0 || undefined}>
                 <Floor />
               </div>
-              <div className="zoom__nest zoom__fade" data-on={level >= 1 || undefined} style={{ transform: toCss(DESK_PLACE) }}>
+              <div
+                className="zoom__nest zoom__fade"
+                data-on={level >= 1 || undefined}
+                style={{ transform: toCss(DESK_PLACE) }}
+              >
                 <Desk>
                   <Console ref={consoleRef} tab="compliance" />
                 </Desk>
@@ -336,7 +414,12 @@ export function Zoom({ values }: VersionProps) {
             </div>
 
             {/* Root two: the component, and the code inside its checkbox */}
-            <div ref={componentRootRef} className="zoom__root" data-off={span[1] < 4 || undefined} inert={level < 4}>
+            <div
+              ref={componentRootRef}
+              className="zoom__root"
+              data-off={span[1] < 4 || undefined}
+              inert={level < 4}
+            >
               <div className="zoom__fade" data-on={level >= 4 || undefined}>
                 <Component active={level === 4}>
                   <div
@@ -357,7 +440,12 @@ export function Zoom({ values }: VersionProps) {
                 className="zoom__hint"
                 // On the component the checkbox itself is for trying out, so only the label zooms
                 data-label-only={level === 4 || undefined}
-                style={{ left: hint.x - 6, top: hint.y - 6, width: hint.w + 12, height: hint.h + 12 }}
+                style={{
+                  left: hint.x - 6,
+                  top: hint.y - 6,
+                  width: hint.w + 12,
+                  height: hint.h + 12,
+                }}
                 onClick={() => go(level + 1)}
                 aria-label={`Zoom into the ${LEVELS[level + 1]!.name.toLowerCase()}`}
               >
@@ -395,10 +483,20 @@ export function Zoom({ values }: VersionProps) {
               </ol>
               <div className="zoom__buttons">
                 <span className="zoom__keys">scroll, or + and −</span>
-                <button type="button" className="zoom__button" onClick={() => go(level - 1)} disabled={level === 0}>
+                <button
+                  type="button"
+                  className="zoom__button"
+                  onClick={() => go(level - 1)}
+                  disabled={level === 0}
+                >
                   − Zoom out
                 </button>
-                <button type="button" className="zoom__button" onClick={() => go(level + 1)} disabled={level === LAST}>
+                <button
+                  type="button"
+                  className="zoom__button"
+                  onClick={() => go(level + 1)}
+                  disabled={level === LAST}
+                >
                   Zoom in +
                 </button>
               </div>

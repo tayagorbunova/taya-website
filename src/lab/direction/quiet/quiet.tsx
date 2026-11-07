@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import { contact, jobs, offHours, person, projects, skills } from "@/content/resume";
-import { Postmark } from "@/stamps/postmark";
-import { Stamp } from "@/stamps/stamp";
+import { contact, jobs, offHours, person, projects, skills } from "@/lab/shared/resume";
+import { Postmark } from "@/lab/shared/stamps/postmark";
+import { Stamp } from "@/lab/shared/stamps/stamp";
 import type { VersionProps } from "../../version-props";
 import "./quiet.css";
 

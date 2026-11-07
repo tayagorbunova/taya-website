@@ -54,7 +54,8 @@ export const projects: Project[] = [
   {
     name: "Scend",
     year: 2026,
-    summary: "A fragrance collection made of stamps: photograph a bottle, design its stamp, keep the set.",
+    summary:
+      "A fragrance collection made of stamps: photograph a bottle, design its stamp, keep the set.",
     tags: ["Next.js", "NestJS", "Konva"],
   },
   {

@@ -1,4 +1,4 @@
-import { contact, formatPeriod, jobs, offHours, person, projects } from "@/content/resume";
+import { contact, formatPeriod, jobs, offHours, person, projects } from "@/lab/shared/resume";
 import type { SectionId } from "./stamp-sections";
 
 export function sectionSummary(id: SectionId): string[] {

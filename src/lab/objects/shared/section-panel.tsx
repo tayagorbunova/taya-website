@@ -1,5 +1,13 @@
 import { useEffect, type ReactNode } from "react";
-import { contact, formatPeriod, jobs, offHours, person, projects, skills } from "@/content/resume";
+import {
+  contact,
+  formatPeriod,
+  jobs,
+  offHours,
+  person,
+  projects,
+  skills,
+} from "@/lab/shared/resume";
 import { STAMP_SECTIONS, type SectionId } from "./stamp-sections";
 import "./objects.css";
 

@@ -43,10 +43,25 @@ export type Message = {
 };
 
 export const CONVERSATION: Message[] = [
-  { id: "m1", from: "customer", text: "Hi! A payment to our flour supplier didn't go through this morning", time: "09:12" },
+  {
+    id: "m1",
+    from: "customer",
+    text: "Hi! A payment to our flour supplier didn't go through this morning",
+    time: "09:12",
+  },
   { id: "m2", from: "agent", text: "Morning Mia, let me take a look", time: "09:13" },
-  { id: "m3", from: "system", text: "Payment of £1,240.00 to Millstone Flour is on hold", time: "09:13" },
-  { id: "m4", from: "agent", text: "Found it. It needed a quick confirmation from us, all done. It should land within the hour.", time: "09:15" },
+  {
+    id: "m3",
+    from: "system",
+    text: "Payment of £1,240.00 to Millstone Flour is on hold",
+    time: "09:13",
+  },
+  {
+    id: "m4",
+    from: "agent",
+    text: "Found it. It needed a quick confirmation from us, all done. It should land within the hour.",
+    time: "09:15",
+  },
   { id: "m5", from: "customer", text: "Amazing, thank you!", time: "09:16" },
 ];
 

@@ -40,7 +40,13 @@ export function Cards({ values }: VersionProps) {
                 key={section.id}
                 className="cards__card"
                 data-top={isTop || undefined}
-                style={{ "--depth": depth, "--tilt": TILTS[depth] ?? 0, zIndex: 10 - depth } as CSSProperties}
+                style={
+                  {
+                    "--depth": depth,
+                    "--tilt": TILTS[depth] ?? 0,
+                    zIndex: 10 - depth,
+                  } as CSSProperties
+                }
                 aria-hidden={!isTop}
                 onClick={isTop ? showNext : undefined}
               >

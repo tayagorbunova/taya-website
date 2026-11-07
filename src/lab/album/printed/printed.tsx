@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import { person } from "@/content/resume";
-import { Stamp } from "@/stamps/stamp";
+import { person } from "@/lab/shared/resume";
+import { Stamp } from "@/lab/shared/stamps/stamp";
 import type { VersionProps } from "../../version-props";
 import { AlbumContact, AlbumHeader } from "../shared/album-header";
 import { CollectionStamp } from "../shared/collection-stamp";
@@ -45,7 +45,11 @@ export function Printed({ values }: VersionProps) {
                   {section.items.map((item) => (
                     <figure key={item.id} className="printed__box">
                       <div className="printed__frame">
-                        <CollectionStamp item={item} colour={stampColour(scheme, theme, item.number)} width={size} />
+                        <CollectionStamp
+                          item={item}
+                          colour={stampColour(scheme, theme, item.number)}
+                          width={size}
+                        />
                         <span className="printed__mount" aria-hidden="true" />
                       </div>
                       <figcaption className="printed__caption">
@@ -58,7 +62,13 @@ export function Printed({ values }: VersionProps) {
                   {hasEmpty && empty && (
                     <figure className="printed__box printed__box--empty">
                       <div className="printed__frame">
-                        <Stamp width={size} height={height} paper="transparent" edge="var(--alb-soft-rule)" edgeDash="3 3">
+                        <Stamp
+                          width={size}
+                          height={height}
+                          paper="transparent"
+                          edge="var(--alb-soft-rule)"
+                          edgeDash="3 3"
+                        >
                           <span className="printed__ghost">?</span>
                         </Stamp>
                       </div>

@@ -30,7 +30,11 @@ export function Folder({ values }: VersionProps) {
           <div className="folder__back" aria-hidden="true" />
           <ul className="folder__stamps">
             {STAMP_SECTIONS.map((section, index) => (
-              <li key={section.id} className="folder__stamp" style={{ "--i": index } as CSSProperties}>
+              <li
+                key={section.id}
+                className="folder__stamp"
+                style={{ "--i": index } as CSSProperties}
+              >
                 <button
                   type="button"
                   className="obj-stamp-button"

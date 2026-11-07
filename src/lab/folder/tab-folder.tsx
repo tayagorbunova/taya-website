@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { person } from "@/content/resume";
+import { person } from "@/lab/shared/resume";
 import { PhotoStamp } from "../objects/shared/photo-stamp";
 import { ObjectsFooter, SectionPanel } from "../objects/shared/section-panel";
 import { STAMP_SECTIONS, type SectionId } from "../objects/shared/stamp-sections";
@@ -64,7 +64,13 @@ export function TabFolder({ colour, text, open, peek, lift, frost, stamps }: Tab
             <div
               className="folder3d__back"
               aria-hidden="true"
-              style={{ left: FOLDER_LEFT, top: BACK_TOP, width: FOLDER_WIDTH, height: BACK_HEIGHT, clipPath: `path("${BACK_PATH}")` }}
+              style={{
+                left: FOLDER_LEFT,
+                top: BACK_TOP,
+                width: FOLDER_WIDTH,
+                height: BACK_HEIGHT,
+                clipPath: `path("${BACK_PATH}")`,
+              }}
             >
               <span className="folder3d__tab-text">{person.name} · Collected</span>
               <span className="folder3d__inside" />
@@ -73,7 +79,12 @@ export function TabFolder({ colour, text, open, peek, lift, frost, stamps }: Tab
             <div
               className="folder3d__sheet"
               aria-hidden="true"
-              style={{ left: FOLDER_LEFT + 18, top: SHEET_TOP, width: FOLDER_WIDTH - 36, height: FOLD_Y - SHEET_TOP - 8 }}
+              style={{
+                left: FOLDER_LEFT + 18,
+                top: SHEET_TOP,
+                width: FOLDER_WIDTH - 36,
+                height: FOLD_Y - SHEET_TOP - 8,
+              }}
             >
               <span>{person.name} — CV</span>
               <span>2019–2026</span>
@@ -113,7 +124,13 @@ export function TabFolder({ colour, text, open, peek, lift, frost, stamps }: Tab
             <div
               className="folder3d__front"
               aria-hidden="true"
-              style={{ left: FOLDER_LEFT, top: FRONT_TOP, width: FOLDER_WIDTH, height: FRONT_HEIGHT, clipPath: `path("${FRONT_PATH}")` }}
+              style={{
+                left: FOLDER_LEFT,
+                top: FRONT_TOP,
+                width: FOLDER_WIDTH,
+                height: FRONT_HEIGHT,
+                clipPath: `path("${FRONT_PATH}")`,
+              }}
               onClick={() => setIsOpen(!isOpen)}
             >
               <span className="folder3d__print">

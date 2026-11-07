@@ -8,7 +8,13 @@ type RubberStampProps = PropsWithChildren<{
   style?: CSSProperties;
 }>;
 
-export function RubberStamp({ colour = "currentColor", rotate = -6, className, style, children }: RubberStampProps) {
+export function RubberStamp({
+  colour = "currentColor",
+  rotate = -6,
+  className,
+  style,
+  children,
+}: RubberStampProps) {
   return (
     <span
       className={`rubber-stamp ${className ?? ""}`}

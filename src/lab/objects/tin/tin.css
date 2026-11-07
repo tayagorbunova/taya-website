@@ -71,7 +71,12 @@
   border: 0;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 50% 50%, transparent 60%, rgb(255 255 255 / 18%) 61%, transparent 63%),
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 60%,
+      rgb(255 255 255 / 18%) 61%,
+      transparent 63%
+    ),
     radial-gradient(circle at 50% 50%, transparent 78%, rgb(0 0 0 / 25%) 79%, transparent 81%),
     radial-gradient(circle at 30% 25%, var(--tin-light), var(--tin-colour) 55%, var(--tin-dark));
   box-shadow:

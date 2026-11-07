@@ -73,7 +73,9 @@
 }
 
 .sheet__cell {
-  transition: translate 200ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 200ms;
+  transition:
+    translate 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 200ms;
 }
 
 .sheet__cell[data-active] {

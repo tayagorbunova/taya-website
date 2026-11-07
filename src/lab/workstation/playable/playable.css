@@ -62,7 +62,10 @@
   cursor: pointer;
 }
 
-.play__board[data-held="pending"] .wsk-accounts .wsk-table__row:first-child:hover .wsk-badge::after {
+.play__board[data-held="pending"]
+  .wsk-accounts
+  .wsk-table__row:first-child:hover
+  .wsk-badge::after {
   content: " · confirm?";
 }
 

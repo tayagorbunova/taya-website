@@ -8,10 +8,19 @@ export function Desk({ children }: { children: ReactNode }) {
   return (
     <div className="zoom-desk">
       <span className="zoom-scene__paper" aria-hidden="true" />
-      <svg className="zoom-desk__drawing" viewBox="0 0 1200 720" width={1200} height={720} aria-hidden="true">
+      <svg
+        className="zoom-desk__drawing"
+        viewBox="0 0 1200 720"
+        width={1200}
+        height={720}
+        aria-hidden="true"
+      >
         {/* Desk: top surface, front edge, legs */}
         <path className="zoom-desk__surface" d="M130 470H1070L1160 606H40Z" />
-        <path className="zoom-desk__line" d="M40 606v30h1120v-30M76 636v84M1124 636v84M200 636v60M1000 636v60" />
+        <path
+          className="zoom-desk__line"
+          d="M40 606v30h1120v-30M76 636v84M1124 636v84M200 636v60M1000 636v60"
+        />
 
         {/* Plant */}
         <path className="zoom-desk__fill" d="M178 412h84l-10 66h-64Z" />
@@ -55,9 +64,15 @@ export function Desk({ children }: { children: ReactNode }) {
         <path className="zoom-desk__fill" d="M950 430v80c0 12 80 12 80 0v-80" />
         <ellipse className="zoom-desk__fill" cx={990} cy={430} rx={40} ry={9} />
         <path className="zoom-desk__line" d="M1030 448c30 0 30 46 0 46" />
-        <path className="zoom-desk__faint" d="M976 410c-10-14 10-22 0-38M1002 410c-10-14 10-22 0-38" />
+        <path
+          className="zoom-desk__faint"
+          d="M976 410c-10-14 10-22 0-38M1002 410c-10-14 10-22 0-38"
+        />
       </svg>
-      <div className="zoom-desk__screen" style={{ left: SCREEN.x, top: SCREEN.y, scale: String(SCREEN.w / SCENE.width) }}>
+      <div
+        className="zoom-desk__screen"
+        style={{ left: SCREEN.x, top: SCREEN.y, scale: String(SCREEN.w / SCENE.width) }}
+      >
         {children}
       </div>
     </div>

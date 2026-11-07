@@ -8,18 +8,18 @@ The owner is restarting the visual direction from scratch with new references. E
 
 What still holds:
 
-- The site: a small personal site with a resume and some fun things. Placeholder content is in `src/content/resume.ts`.
+- The site: a small personal site with a resume and some fun things. Placeholder content is in `src/lab/shared/resume.ts`.
 - The way of working: explorations in the lab at `/lab`, three versions by default named by character, live controls for two to five key values, visuals only until a winner is picked.
 - Site copy avoids em dashes.
 
 ### New references
 
-| Reference | What it is | What the owner takes from it |
-| --- | --- | --- |
-| Photo: "Meilleurs souvenirs" kit (owner's image) | Frosted translucent sleeves over flat coloured cards (slate blue, teal, coral) with a half-circle thumb cut, a white paper band wrapped round each with small monospace text; a sheet of outlined circles, triangles and squares shows through the frost | The folder for the home page |
-| [avara.xyz](https://avara.xyz/) | Black page, a centred row of four die-cut stickers with thick coloured outlines, logo and tiny links below. Hover tilts a sticker and shows its name in a small pill; stickers can be dragged anywhere | Website reference |
-| [Adi, "Stamp book animation" (X)](https://x.com/AdityaSur11/status/2105485353133969504) | A small stamp book on light grey with a frosted cover; on hover the stamps peek out of the side, on click the cover swings open and the stamps slide out; three swatches switch the cover colour | Animation reference |
-| Photo: red vellum over a photo booklet (owner's image) | A stack of photo cards held at one corner by a brass Chicago screw (screw post), with a sheet of translucent red vellum on top that swivels around the screw, like a fan deck. Pale blue background | To try next (2026-11-02) |
+| Reference                                                                               | What it is                                                                                                                                                                                                                                               | What the owner takes from it |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| Photo: "Meilleurs souvenirs" kit (owner's image)                                        | Frosted translucent sleeves over flat coloured cards (slate blue, teal, coral) with a half-circle thumb cut, a white paper band wrapped round each with small monospace text; a sheet of outlined circles, triangles and squares shows through the frost | The folder for the home page |
+| [avara.xyz](https://avara.xyz/)                                                         | Black page, a centred row of four die-cut stickers with thick coloured outlines, logo and tiny links below. Hover tilts a sticker and shows its name in a small pill; stickers can be dragged anywhere                                                   | Website reference            |
+| [Adi, "Stamp book animation" (X)](https://x.com/AdityaSur11/status/2105485353133969504) | A small stamp book on light grey with a frosted cover; on hover the stamps peek out of the side, on click the cover swings open and the stamps slide out; three swatches switch the cover colour                                                         | Animation reference          |
+| Photo: red vellum over a photo booklet (owner's image)                                  | A stack of photo cards held at one corner by a brass Chicago screw (screw post), with a sheet of translucent red vellum on top that swivels around the screw, like a fan deck. Pale blue background                                                      | To try next (2026-11-02)     |
 
 First brief (2026-11-02): in the centre of the screen, a folder like the one in the photo, with the text "Taya Gorbunova. Senior Frontend Engineer". On hover the folder opens slightly and a couple of stamps show: about, resume, projects.
 
@@ -103,13 +103,13 @@ The owner isn't a designer and doesn't want a generic, AI-looking site. The work
 
 ## Reference reactions
 
-| Reference                                          | Reaction                                                          |
-| -------------------------------------------------- | ----------------------------------------------------------------- |
-| [rsms.me](https://rsms.me)                         | Yes. White, black type, one tiny colour pop.                      |
-| [rauno.me](https://rauno.me)                       | Likes it, but too much for this site.                             |
-| [emilkowal.ski](https://emilkowal.ski)             | Yes for the calm and craft, but too simple; wants more fun.       |
-| [lynnandtonic.com](https://lynnandtonic.com)       | Not their vibe (old book contents page on paper).                 |
-| [eatock.com](https://eatock.com)                   | Not their vibe (raw, unstyled).                                   |
+| Reference                                    | Reaction                                                    |
+| -------------------------------------------- | ----------------------------------------------------------- |
+| [rsms.me](https://rsms.me)                   | Yes. White, black type, one tiny colour pop.                |
+| [rauno.me](https://rauno.me)                 | Likes it, but too much for this site.                       |
+| [emilkowal.ski](https://emilkowal.ski)       | Yes for the calm and craft, but too simple; wants more fun. |
+| [lynnandtonic.com](https://lynnandtonic.com) | Not their vibe (old book contents page on paper).           |
+| [eatock.com](https://eatock.com)             | Not their vibe (raw, unstyled).                             |
 
 Not yet reacted to: Eatock's [perforated stamp](https://eatock.com/2014/perforated-stamp/), Wim Crouwel's [number stamps](https://www.stedelijk.nl/en/collection/89523-wim-crouwel-cijferzegel), [Machin stamps](https://en.wikipedia.org/wiki/Machin_series).
 
@@ -130,7 +130,7 @@ Removed: **Terminal** (a retro office screen in a cream casing, monospace panels
 ### Reactions to the directions (2026-11-02)
 
 - **Album is the baseline**, but light should be the main version, with dark available as a switch.
-- Stamps standing on display alone don't make sense: stamps are always *on* or *in* something (an album, an envelope, a sheet). The next round explores what they sit on.
+- Stamps standing on display alone don't make sense: stamps are always _on_ or _in_ something (an album, an envelope, a sheet). The next round explores what they sit on.
 - **Poster's colours and typography are liked:** a monochrome base with random pops of bright red, blue and so on, in big tight Inter Tight.
 - Quiet is nice but too close to emilkowal.ski.
 

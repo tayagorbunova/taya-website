@@ -2,7 +2,15 @@ import type { ReactNode } from "react";
 import { useSceneScale } from "../shared/use-scene-scale";
 
 // Scales a fixed-size sheet down to fit the window
-export function Fit({ width, height, children }: { width: number; height: number; children: ReactNode }) {
+export function Fit({
+  width,
+  height,
+  children,
+}: {
+  width: number;
+  height: number;
+  children: ReactNode;
+}) {
   const scale = useSceneScale(width, height);
 
   return (

@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { person } from "@/content/resume";
+import { person } from "@/lab/shared/resume";
 import type { VersionProps } from "../../version-props";
 import { INKS } from "../../album/shared/colours";
 import { PhotoStamp } from "../shared/photo-stamp";
@@ -41,7 +41,9 @@ export function Tin({ values }: VersionProps) {
                 <div
                   key={section.id}
                   className="tin__cup"
-                  style={{ "--cx": `${cup.x}%`, "--cy": `${cup.y}%`, "--r": cup.r } as CSSProperties}
+                  style={
+                    { "--cx": `${cup.x}%`, "--cy": `${cup.y}%`, "--r": cup.r } as CSSProperties
+                  }
                 >
                   <button
                     type="button"
@@ -67,9 +69,7 @@ export function Tin({ values }: VersionProps) {
             <span className="tin__label">
               <span className="tin__label-mark">✳</span>
               <span className="tin__label-title">{values.label}</span>
-              <span className="tin__label-sub">
-                {person.name} · Est. 2019
-              </span>
+              <span className="tin__label-sub">{person.name} · Est. 2019</span>
             </span>
           </button>
         </div>

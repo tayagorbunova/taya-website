@@ -19,14 +19,20 @@ function measure(root: HTMLElement): Anchors {
     const tab = part.tab && root.querySelector<HTMLElement>(`[data-tab="${part.tab}"]`);
 
     if (tab) {
-      anchors[part.id] = { x: REGIONS.tabs.x + tab.offsetLeft + tab.offsetWidth - 4, y: REGIONS.tabs.y + 8 };
+      anchors[part.id] = {
+        x: REGIONS.tabs.x + tab.offsetLeft + tab.offsetWidth - 4,
+        y: REGIONS.tabs.y + 8,
+      };
     }
   }
 
   const button = root.querySelector<HTMLElement>(".wsk-topbar .wsk-button");
 
   if (button) {
-    anchors["design-system"] = { x: REGIONS.topbar.x + button.offsetLeft + 6, y: REGIONS.topbar.y + 8 };
+    anchors["design-system"] = {
+      x: REGIONS.topbar.x + button.offsetLeft + 6,
+      y: REGIONS.topbar.y + 8,
+    };
   }
 
   return anchors;
@@ -40,11 +46,15 @@ export function useAnchors(consoleRef: RefObject<HTMLElement | null>, look: stri
     const root = consoleRef.current;
     let cancelled = false;
 
-    if (!root) return;
+    if (!root) {
+      return;
+    }
 
     setAnchors(measure(root));
-    document.fonts.ready.then(() => {
-      if (!cancelled) setAnchors(measure(root));
+    void document.fonts.ready.then(() => {
+      if (!cancelled) {
+        setAnchors(measure(root));
+      }
     });
 
     return () => {

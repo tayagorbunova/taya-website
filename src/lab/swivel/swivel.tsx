@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { jobs, person, projects } from "@/content/resume";
+import { jobs, person, projects } from "@/lab/shared/resume";
 import { STAMPS, Stamp } from "../shared/stamp";
 import { useHoverOpen } from "../shared/use-hover-open";
 import { useSceneScale } from "../shared/use-scene-scale";
@@ -93,12 +93,20 @@ export function Swivel({ version, values }: SwivelProps) {
                 </span>
                 <div className="swivel__text">{CARD_TEXT[card.id]}</div>
                 <span className="swivel__stamp">
-                  <Stamp label={card.label} shape={card.shape} colour={card.colour} number={STAMPS.indexOf(card) + 1} />
+                  <Stamp
+                    label={card.label}
+                    shape={card.shape}
+                    colour={card.colour}
+                    number={STAMPS.indexOf(card) + 1}
+                  />
                 </span>
               </a>
             ))}
 
-            <div className="swivel__leaf swivel__vellum" style={{ "--k": 3, "--f": -0.5 } as CSSProperties}>
+            <div
+              className="swivel__leaf swivel__vellum"
+              style={{ "--k": 3, "--f": -0.5 } as CSSProperties}
+            >
               <h1 className="swivel__name">Taya Gorbunova.</h1>
               <p className="swivel__role">Senior Frontend Engineer</p>
             </div>

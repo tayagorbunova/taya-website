@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { contact, person } from "@/content/resume";
+import { contact, person } from "@/lab/shared/resume";
 import type { VersionProps } from "../../version-props";
 import { AlbumHeader } from "../shared/album-header";
 import { CollectionStamp } from "../shared/collection-stamp";
@@ -51,7 +51,10 @@ function Postcard({ item, sectionTitle, theme, scheme, rotate }: PostcardProps) 
             <span className="postcard__line">{item.period}</span>
           </span>
         </span>
-        <span className="postcard__side postcard__front" style={{ background: colour.paper, color: colour.text }}>
+        <span
+          className="postcard__side postcard__front"
+          style={{ background: colour.paper, color: colour.text }}
+        >
           <span className="postcard__big">{item.value}</span>
           <span className="postcard__front-title">{item.title}</span>
           <span className="postcard__greetings">Greetings from {person.name}</span>

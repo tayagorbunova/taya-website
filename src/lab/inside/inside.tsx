@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode }
 import { useSceneScale } from "../shared/use-scene-scale";
 import { Sleeve } from "../sleeve/sleeve";
 import type { TabId } from "../workstation/shared/data";
-import { findPart, type PartId } from "../workstation/shared/parts";
+import { findPart } from "../workstation/shared/parts";
 import { INTRO, noteFor, type NoteId } from "./notes";
 import { PAPER, Paper } from "./paper";
 import "../drawing/drawing.css";
@@ -21,7 +21,15 @@ const THUMB = 0.34;
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function Scaled({ width, height, children }: { width: number; height: number; children: ReactNode }) {
+function Scaled({
+  width,
+  height,
+  children,
+}: {
+  width: number;
+  height: number;
+  children: ReactNode;
+}) {
   const scale = useSceneScale(width, height);
 
   return (
@@ -80,7 +88,8 @@ export function Inside({ start, sketch, colour, detail, speed }: InsideProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const fromRect = useRef<DOMRect | null>(null);
   const active = hovered ?? pinned;
-  const activeTab = active && active !== "layers" && active !== "monorepo" ? findPart(active as PartId).tab : undefined;
+  const activeTab =
+    active && active !== "layers" && active !== "monorepo" ? findPart(active).tab : undefined;
   const tab = activeTab ?? chosenTab;
 
   function go(next: Stage) {
@@ -106,7 +115,9 @@ export function Inside({ start, sketch, colour, detail, speed }: InsideProps) {
     setPinned((current) => (current === note ? null : note));
     const next = note !== "layers" && note !== "monorepo" ? findPart(note).tab : undefined;
 
-    if (next) setChosenTab(next);
+    if (next) {
+      setChosenTab(next);
+    }
   }
 
   // The paper grows out of its place in the folder into the full sheet
@@ -114,7 +125,9 @@ export function Inside({ start, sketch, colour, detail, speed }: InsideProps) {
     const from = fromRect.current;
     const sheet = sheetRef.current;
 
-    if (stage !== "sheet" || !from || !sheet) return;
+    if (stage !== "sheet" || !from || !sheet) {
+      return;
+    }
 
     fromRect.current = null;
     const to = sheet.getBoundingClientRect();
@@ -122,7 +135,9 @@ export function Inside({ start, sketch, colour, detail, speed }: InsideProps) {
 
     sheet.animate(
       [
-        { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${scale}) rotate(-2deg)` },
+        {
+          transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${scale}) rotate(-2deg)`,
+        },
         { transform: "none" },
       ],
       { duration: speed, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
@@ -130,12 +145,22 @@ export function Inside({ start, sketch, colour, detail, speed }: InsideProps) {
   }, [stage, speed]);
 
   return (
-    <div className="in-page" data-sketch={sketch} data-colour={colour} data-detail={detail} data-stage={stage} data-leaving={leaving || undefined} style={{ "--in-speed": `${speed}ms` } as CSSProperties}>
+    <div
+      className="in-page"
+      data-sketch={sketch}
+      data-colour={colour}
+      data-detail={detail}
+      data-stage={stage}
+      data-leaving={leaving || undefined}
+      style={{ "--in-speed": `${speed}ms` } as CSSProperties}
+    >
       {stage === "folder" && (
         <div
           className="in-folder"
           onClickCapture={(event) => {
-            if ((event.target as Element).closest('a[href="#projects"]')) go("inside");
+            if ((event.target as Element).closest('a[href="#projects"]')) {
+              go("inside");
+            }
           }}
         >
           <Sleeve motion="swing" values={FOLDER_VALUES} />
@@ -153,7 +178,10 @@ export function Inside({ start, sketch, colour, detail, speed }: InsideProps) {
               <p className="in-inside__label">Projects</p>
 
               <div className="in-stack">
-                <div className="in-thumb in-thumb--blank" style={{ "--k": 0, "--r": "-7deg", "--x": "-300px" } as CSSProperties}>
+                <div
+                  className="in-thumb in-thumb--blank"
+                  style={{ "--k": 0, "--r": "-7deg", "--x": "-300px" } as CSSProperties}
+                >
                   <span className="in-thumb__lines" />
                   <span className="in-thumb__caption">More soon</span>
                 </div>
@@ -165,14 +193,24 @@ export function Inside({ start, sketch, colour, detail, speed }: InsideProps) {
                   onClick={() => go("sheet")}
                 >
                   <div ref={thumbRef} className="in-thumb__paper">
-                    <div style={{ scale: String(THUMB), transformOrigin: "0 0", width: PAPER.width, height: PAPER.height }}>
+                    <div
+                      style={{
+                        scale: String(THUMB),
+                        transformOrigin: "0 0",
+                        width: PAPER.width,
+                        height: PAPER.height,
+                      }}
+                    >
                       <Paper tab="accounts" labelled={labelled} active={null} />
                     </div>
                   </div>
                   <span className="in-thumb__caption">Workstation, 2022 to 2026</span>
                 </button>
 
-                <div className="in-thumb in-thumb--blank" style={{ "--k": 2, "--r": "6deg", "--x": "300px" } as CSSProperties}>
+                <div
+                  className="in-thumb in-thumb--blank"
+                  style={{ "--k": 2, "--r": "6deg", "--x": "300px" } as CSSProperties}
+                >
                   <span className="in-thumb__lines" />
                   <span className="in-thumb__caption">More soon</span>
                 </div>
@@ -190,7 +228,13 @@ export function Inside({ start, sketch, colour, detail, speed }: InsideProps) {
                 ← Projects
               </button>
               <div ref={sheetRef} className="in-sheet__paper">
-                <Paper tab={tab} labelled={labelled} active={active} onHover={setHovered} onPick={pick} />
+                <Paper
+                  tab={tab}
+                  labelled={labelled}
+                  active={active}
+                  onHover={setHovered}
+                  onPick={pick}
+                />
               </div>
               <aside className="in-sheet__text" style={{ width: TEXT_W }} aria-live="polite">
                 <Text active={active} />

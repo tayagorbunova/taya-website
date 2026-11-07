@@ -1,8 +1,12 @@
 import { useState, type CSSProperties } from "react";
-import { person } from "@/content/resume";
+import { person } from "@/lab/shared/resume";
 import { PhotoStamp } from "../objects/shared/photo-stamp";
 import { ObjectsFooter, SectionPanel } from "../objects/shared/section-panel";
-import { STAMP_SECTIONS, type SectionId, type StampSection } from "../objects/shared/stamp-sections";
+import {
+  STAMP_SECTIONS,
+  type SectionId,
+  type StampSection,
+} from "../objects/shared/stamp-sections";
 import { useFitScale } from "../objects/shared/use-fit-scale";
 import "../objects/shared/objects.css";
 import "./portrait-folder.css";
@@ -63,6 +67,18 @@ type StampSlotProps = {
   onOpen: (id: SectionId) => void;
 };
 
+function kicker(variant: PortraitVariant, material: PortraitFolderProps["material"]) {
+  if (variant === "side") {
+    return "Personnel file";
+  }
+
+  if (material === "paper" && variant === "elastic") {
+    return "Handle with care";
+  }
+
+  return "Collected";
+}
+
 function StampSlot({ section, slot, width, onOpen }: StampSlotProps) {
   return (
     <div
@@ -85,7 +101,16 @@ function StampSlot({ section, slot, width, onOpen }: StampSlotProps) {
   );
 }
 
-export function PortraitFolder({ variant, colour, text, open, lift, frost, material = "frosted", grain = 0 }: PortraitFolderProps) {
+export function PortraitFolder({
+  variant,
+  colour,
+  text,
+  open,
+  lift,
+  frost,
+  material = "frosted",
+  grain = 0,
+}: PortraitFolderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState<SectionId | null>(null);
   const { ref, scale } = useFitScale(SCENE_WIDTH, 1.25);
@@ -134,9 +159,7 @@ export function PortraitFolder({ variant, colour, text, open, lift, frost, mater
 
             <div className="portrait__front" onClick={() => setIsOpen(!isOpen)}>
               <div className="portrait__print">
-                <span className="portrait__kicker">
-                  {variant === "side" ? "Personnel file" : material === "paper" && variant === "elastic" ? "Handle with care" : "Collected"}
-                </span>
+                <span className="portrait__kicker">{kicker(variant, material)}</span>
                 <span className="portrait__name">{person.name}</span>
                 <span className="portrait__role">{person.role}</span>
               </div>

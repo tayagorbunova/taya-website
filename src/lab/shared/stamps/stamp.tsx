@@ -6,13 +6,13 @@ type StampProps = PropsWithChildren<{
   width: number;
   height: number;
   notch?: number;
-  paper?: string;
+  paper?: string | undefined;
   edge?: string;
   edgeWidth?: number;
   edgeDash?: string;
   inset?: number;
-  className?: string;
-  style?: CSSProperties;
+  className?: string | undefined;
+  style?: CSSProperties | undefined;
 }>;
 
 export function Stamp({
@@ -32,7 +32,13 @@ export function Stamp({
 
   return (
     <div className={`stamp ${className ?? ""}`} style={{ width, height, ...style }}>
-      <svg className="stamp__paper" viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden="true">
+      <svg
+        className="stamp__paper"
+        viewBox={`0 0 ${width} ${height}`}
+        width={width}
+        height={height}
+        aria-hidden="true"
+      >
         <path
           d={outline}
           fill={paper}

@@ -30,19 +30,34 @@ export function stampOutlinePath({ width, height, notch }: StampOutline) {
     commands.push(`L ${formatPoint(x - notch, 0)}`, `${notchArc} ${formatPoint(x + notch, 0)}`);
   }
 
-  commands.push(`L ${formatPoint(width - corner, 0)}`, `${cornerArc} ${formatPoint(width, corner)}`);
+  commands.push(
+    `L ${formatPoint(width - corner, 0)}`,
+    `${cornerArc} ${formatPoint(width, corner)}`,
+  );
 
   for (const y of rows) {
-    commands.push(`L ${formatPoint(width, y - notch)}`, `${notchArc} ${formatPoint(width, y + notch)}`);
+    commands.push(
+      `L ${formatPoint(width, y - notch)}`,
+      `${notchArc} ${formatPoint(width, y + notch)}`,
+    );
   }
 
-  commands.push(`L ${formatPoint(width, height - corner)}`, `${cornerArc} ${formatPoint(width - corner, height)}`);
+  commands.push(
+    `L ${formatPoint(width, height - corner)}`,
+    `${cornerArc} ${formatPoint(width - corner, height)}`,
+  );
 
   for (const x of [...columns].reverse()) {
-    commands.push(`L ${formatPoint(x + notch, height)}`, `${notchArc} ${formatPoint(x - notch, height)}`);
+    commands.push(
+      `L ${formatPoint(x + notch, height)}`,
+      `${notchArc} ${formatPoint(x - notch, height)}`,
+    );
   }
 
-  commands.push(`L ${formatPoint(corner, height)}`, `${cornerArc} ${formatPoint(0, height - corner)}`);
+  commands.push(
+    `L ${formatPoint(corner, height)}`,
+    `${cornerArc} ${formatPoint(0, height - corner)}`,
+  );
 
   for (const y of [...rows].reverse()) {
     commands.push(`L ${formatPoint(0, y + notch)}`, `${notchArc} ${formatPoint(0, y - notch)}`);

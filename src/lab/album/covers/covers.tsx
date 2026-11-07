@@ -1,7 +1,7 @@
-import { contact, person } from "@/content/resume";
-import { Postmark } from "@/stamps/postmark";
-import { RubberStamp } from "@/stamps/rubber-stamp";
-import { Stamp } from "@/stamps/stamp";
+import { contact, person } from "@/lab/shared/resume";
+import { Postmark } from "@/lab/shared/stamps/postmark";
+import { RubberStamp } from "@/lab/shared/stamps/rubber-stamp";
+import { Stamp } from "@/lab/shared/stamps/stamp";
 import type { VersionProps } from "../../version-props";
 import { AlbumHeader } from "../shared/album-header";
 import { CollectionStamp } from "../shared/collection-stamp";
@@ -36,9 +36,20 @@ function Cover({ item, sectionId, sectionTitle, theme, scheme, rotate, hasPostma
         {sectionTitle} · No. {item.number}
       </p>
       <div className="cover__corner">
-        <CollectionStamp item={item} colour={stampColour(scheme, theme, item.number)} width={68} showTitle={false} />
+        <CollectionStamp
+          item={item}
+          colour={stampColour(scheme, theme, item.number)}
+          width={68}
+          showTitle={false}
+        />
         {hasPostmark && (
-          <Postmark className="cover__postmark" label={sectionTitle} middle={item.year} size={64} waves={3} />
+          <Postmark
+            className="cover__postmark"
+            label={sectionTitle}
+            middle={item.year}
+            size={64}
+            waves={3}
+          />
         )}
       </div>
       <div className="cover__address">
@@ -98,7 +109,13 @@ export function Covers({ values }: VersionProps) {
           <article className="cover cover--reply">
             <p className="cover__from">Return to sender</p>
             <div className="cover__corner">
-              <Stamp width={68} height={83} paper="transparent" edge="var(--alb-muted)" edgeDash="3 3">
+              <Stamp
+                width={68}
+                height={83}
+                paper="transparent"
+                edge="var(--alb-muted)"
+                edgeDash="3 3"
+              >
                 <span className="cover__place-stamp">Your stamp here</span>
               </Stamp>
             </div>

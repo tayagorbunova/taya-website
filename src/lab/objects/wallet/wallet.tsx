@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { person } from "@/content/resume";
+import { person } from "@/lab/shared/resume";
 import type { VersionProps } from "../../version-props";
 import { INKS } from "../../album/shared/colours";
 import { PhotoStamp } from "../shared/photo-stamp";
@@ -23,7 +23,12 @@ export function Wallet({ values }: VersionProps) {
   } as CSSProperties;
 
   return (
-    <div className="obj wallet" data-open={isOpen || undefined} data-stitch={values.stitch} style={style}>
+    <div
+      className="obj wallet"
+      data-open={isOpen || undefined}
+      data-stitch={values.stitch}
+      style={style}
+    >
       <div className="wallet__stage">
         <div className="wallet__object">
           <div className="wallet__base">
@@ -67,7 +72,9 @@ export function Wallet({ values }: VersionProps) {
             </span>
           </button>
         </div>
-        <p className="obj-hint">{isOpen ? "Pick a stamp, or click the flap to close" : "Click the wallet to open it"}</p>
+        <p className="obj-hint">
+          {isOpen ? "Pick a stamp, or click the flap to close" : "Click the wallet to open it"}
+        </p>
       </div>
 
       <ObjectsFooter />

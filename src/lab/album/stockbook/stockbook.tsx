@@ -28,7 +28,11 @@ export function Stockbook({ values }: VersionProps) {
               </div>
               <ul className="stockbook__row">
                 {section.items.map((item, index) => (
-                  <li key={item.id} className="stockbook__slot" data-tilt={index % 2 === 0 ? "left" : "right"}>
+                  <li
+                    key={item.id}
+                    className="stockbook__slot"
+                    data-tilt={index % 2 === 0 ? "left" : "right"}
+                  >
                     <div className="stockbook__mount">
                       <CollectionStamp
                         className="stockbook__stamp"

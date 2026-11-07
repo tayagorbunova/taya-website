@@ -18,18 +18,50 @@ export function Component({ active, children }: { active: boolean; children: Rea
     <div className="zoom-component">
       <span className="zoom-scene__paper" aria-hidden="true" />
 
-      <svg className="zoom-component__marks" viewBox="0 0 1200 720" width={1200} height={720} aria-hidden="true">
+      <svg
+        className="zoom-component__marks"
+        viewBox="0 0 1200 720"
+        width={1200}
+        height={720}
+        aria-hidden="true"
+      >
         {/* The console row at 5×, running off the right edge the way the real one does */}
-        <rect className="zoom-component__card" x={BOX.x - 105} y={BOX.y - 105} width={1100} height={210} rx={24} />
-        <rect className="zoom-component__ring" x={BOX.x - 62} y={BOX.y - 62} width={124} height={124} rx={26} />
+        <rect
+          className="zoom-component__card"
+          x={BOX.x - 105}
+          y={BOX.y - 105}
+          width={1100}
+          height={210}
+          rx={24}
+        />
+        <rect
+          className="zoom-component__ring"
+          x={BOX.x - 62}
+          y={BOX.y - 62}
+          width={124}
+          height={124}
+          rx={26}
+        />
         {/* Arrows, from each note to the thing it names */}
         <path className="zoom-component__arrow" d="M196 196c26 16 44 42 58 92m-18-12 18 12 6-22" />
-        <path className="zoom-component__arrow" d="M186 556c40-10 84-44 106-122m-20 14 20-14 10 22" />
-        <path className="zoom-component__arrow" d="M700 214c-30 12-50 40-56 86m-12-20 12 20 16-16" />
-        <path className="zoom-component__arrow" d="M800 548c-14-30-30-64-44-138m-12 22 12-22 16 18" />
+        <path
+          className="zoom-component__arrow"
+          d="M186 556c40-10 84-44 106-122m-20 14 20-14 10 22"
+        />
+        <path
+          className="zoom-component__arrow"
+          d="M700 214c-30 12-50 40-56 86m-12-20 12 20 16-16"
+        />
+        <path
+          className="zoom-component__arrow"
+          d="M800 548c-14-30-30-64-44-138m-12 22 12-22 16 18"
+        />
       </svg>
 
-      <label className="zoom-component__row" style={{ left: BOX.x - BOX.size / 2, top: BOX.y - BOX.size / 2 }}>
+      <label
+        className="zoom-component__row"
+        style={{ left: BOX.x - BOX.size / 2, top: BOX.y - BOX.size / 2 }}
+      >
         <input
           className="zoom-component__input"
           type="checkbox"
@@ -37,7 +69,11 @@ export function Component({ active, children }: { active: boolean; children: Rea
           onChange={(event) => setChecked(event.target.checked)}
           tabIndex={active ? 0 : -1}
         />
-        <span className="zoom-component__box" style={{ width: BOX.size, height: BOX.size }} aria-hidden="true">
+        <span
+          className="zoom-component__box"
+          style={{ width: BOX.size, height: BOX.size }}
+          aria-hidden="true"
+        >
           <svg viewBox="0 0 92 92" width={92} height={92}>
             <path className="zoom-component__tick" d="M22 48l16 16 32-36" pathLength={1} />
           </svg>
@@ -56,7 +92,9 @@ export function Component({ active, children }: { active: boolean; children: Rea
         Try it
       </p>
       <div className="zoom-component__voice" style={{ left: 640, top: 70 }}>
-        <span className="zoom-component__note zoom-component__note--small">what a screen reader hears</span>
+        <span className="zoom-component__note zoom-component__note--small">
+          what a screen reader hears
+        </span>
         <span className="zoom-component__said">
           “Proof of address”, checkbox, {checked ? "checked" : "not checked"}
         </span>
@@ -92,7 +130,8 @@ export function Checkbox(props: CheckboxProps) {
 
 const MARKED_LINE = 8;
 
-const TOKEN = /("[^"]*")|\b(import|from|export|function|const|return|null)\b|(<\/?)([A-Za-z]+)|\b([A-Z]\w*)\b|\b([a-z]\w*)(?=\()/g;
+const TOKEN =
+  /("[^"]*")|\b(import|from|export|function|const|return|null)\b|(<\/?)([A-Za-z]+)|\b([A-Z]\w*)\b|\b([a-z]\w*)(?=\()/g;
 
 // A small tinter: keywords, strings, tags, types and calls, in the look's own inks
 function tint(line: string) {
@@ -103,25 +142,51 @@ function tint(line: string) {
     const [text, str, keyword, open, tag, type, call] = match;
     const at = match.index;
 
-    if (at > last) out.push(line.slice(last, at));
+    if (at > last) {
+      out.push(line.slice(last, at));
+    }
 
-    if (str) out.push(<span key={at} className="zoom-code__str">{str}</span>);
-    else if (keyword) out.push(<span key={at} className="zoom-code__kw">{keyword}</span>);
-    else if (open && tag)
+    if (str) {
+      out.push(
+        <span key={at} className="zoom-code__str">
+          {str}
+        </span>,
+      );
+    } else if (keyword) {
+      out.push(
+        <span key={at} className="zoom-code__kw">
+          {keyword}
+        </span>,
+      );
+    } else if (open && tag) {
       out.push(
         <span key={at}>
           {open}
           <span className="zoom-code__tag">{tag}</span>
         </span>,
       );
-    else if (type) out.push(<span key={at} className="zoom-code__type">{type}</span>);
-    else if (call) out.push(<span key={at} className="zoom-code__fn">{call}</span>);
-    else out.push(text);
+    } else if (type) {
+      out.push(
+        <span key={at} className="zoom-code__type">
+          {type}
+        </span>,
+      );
+    } else if (call) {
+      out.push(
+        <span key={at} className="zoom-code__fn">
+          {call}
+        </span>,
+      );
+    } else {
+      out.push(text);
+    }
 
     last = at + text.length;
   }
 
-  if (last < line.length) out.push(line.slice(last));
+  if (last < line.length) {
+    out.push(line.slice(last));
+  }
 
   return out;
 }
@@ -139,7 +204,11 @@ export function Code() {
         </header>
         <pre className="zoom-code__body">
           {lines.map((line, index) => (
-            <code key={index} className="zoom-code__line" data-marked={index + 1 === MARKED_LINE || undefined}>
+            <code
+              key={index}
+              className="zoom-code__line"
+              data-marked={index + 1 === MARKED_LINE || undefined}
+            >
               <span className="zoom-code__number" aria-hidden="true">
                 {index + 1}
               </span>
@@ -148,8 +217,17 @@ export function Code() {
           ))}
         </pre>
       </div>
-      <svg className="zoom-component__marks" viewBox="0 0 1200 720" width={1200} height={720} aria-hidden="true">
-        <path className="zoom-component__arrow" d="M1010 444c-10-40-40-70-96-88m22-10-22 10 14 20" />
+      <svg
+        className="zoom-component__marks"
+        viewBox="0 0 1200 720"
+        width={1200}
+        height={720}
+        aria-hidden="true"
+      >
+        <path
+          className="zoom-component__arrow"
+          d="M1010 444c-10-40-40-70-96-88m22-10-22 10 14 20"
+        />
       </svg>
       <p className="zoom-component__note zoom-code__note" style={{ left: 930, top: 456 }}>
         keyboard and

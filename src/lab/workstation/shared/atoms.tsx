@@ -3,7 +3,14 @@ import type { ReactNode } from "react";
 // The design-system pieces of the sketch. Each carries data-ds so a version can light them all up.
 
 export function Scribble({ width, thick }: { width: number | string; thick?: boolean }) {
-  return <span className="wsk-scribble" data-thick={thick || undefined} style={{ width }} aria-hidden="true" />;
+  return (
+    <span
+      className="wsk-scribble"
+      data-thick={thick || undefined}
+      style={{ width }}
+      aria-hidden="true"
+    />
+  );
 }
 
 export function Button({
@@ -14,8 +21,8 @@ export function Button({
 }: {
   children: ReactNode;
   primary?: boolean;
-  onClick?: () => void;
-  disabled?: boolean;
+  onClick?: (() => void) | undefined;
+  disabled?: boolean | undefined;
 }) {
   return (
     <button
@@ -40,11 +47,19 @@ export function Badge({ children, tone }: { children: ReactNode; tone?: "accent"
   );
 }
 
-export function Checkbox({ checked, busy }: { checked: boolean; busy?: boolean }) {
-  return <span className="wsk-checkbox" data-ds data-checked={checked || undefined} data-busy={busy || undefined} aria-hidden="true" />;
+export function Checkbox({ checked, busy }: { checked: boolean; busy?: boolean | undefined }) {
+  return (
+    <span
+      className="wsk-checkbox"
+      data-ds
+      data-checked={checked || undefined}
+      data-busy={busy || undefined}
+      aria-hidden="true"
+    />
+  );
 }
 
-export function Toggle({ on, onClick }: { on: boolean; onClick?: () => void }) {
+export function Toggle({ on, onClick }: { on: boolean; onClick?: (() => void) | undefined }) {
   return (
     <button
       type="button"
@@ -62,7 +77,11 @@ export function Toggle({ on, onClick }: { on: boolean; onClick?: () => void }) {
 
 export function Avatar({ initials, size = 32 }: { initials: string; size?: number }) {
   return (
-    <span className="wsk-avatar" style={{ width: size, height: size, fontSize: size * 0.4 }} aria-hidden="true">
+    <span
+      className="wsk-avatar"
+      style={{ width: size, height: size, fontSize: size * 0.4 }}
+      aria-hidden="true"
+    >
       {initials}
     </span>
   );

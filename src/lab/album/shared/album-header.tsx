@@ -1,4 +1,4 @@
-import { contact, person, skills } from "@/content/resume";
+import { contact, person, skills } from "@/lab/shared/resume";
 import "./album.css";
 
 export function AlbumHeader() {

@@ -36,7 +36,13 @@ function ShapeSheet() {
         const shape = SHEET_SHAPES[(index + row) % SHEET_SHAPES.length]!;
 
         return (
-          <svg key={index} x={8 + column * (size + gap)} y={8 + row * (size + 18)} width={size} height={size}>
+          <svg
+            key={index}
+            x={8 + column * (size + gap)}
+            y={8 + row * (size + 18)}
+            width={size}
+            height={size}
+          >
             <ShapeMark shape={shape} size={size} filled={index % 11 === 3} />
           </svg>
         );
@@ -71,11 +77,7 @@ export function Sleeve({ motion, values }: SleeveProps) {
     <main className="sleeve-page" data-motion={motion} style={style}>
       <div className="sleeve-page__frame">
         <div className="sleeve-page__scene">
-          <div
-            className="sleeve"
-            data-open={isOpen || undefined}
-            {...handlers}
-          >
+          <div className="sleeve" data-open={isOpen || undefined} {...handlers}>
             <div className="sleeve__shadow" aria-hidden="true" />
             <div className="sleeve__back" aria-hidden="true" />
             <div className="sleeve__sheet" aria-hidden="true">
@@ -91,7 +93,12 @@ export function Sleeve({ motion, values }: SleeveProps) {
                   style={{ "--i": index - 1, "--n": index } as CSSProperties}
                   onClick={(event) => event.preventDefault()}
                 >
-                  <Stamp label={stamp.label} shape={stamp.shape} colour={stamp.colour} number={index + 1} />
+                  <Stamp
+                    label={stamp.label}
+                    shape={stamp.shape}
+                    colour={stamp.colour}
+                    number={index + 1}
+                  />
                 </a>
               ))}
             </nav>

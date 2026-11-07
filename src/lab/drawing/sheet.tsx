@@ -37,7 +37,19 @@ function partFrom(event: PointerEvent) {
 }
 
 // Plan-view dimension line with end ticks and the length written in the middle
-function Dimension({ from, to, at, vertical, label }: { from: number; to: number; at: number; vertical?: boolean; label: string }) {
+function Dimension({
+  from,
+  to,
+  at,
+  vertical,
+  label,
+}: {
+  from: number;
+  to: number;
+  at: number;
+  vertical?: boolean;
+  label: string;
+}) {
   const mid = (from + to) / 2;
 
   return vertical ? (
@@ -69,8 +81,20 @@ export function Frame() {
 
   return (
     <g className="dr-frame">
-      <rect className="dr-faint" x={16} y={16} width={SHEET.width - 32} height={SHEET.height - 32} />
-      <rect className="dr-line dr-border" x={inner.x} y={inner.y} width={inner.w} height={inner.h} />
+      <rect
+        className="dr-faint"
+        x={16}
+        y={16}
+        width={SHEET.width - 32}
+        height={SHEET.height - 32}
+      />
+      <rect
+        className="dr-line dr-border"
+        x={inner.x}
+        y={inner.y}
+        width={inner.w}
+        height={inner.h}
+      />
       {Array.from({ length: columns }, (_, index) => {
         const x = inner.x + (inner.w / columns) * (index + 0.5);
 
@@ -79,12 +103,23 @@ export function Frame() {
             <text className="dr-text dr-small dr-ref" x={x} y={29} textAnchor="middle">
               {index + 1}
             </text>
-            <text className="dr-text dr-small dr-ref" x={x} y={SHEET.height - 21} textAnchor="middle">
+            <text
+              className="dr-text dr-small dr-ref"
+              x={x}
+              y={SHEET.height - 21}
+              textAnchor="middle"
+            >
               {index + 1}
             </text>
             {index > 0 && (
               <>
-                <line className="dr-faint" x1={inner.x + (inner.w / columns) * index} y1={16} x2={inner.x + (inner.w / columns) * index} y2={34} />
+                <line
+                  className="dr-faint"
+                  x1={inner.x + (inner.w / columns) * index}
+                  y1={16}
+                  x2={inner.x + (inner.w / columns) * index}
+                  y2={34}
+                />
                 <line
                   className="dr-faint"
                   x1={inner.x + (inner.w / columns) * index}
@@ -106,7 +141,12 @@ export function Frame() {
             <text className="dr-text dr-small dr-ref" x={25} y={y} textAnchor="middle">
               {letter}
             </text>
-            <text className="dr-text dr-small dr-ref" x={SHEET.width - 25} y={y} textAnchor="middle">
+            <text
+              className="dr-text dr-small dr-ref"
+              x={SHEET.width - 25}
+              y={y}
+              textAnchor="middle"
+            >
               {letter}
             </text>
           </g>
@@ -127,15 +167,28 @@ export function Sheet({ labelled, grid }: { labelled: boolean; grid: boolean }) 
     setPinned((current) => (current === part ? null : part));
     const next = findPart(part).tab;
 
-    if (next) setChosenTab(next);
+    if (next) {
+      setChosenTab(next);
+    }
   }
 
   return (
     <Fit width={SHEET.width} height={SHEET.height}>
       <div className="dr-sheet" data-active={active ?? undefined} data-grid={grid || undefined}>
-        <svg className="dr-svg" viewBox={`0 0 ${SHEET.width} ${SHEET.height}`} width={SHEET.width} height={SHEET.height}>
+        <svg
+          className="dr-svg"
+          viewBox={`0 0 ${SHEET.width} ${SHEET.height}`}
+          width={SHEET.width}
+          height={SHEET.height}
+        >
           <defs>
-            <pattern id="dr-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <pattern
+              id="dr-hatch"
+              width="7"
+              height="7"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
               <line className="dr-hatch-line" x1="0" y1="0" x2="0" y2="7" />
             </pattern>
             <pattern id="dr-grid" width="18" height="18" patternUnits="userSpaceOnUse">
@@ -143,7 +196,13 @@ export function Sheet({ labelled, grid }: { labelled: boolean; grid: boolean }) 
             </pattern>
           </defs>
 
-          <rect className="dr-grid" x={34} y={34} width={SHEET.width - 68} height={SHEET.height - 68} />
+          <rect
+            className="dr-grid"
+            x={34}
+            y={34}
+            width={SHEET.width - 68}
+            height={SHEET.height - 68}
+          />
           <Frame />
 
           <g
@@ -153,7 +212,9 @@ export function Sheet({ labelled, grid }: { labelled: boolean; grid: boolean }) 
             onClick={(event) => {
               const part = partFrom(event as unknown as PointerEvent);
 
-              if (part) pick(part);
+              if (part) {
+                pick(part);
+              }
             }}
           >
             <rect className="dr-line dr-paper" x={0} y={0} width={1120} height={700} rx={8} />
@@ -175,7 +236,12 @@ export function Sheet({ labelled, grid }: { labelled: boolean; grid: boolean }) 
               const ey = by + ((ay - by) / length) * BALLOON_R;
 
               return (
-                <g key={id} className="dr-callout" data-part={id} data-active={active === id || undefined}>
+                <g
+                  key={id}
+                  className="dr-callout"
+                  data-part={id}
+                  data-active={active === id || undefined}
+                >
                   <line className="dr-leader" x1={ex} y1={ey} x2={ax} y2={ay} />
                   <circle className="dr-anchor" cx={ax} cy={ay} r={2.6} />
                   <circle className="dr-balloon" cx={bx} cy={by} r={BALLOON_R} />

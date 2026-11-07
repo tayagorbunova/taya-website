@@ -1,10 +1,25 @@
 import type { CSSProperties, PointerEvent, ReactNode, Ref } from "react";
 import { Avatar, Badge, Button } from "./atoms";
-import { CONVERSATION, OPEN_CUSTOMERS, RAIL, TABS, customer, type Message, type RailId, type TabId } from "./data";
+import {
+  CONVERSATION,
+  OPEN_CUSTOMERS,
+  RAIL,
+  TABS,
+  customer,
+  type Message,
+  type RailId,
+  type TabId,
+} from "./data";
 import { Icon, type IconName } from "./icons";
 import { REGIONS, rectStyle, type RegionId } from "./layout";
 import type { PartId } from "./parts";
-import { AccountsWidget, ComplianceWidget, HistoryWidget, ProfileWidget, TasksWidget } from "./widgets";
+import {
+  AccountsWidget,
+  ComplianceWidget,
+  HistoryWidget,
+  ProfileWidget,
+  TasksWidget,
+} from "./widgets";
 
 // What the console looked like in a given year, for Time-lapse. Everything is on by default (2026).
 export type Flags = {
@@ -17,7 +32,13 @@ export type Flags = {
   modernControls: boolean;
 };
 
-export const ALL_FLAGS: Flags = { history: true, ask: true, cases: true, searchInside: true, modernControls: true };
+export const ALL_FLAGS: Flags = {
+  history: true,
+  ask: true,
+  cases: true,
+  searchInside: true,
+  modernControls: true,
+};
 
 const RAIL_ICONS: Record<RailId, IconName> = {
   chat: "chat",
@@ -60,6 +81,21 @@ function partFrom(event: PointerEvent) {
   return (element?.dataset.part as PartId | undefined) ?? null;
 }
 
+function defaultWidget(tab: TabId) {
+  switch (tab) {
+    case "profile":
+      return <ProfileWidget />;
+    case "accounts":
+      return <AccountsWidget />;
+    case "compliance":
+      return <ComplianceWidget />;
+    case "tasks":
+      return <TasksWidget />;
+    case "history":
+      return <HistoryWidget />;
+  }
+}
+
 export function Console({
   tab = "accounts",
   onTab,
@@ -84,7 +120,10 @@ export function Console({
   const dims = highlight !== null && highlight !== "design-system" && highlight !== "platform";
   const lit = (part: PartId) => (highlight === part ? true : undefined);
   const rail = RAIL.filter(
-    (item) => (item.id !== "ask" || flags.ask) && (item.id !== "cases" || flags.cases) && (item.id !== "search" || flags.searchInside),
+    (item) =>
+      (item.id !== "ask" || flags.ask) &&
+      (item.id !== "cases" || flags.cases) &&
+      (item.id !== "search" || flags.searchInside),
   );
 
   return (
@@ -102,21 +141,36 @@ export function Console({
           ? (event) => {
               const part = partFrom(event as unknown as PointerEvent);
 
-              if (part) onPartClick(part);
+              if (part) {
+                onPartClick(part);
+              }
             }
           : undefined
       }
     >
       {shows("rail") && (
-        <nav className="wsk-region wsk-rail" data-part="rail" data-lit={lit("rail")} style={rectStyle(REGIONS.rail)}>
+        <nav
+          className="wsk-region wsk-rail"
+          data-part="rail"
+          data-lit={lit("rail")}
+          style={rectStyle(REGIONS.rail)}
+        >
           <span className="wsk-rail__logo">ws</span>
           {rail.map((item) => (
-            <span key={item.id} className="wsk-rail__item" data-active={item.id === "chat" || undefined} title={item.label}>
+            <span
+              key={item.id}
+              className="wsk-rail__item"
+              data-active={item.id === "chat" || undefined}
+              title={item.label}
+            >
               <Icon name={RAIL_ICONS[item.id]} size={20} />
             </span>
           ))}
           {!flags.searchInside && (
-            <span className="wsk-rail__item wsk-rail__external" title="Customer search, a separate app">
+            <span
+              className="wsk-rail__item wsk-rail__external"
+              title="Customer search, a separate app"
+            >
               <Icon name="external" size={18} />
             </span>
           )}
@@ -127,7 +181,12 @@ export function Console({
       )}
 
       {shows("topbar") && (
-        <header className="wsk-region wsk-topbar" data-part="shell" data-lit={lit("shell")} style={rectStyle(REGIONS.topbar)}>
+        <header
+          className="wsk-region wsk-topbar"
+          data-part="shell"
+          data-lit={lit("shell")}
+          style={rectStyle(REGIONS.topbar)}
+        >
           {OPEN_CUSTOMERS.map((item, index) => (
             <span key={item.id} className="wsk-topbar__tab" data-active={index === 0 || undefined}>
               {item.label}
@@ -144,7 +203,12 @@ export function Console({
       )}
 
       {shows("chat") && (
-        <section className="wsk-region wsk-chat" data-part="chat" data-lit={lit("chat")} style={rectStyle(REGIONS.chat)}>
+        <section
+          className="wsk-region wsk-chat"
+          data-part="chat"
+          data-lit={lit("chat")}
+          style={rectStyle(REGIONS.chat)}
+        >
           <header className="wsk-chat__head">
             <Avatar initials="MH" />
             <div className="wsk-grow">
@@ -157,7 +221,9 @@ export function Console({
             {messages.map((message) => (
               <li key={message.id} className="wsk-message" data-from={message.from}>
                 <span className="wsk-message__bubble">{message.text}</span>
-                {message.from !== "system" && <span className="wsk-message__time">{message.time}</span>}
+                {message.from !== "system" && (
+                  <span className="wsk-message__time">{message.time}</span>
+                )}
               </li>
             ))}
             {typing && (
@@ -182,7 +248,12 @@ export function Console({
       )}
 
       {shows("tabs") && (
-        <nav className="wsk-region wsk-tabs" data-part="panel" data-lit={lit("panel")} style={rectStyle(REGIONS.tabs)}>
+        <nav
+          className="wsk-region wsk-tabs"
+          data-part="panel"
+          data-lit={lit("panel")}
+          style={rectStyle(REGIONS.tabs)}
+        >
           {tabs.map((item) => (
             <button
               key={item.id}
@@ -200,25 +271,15 @@ export function Console({
       )}
 
       {shows("widget") && (
-        <section className="wsk-region wsk-widget-slot" data-part={widgetPart} data-lit={lit(widgetPart)} style={rectStyle(REGIONS.widget)}>
+        <section
+          className="wsk-region wsk-widget-slot"
+          data-part={widgetPart}
+          data-lit={lit(widgetPart)}
+          style={rectStyle(REGIONS.widget)}
+        >
           {widgets?.[activeTab] ?? defaultWidget(activeTab)}
         </section>
       )}
     </div>
   );
-}
-
-function defaultWidget(tab: TabId) {
-  switch (tab) {
-    case "profile":
-      return <ProfileWidget />;
-    case "accounts":
-      return <AccountsWidget />;
-    case "compliance":
-      return <ComplianceWidget />;
-    case "tasks":
-      return <TasksWidget />;
-    case "history":
-      return <HistoryWidget />;
-  }
 }

@@ -28,7 +28,13 @@ function Layers() {
         return (
           <g key={name}>
             <path className="dr-line dr-paper" d={plane(y)} />
-            <line className="dr-faint dr-divider" x1={SIDE_X + 100} y1={y} x2={SIDE_X + 108} y2={y} />
+            <line
+              className="dr-faint dr-divider"
+              x1={SIDE_X + 100}
+              y1={y}
+              x2={SIDE_X + 108}
+              y2={y}
+            />
             <text className="dr-text dr-small" x={SIDE_X + 112} y={y + 3}>
               {name}
             </text>
@@ -129,7 +135,9 @@ export function Paper({ tab, labelled, active, onHover, onPick }: PaperProps) {
           ? (event) => {
               const note = noteFrom(event as unknown as PointerEvent);
 
-              if (note) onPick(note);
+              if (note) {
+                onPick(note);
+              }
             }
           : undefined
       }
@@ -138,7 +146,11 @@ export function Paper({ tab, labelled, active, onHover, onPick }: PaperProps) {
         {/* Graphite: the strokes show through a fine grain, like pencil on paper */}
         <filter id="in-graphite" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="4" />
-          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 1.75" result="grain" />
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.2 0 0 0 1.75"
+            result="grain"
+          />
           <feComposite in="SourceGraphic" in2="grain" operator="in" />
         </filter>
       </defs>
@@ -151,8 +163,18 @@ export function Paper({ tab, labelled, active, onHover, onPick }: PaperProps) {
       </text>
 
       <g className="in-drawing">
-        <g transform={`translate(${CONSOLE.x} ${CONSOLE.y}) scale(${CONSOLE.scale})`} className="in-console">
-          <rect className="dr-line in-console__frame" x={0} y={0} width={1120} height={700} rx={10} />
+        <g
+          transform={`translate(${CONSOLE.x} ${CONSOLE.y}) scale(${CONSOLE.scale})`}
+          className="in-console"
+        >
+          <rect
+            className="dr-line in-console__frame"
+            x={0}
+            y={0}
+            width={1120}
+            height={700}
+            rx={10}
+          />
           <Plan tab={tab} labelled={labelled} active={planActive} />
         </g>
 
@@ -161,7 +183,11 @@ export function Paper({ tab, labelled, active, onHover, onPick }: PaperProps) {
           <Caption y={240} text="Layers" />
           <Layers />
         </g>
-        <g className="in-side" data-part="design-system" data-lit={active === "design-system" || undefined}>
+        <g
+          className="in-side"
+          data-part="design-system"
+          data-lit={active === "design-system" || undefined}
+        >
           <rect className="dr-region" x={SIDE_X} y={282} width={180} height={150} />
           <Caption y={420} text={findPart("design-system").title} />
           <Components />

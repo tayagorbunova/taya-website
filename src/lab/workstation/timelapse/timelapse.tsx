@@ -33,7 +33,10 @@ const MILESTONES: Milestone[] = [
     year: 2022,
     short: "Joined",
     title: "Joined the team",
-    lines: ["I set up the MobX state architecture for the console.", "The chat still ran on JavaScript and Redux-Saga."],
+    lines: [
+      "I set up the MobX state architecture for the console.",
+      "The chat still ran on JavaScript and Redux-Saga.",
+    ],
     flags: { modernControls: false, history: false, ask: false, cases: false, searchInside: false },
     flash: "shell",
   },
@@ -89,7 +92,13 @@ const MILESTONES: Milestone[] = [
 const STACK: { label: string; values: Record<Year, string> }[] = [
   {
     label: "Language",
-    values: { 2022: "JavaScript", 2023: "TypeScript", 2024: "TypeScript", 2025: "TypeScript", 2026: "TypeScript" },
+    values: {
+      2022: "JavaScript",
+      2023: "TypeScript",
+      2024: "TypeScript",
+      2025: "TypeScript",
+      2026: "TypeScript",
+    },
   },
   {
     label: "State",
@@ -97,11 +106,23 @@ const STACK: { label: string; values: Record<Year, string> }[] = [
   },
   {
     label: "Components",
-    values: { 2022: "legacy kit", 2023: "legacy kit", 2024: "React Aria", 2025: "React Aria", 2026: "React Aria" },
+    values: {
+      2022: "legacy kit",
+      2023: "legacy kit",
+      2024: "React Aria",
+      2025: "React Aria",
+      2026: "React Aria",
+    },
   },
   {
     label: "Build",
-    values: { 2022: "CRA, Webpack", 2023: "CRA, Webpack", 2024: "CRA, Webpack", 2025: "Vite", 2026: "Vite" },
+    values: {
+      2022: "CRA, Webpack",
+      2023: "CRA, Webpack",
+      2024: "CRA, Webpack",
+      2025: "Vite",
+      2026: "Vite",
+    },
   },
 ];
 
@@ -148,6 +169,7 @@ export function Timelapse({ values }: VersionProps) {
   const consoleRef = useRef<HTMLDivElement>(null);
   const [year, setYear] = useState<Year>(FIRST);
   const [playing, setPlaying] = useState(autoplay);
+  const [seenAutoplay, setSeenAutoplay] = useState(autoplay);
   const [flash, setFlash] = useState<PartId | null>(null);
   const [chosenTab, setChosenTab] = useState<TabId | null>(null);
   const [externalY, setExternalY] = useState<number | null>(null);
@@ -156,20 +178,30 @@ export function Timelapse({ values }: VersionProps) {
   const merged = year >= 2025;
   const tab = chosenTab ?? (year >= 2026 ? "history" : "accounts");
 
-  useEffect(() => setPlaying(autoplay), [autoplay]);
+  if (autoplay !== seenAutoplay) {
+    setSeenAutoplay(autoplay);
+    setPlaying(autoplay);
+  }
 
   // Autoplay walks the milestones on a loop
   useEffect(() => {
-    if (!playing) return;
+    if (!playing) {
+      return;
+    }
 
-    const timer = window.setTimeout(() => setYear((y) => (y >= LAST ? FIRST : ((y + 1) as Year))), STEP_MS);
+    const timer = window.setTimeout(
+      () => setYear((y) => (y >= LAST ? FIRST : ((y + 1) as Year))),
+      STEP_MS,
+    );
 
     return () => window.clearTimeout(timer);
   }, [playing, year]);
 
   // Whatever changed this year gets a brief accent
   useEffect(() => {
-    if (seenYear.current === year) return;
+    if (seenYear.current === year) {
+      return;
+    }
 
     seenYear.current = year;
     setChosenTab(null);
@@ -198,7 +230,13 @@ export function Timelapse({ values }: VersionProps) {
       <Fit width={W} height={H}>
         <div className="tl" data-year={year}>
           <div className="tl__board">
-            <Console ref={consoleRef} flags={current.flags} highlight={flash} tab={tab} onTab={setChosenTab} />
+            <Console
+              ref={consoleRef}
+              flags={current.flags}
+              highlight={flash}
+              tab={tab}
+              onTab={setChosenTab}
+            />
 
             {/* Stickers on the console for changes it can't show by itself */}
             <span
@@ -216,7 +254,10 @@ export function Timelapse({ values }: VersionProps) {
               {merged ? "lives in the monorepo" : "its own repo, released on its own"}
             </span>
             {externalY !== null && (
-              <span className="tl__aside wsk-hand" style={{ left: REGIONS.rail.w + 8, top: externalY }}>
+              <span
+                className="tl__aside wsk-hand"
+                style={{ left: REGIONS.rail.w + 8, top: externalY }}
+              >
                 ← customer search, still a separate app
               </span>
             )}
@@ -241,7 +282,11 @@ export function Timelapse({ values }: VersionProps) {
                   const before = year > FIRST ? row.values[(year - 1) as Year] : now;
 
                   return (
-                    <div key={row.label} className="tl__stack-row" data-changed={before !== now || undefined}>
+                    <div
+                      key={row.label}
+                      className="tl__stack-row"
+                      data-changed={before !== now || undefined}
+                    >
                       <dt>{row.label}</dt>
                       <dd>
                         {before !== now && <s>{before}</s>}
@@ -254,7 +299,9 @@ export function Timelapse({ values }: VersionProps) {
             </section>
 
             <section className="tl__repos" data-merged={merged || undefined}>
-              <p className="tl__label wsk-hand">{merged ? "One monorepo, 40+ widgets" : "About 35 repos, each released on its own"}</p>
+              <p className="tl__label wsk-hand">
+                {merged ? "One monorepo, 40+ widgets" : "About 35 repos, each released on its own"}
+              </p>
               <div className="tl__repos-field">
                 <span className="tl__mono">
                   <span className="tl__mono-name">@ws/widgets</span>
@@ -299,13 +346,26 @@ export function Timelapse({ values }: VersionProps) {
             </div>
 
             <div className="tl__slider">
-              <svg className="tl__track wsk-sketchy" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+              <svg
+                className="tl__track wsk-sketchy"
+                viewBox="0 0 1000 40"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
                 <path d="M2 21 C 160 17, 330 25, 500 20 S 840 17, 998 21" />
-                <path className="tl__track-done" d="M2 21 C 160 17, 330 25, 500 20 S 840 17, 998 21" pathLength={1} style={{ strokeDashoffset: 1 - progress }} />
+                <path
+                  className="tl__track-done"
+                  d="M2 21 C 160 17, 330 25, 500 20 S 840 17, 998 21"
+                  pathLength={1}
+                  style={{ strokeDashoffset: 1 - progress }}
+                />
               </svg>
               <ol className="tl__ticks">
                 {MILESTONES.map((item, index) => (
-                  <li key={item.year} style={{ left: `${(index / (MILESTONES.length - 1)) * 100}%` }}>
+                  <li
+                    key={item.year}
+                    style={{ left: `${(index / (MILESTONES.length - 1)) * 100}%` }}
+                  >
                     <button
                       type="button"
                       className="tl__tick"
@@ -323,7 +383,11 @@ export function Timelapse({ values }: VersionProps) {
                   </li>
                 ))}
               </ol>
-              <span className="tl__thumb wsk-hand" style={{ left: `${progress * 100}%` }} aria-hidden="true">
+              <span
+                className="tl__thumb wsk-hand"
+                style={{ left: `${progress * 100}%` }}
+                aria-hidden="true"
+              >
                 {year}
               </span>
               <input

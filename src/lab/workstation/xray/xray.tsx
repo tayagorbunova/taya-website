@@ -46,7 +46,12 @@ const ATOMS = new Set(["<Button>", "<Badge>", "<Checkbox>", "<Toggle>"]);
 const ZONES: RegionId[] = ["rail", "topbar", "chat", "tabs", "widget"];
 
 function inside(rect: Rect, point: Point) {
-  return point.x >= rect.x && point.x <= rect.x + rect.w && point.y >= rect.y && point.y <= rect.y + rect.h;
+  return (
+    point.x >= rect.x &&
+    point.x <= rect.x + rect.w &&
+    point.y >= rect.y &&
+    point.y <= rect.y + rect.h
+  );
 }
 
 function measure(root: HTMLElement): Outline[] {
@@ -63,9 +68,16 @@ function measure(root: HTMLElement): Outline[] {
         w: rect.width / scale,
         h: rect.height / scale,
       };
-      const zone = ZONES.find((id) => inside(REGIONS[id], { x: outline.x + 1, y: outline.y + 1 })) ?? "widget";
+      const zone =
+        ZONES.find((id) => inside(REGIONS[id], { x: outline.x + 1, y: outline.y + 1 })) ?? "widget";
 
-      outlines.push({ ...outline, id: `${probe.selector}-${index}`, label: probe.label, ds: Boolean(probe.ds), zone });
+      outlines.push({
+        ...outline,
+        id: `${probe.selector}-${index}`,
+        label: probe.label,
+        ds: Boolean(probe.ds),
+        zone,
+      });
     });
   }
 
@@ -80,15 +92,19 @@ function useOutlines(consoleRef: RefObject<HTMLElement | null>, look: string, ta
     const root = consoleRef.current;
     let cancelled = false;
 
-    if (!root) return;
+    if (!root) {
+      return;
+    }
 
     const run = () => {
-      if (!cancelled) setOutlines(measure(root));
+      if (!cancelled) {
+        setOutlines(measure(root));
+      }
     };
     const late = window.setTimeout(run, 420);
 
     run();
-    document.fonts.ready.then(run);
+    void document.fonts.ready.then(run);
     window.addEventListener("resize", run);
 
     return () => {
@@ -107,15 +123,74 @@ function tabPart(tab: TabId): PartId {
 
 // The part under a point: a design-system piece wins over the region it sits in
 function partAt(point: Point, tab: TabId, outlines: Outline[]): PartId | null {
-  if (inside(STRIP, point)) return "platform";
-  if (outlines.some((outline) => ATOMS.has(outline.label) && inside(outline, point))) return "design-system";
-  if (inside(REGIONS.rail, point)) return "rail";
-  if (inside(REGIONS.topbar, point)) return "shell";
-  if (inside(REGIONS.chat, point)) return "chat";
-  if (inside(REGIONS.tabs, point)) return "panel";
-  if (inside(REGIONS.widget, point)) return tabPart(tab);
+  if (inside(STRIP, point)) {
+    return "platform";
+  }
+  if (outlines.some((outline) => ATOMS.has(outline.label) && inside(outline, point))) {
+    return "design-system";
+  }
+  if (inside(REGIONS.rail, point)) {
+    return "rail";
+  }
+  if (inside(REGIONS.topbar, point)) {
+    return "shell";
+  }
+  if (inside(REGIONS.chat, point)) {
+    return "chat";
+  }
+  if (inside(REGIONS.tabs, point)) {
+    return "panel";
+  }
+  if (inside(REGIONS.widget, point)) {
+    return tabPart(tab);
+  }
 
   return null;
+}
+
+// A title block, the way engineering drawings label what's on the sheet
+function Caption({ part, point, mode }: { part: Part | null; point: Point; mode: string }) {
+  const number = part ? VISIBLE_PARTS.indexOf(part) + 1 : 0;
+
+  return (
+    <div className="xray__caption" style={{ height: CAPTION_H, marginBlockStart: CAPTION_GAP }}>
+      <p className="xray__hint wsk-hand">
+        {mode === "lens"
+          ? "Move the lens over the console to see what it's made of"
+          : "Drag the divider to x-ray more of it"}
+      </p>
+      <dl className="xray__block" key={part?.id ?? "none"}>
+        <div className="xray__cell xray__cell--title">
+          <dt>Part {number > 0 ? `no. ${number}` : ""}</dt>
+          <dd className="xray__title wsk-hand">{part?.title ?? OVERVIEW.title}</dd>
+        </div>
+        <div className="xray__cell xray__cell--summary">
+          <dt>What it is</dt>
+          <dd>{part?.summary ?? OVERVIEW.note}</dd>
+        </div>
+        <div className="xray__cell">
+          <dt>Package</dt>
+          <dd className="xray__mono">{part?.pkg ?? "@ws/*"}</dd>
+        </div>
+        <div className="xray__cell xray__cell--tags">
+          <dt>Tags</dt>
+          <dd>
+            {(part?.tags ?? ["Sketch"]).map((tag) => (
+              <span key={tag} className="wsk-tag">
+                {tag}
+              </span>
+            ))}
+          </dd>
+        </div>
+        <div className="xray__cell xray__cell--at">
+          <dt>At</dt>
+          <dd className="xray__mono">
+            {Math.round(point.x)}, {Math.round(point.y)}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  );
 }
 
 export function Xray({ values }: VersionProps) {
@@ -152,10 +227,14 @@ export function Xray({ values }: VersionProps) {
     const follows = event.pointerType === "mouse" || dragging.current;
 
     if (isLens) {
-      if (follows) setLens(point);
+      if (follows) {
+        setLens(point);
+      }
     } else {
       setPointer(point);
-      if (dragging.current) setSplit(point.x);
+      if (dragging.current) {
+        setSplit(point.x);
+      }
     }
   }
 
@@ -177,7 +256,9 @@ export function Xray({ values }: VersionProps) {
     dragging.current = true;
   }
 
-  const clipPath = isLens ? `circle(${radius}px at ${lens.x}px ${lens.y}px)` : `inset(0 0 0 ${split}px)`;
+  const clipPath = isLens
+    ? `circle(${radius}px at ${lens.x}px ${lens.y}px)`
+    : `inset(0 0 0 ${split}px)`;
 
   return (
     <SketchPage look={look} wobble={Number(values.wobble)} version="xray">
@@ -194,16 +275,27 @@ export function Xray({ values }: VersionProps) {
             onPointerLeave={() => setPointer(null)}
           >
             <Console ref={consoleRef} tab={tab} onTab={setTab} />
-            <p className="xray__ghost wsk-hand" style={{ top: STRIP.y, width: STRIP.w, height: STRIP.h }}>
+            <p
+              className="xray__ghost wsk-hand"
+              style={{ top: STRIP.y, width: STRIP.w, height: STRIP.h }}
+            >
               {isLens ? "and under all of it… (bring the lens down here)" : "and under all of it…"}
             </p>
 
-            <div className="xray__layer" style={{ clipPath, width: STAGE.width, height: STAGE.height }} aria-hidden="true">
+            <div
+              className="xray__layer"
+              style={{ clipPath, width: STAGE.width, height: STAGE.height }}
+              aria-hidden="true"
+            >
               <XrayUnder tab={tab} outlines={outlines} />
             </div>
 
             {isLens ? (
-              <div className="xray__lens" style={{ left: lens.x, top: lens.y, width: radius * 2, height: radius * 2 }} aria-hidden="true">
+              <div
+                className="xray__lens"
+                style={{ left: lens.x, top: lens.y, width: radius * 2, height: radius * 2 }}
+                aria-hidden="true"
+              >
                 <span className="xray__cross" />
                 <span className="xray__handle" />
                 <span className="xray__readout">
@@ -230,48 +322,5 @@ export function Xray({ values }: VersionProps) {
         </div>
       </Fit>
     </SketchPage>
-  );
-}
-
-// A title block, the way engineering drawings label what's on the sheet
-function Caption({ part, point, mode }: { part: Part | null; point: Point; mode: string }) {
-  const number = part ? VISIBLE_PARTS.indexOf(part) + 1 : 0;
-
-  return (
-    <div className="xray__caption" style={{ height: CAPTION_H, marginBlockStart: CAPTION_GAP }}>
-      <p className="xray__hint wsk-hand">
-        {mode === "lens" ? "Move the lens over the console to see what it's made of" : "Drag the divider to x-ray more of it"}
-      </p>
-      <dl className="xray__block" key={part?.id ?? "none"}>
-        <div className="xray__cell xray__cell--title">
-          <dt>Part {number > 0 ? `no. ${number}` : ""}</dt>
-          <dd className="xray__title wsk-hand">{part?.title ?? OVERVIEW.title}</dd>
-        </div>
-        <div className="xray__cell xray__cell--summary">
-          <dt>What it is</dt>
-          <dd>{part?.summary ?? OVERVIEW.note}</dd>
-        </div>
-        <div className="xray__cell">
-          <dt>Package</dt>
-          <dd className="xray__mono">{part?.pkg ?? "@ws/*"}</dd>
-        </div>
-        <div className="xray__cell xray__cell--tags">
-          <dt>Tags</dt>
-          <dd>
-            {(part?.tags ?? ["Sketch"]).map((tag) => (
-              <span key={tag} className="wsk-tag">
-                {tag}
-              </span>
-            ))}
-          </dd>
-        </div>
-        <div className="xray__cell xray__cell--at">
-          <dt>At</dt>
-          <dd className="xray__mono">
-            {Math.round(point.x)}, {Math.round(point.y)}
-          </dd>
-        </div>
-      </dl>
-    </div>
   );
 }

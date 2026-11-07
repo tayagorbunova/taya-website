@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { person } from "@/content/resume";
+import { person } from "@/lab/shared/resume";
 import { PhotoStamp } from "../objects/shared/photo-stamp";
 import { ObjectsFooter, SectionPanel } from "../objects/shared/section-panel";
 import { STAMP_SECTIONS, type SectionId } from "../objects/shared/stamp-sections";
@@ -91,7 +91,11 @@ export function ManilaFolder({ colour, text, tab, grain, open, lift, isTied }: M
               );
             })}
 
-            <div className="manila__front" style={{ clipPath: `path("${FRONT_PATH}")` }} onClick={() => setIsOpen(!isOpen)}>
+            <div
+              className="manila__front"
+              style={{ clipPath: `path("${FRONT_PATH}")` }}
+              onClick={() => setIsOpen(!isOpen)}
+            >
               <span className="manila__label">
                 <span className="manila__label-name">{person.name}</span>
                 <span className="manila__label-role">{person.role}</span>

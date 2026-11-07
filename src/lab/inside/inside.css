@@ -384,7 +384,9 @@
   fill: var(--gb-strong);
 }
 
-[data-sketch="greybox"] .in-paper[data-active="design-system"] :is(.dr-ds .dr-line, .dr-line.dr-ds) {
+[data-sketch="greybox"]
+  .in-paper[data-active="design-system"]
+  :is(.dr-ds .dr-line, .dr-line.dr-ds) {
   stroke: none;
   fill: color-mix(in srgb, var(--dr-accent) 45%, var(--dr-paper));
 }

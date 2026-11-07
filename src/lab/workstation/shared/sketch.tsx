@@ -26,7 +26,12 @@ export function SketchPage({ look, wobble, version, className, style, children }
       <svg className="wsk-filters" aria-hidden="true" width="0" height="0">
         <filter id="wsk-wobble" x="-2%" y="-2%" width="104%" height="104%">
           <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" />
-          <feDisplacementMap in="SourceGraphic" scale={wobble} xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            scale={wobble}
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
         </filter>
       </svg>
       {children}
@@ -35,7 +40,15 @@ export function SketchPage({ look, wobble, version, className, style, children }
 }
 
 // Scales a fixed-size scene down to fit the window
-export function Fit({ width, height, children }: { width: number; height: number; children: ReactNode }) {
+export function Fit({
+  width,
+  height,
+  children,
+}: {
+  width: number;
+  height: number;
+  children: ReactNode;
+}) {
   const scale = useSceneScale(width, height);
 
   return (

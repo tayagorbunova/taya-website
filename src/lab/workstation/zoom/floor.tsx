@@ -27,7 +27,12 @@ const DESKS: Desk[] = AREAS.flatMap((area) =>
 
       return [
         { x, y, facing: "up" as const, mine: false },
-        { x, y: y + SLOT.h, facing: "down" as const, mine: x === MY_DESK.x && y + SLOT.h === MY_DESK.y },
+        {
+          x,
+          y: y + SLOT.h,
+          facing: "down" as const,
+          mine: x === MY_DESK.x && y + SLOT.h === MY_DESK.y,
+        },
       ];
     }).flat(),
   ),
@@ -45,7 +50,14 @@ function FloorDesk({ x, y, facing, mine }: Desk) {
     <g className="zoom-floor__desk" data-mine={mine || undefined}>
       <circle className="zoom-floor__chair" cx={x + 20} cy={chairY} r={4.6} />
       <rect className="zoom-floor__top" x={x + 1} y={deskY} width={38} height={16} rx={1.5} />
-      <rect className="zoom-floor__screen" x={x + 12} y={screenY} width={16} height={2.6} rx={0.6} />
+      <rect
+        className="zoom-floor__screen"
+        x={x + 12}
+        y={screenY}
+        width={16}
+        height={2.6}
+        rx={0.6}
+      />
     </g>
   );
 }
@@ -71,7 +83,9 @@ function Plant({ cx, cy }: { cx: number; cy: number }) {
   return (
     <g className="zoom-floor__plant">
       <circle cx={cx} cy={cy} r={9} />
-      <path d={`M${cx - 9} ${cy}h18M${cx} ${cy - 9}v18M${cx - 6} ${cy - 6}l12 12M${cx + 6} ${cy - 6}l-12 12`} />
+      <path
+        d={`M${cx - 9} ${cy}h18M${cx} ${cy - 9}v18M${cx - 6} ${cy - 6}l12 12M${cx + 6} ${cy - 6}l-12 12`}
+      />
     </g>
   );
 }
@@ -89,7 +103,14 @@ export function Floor() {
 
         return (
           <g key={area.label}>
-            <rect className="zoom-floor__zone" x={area.x - 22} y={area.y - 46} width={width + 44} height={height + 66} rx={10} />
+            <rect
+              className="zoom-floor__zone"
+              x={area.x - 22}
+              y={area.y - 46}
+              width={width + 44}
+              height={height + 66}
+              rx={10}
+            />
             <text className="zoom-floor__label" x={area.x - 8} y={area.y - 18}>
               {area.label}
             </text>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { person } from "@/content/resume";
+import { person } from "@/lab/shared/resume";
 import type { VersionProps } from "../../version-props";
 import { AlbumContact, AlbumHeader } from "../shared/album-header";
 import { CollectionStamp } from "../shared/collection-stamp";
@@ -53,7 +53,11 @@ export function Sheet({ values }: VersionProps) {
                         onPointerEnter={() => setActive(item.id)}
                         onPointerLeave={() => setActive(null)}
                       >
-                        <CollectionStamp item={item} colour={stampColour(scheme, theme, item.number)} width={size} />
+                        <CollectionStamp
+                          item={item}
+                          colour={stampColour(scheme, theme, item.number)}
+                          width={size}
+                        />
                       </div>
                     ))}
                   </div>

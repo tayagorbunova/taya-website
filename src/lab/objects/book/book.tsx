@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { person } from "@/content/resume";
+import { person } from "@/lab/shared/resume";
 import type { VersionProps } from "../../version-props";
 import { INKS } from "../../album/shared/colours";
 import { PhotoStamp } from "../shared/photo-stamp";
@@ -40,7 +40,11 @@ export function Book({ values }: VersionProps) {
           <div className="book__board" aria-hidden="true" />
           <ul className="book__stamps">
             {STAMP_SECTIONS.map((section, index) => (
-              <li key={section.id} className="book__stamp" style={{ "--i": index } as CSSProperties}>
+              <li
+                key={section.id}
+                className="book__stamp"
+                style={{ "--i": index } as CSSProperties}
+              >
                 <button
                   type="button"
                   className="obj-stamp-button"
@@ -92,7 +96,9 @@ export function Book({ values }: VersionProps) {
             />
           ))}
         </div>
-        <p className="obj-hint">{isOpen ? "Pick a stamp, or click the cover to close" : "Click the book to open it"}</p>
+        <p className="obj-hint">
+          {isOpen ? "Pick a stamp, or click the cover to close" : "Click the book to open it"}
+        </p>
       </div>
 
       <ObjectsFooter />

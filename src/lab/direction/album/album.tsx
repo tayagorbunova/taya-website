@@ -1,13 +1,51 @@
 import type { CSSProperties } from "react";
-import { contact, formatPeriod, jobs, offHours, person, projects, skills } from "@/content/resume";
-import { Stamp } from "@/stamps/stamp";
+import {
+  contact,
+  formatPeriod,
+  jobs,
+  offHours,
+  person,
+  projects,
+  skills,
+} from "@/lab/shared/resume";
+import { Stamp } from "@/lab/shared/stamps/stamp";
 import type { VersionProps } from "../../version-props";
 import "./album.css";
 
 const PALETTES: Record<string, string[]> = {
-  muted: ["#c9a43a", "#7f9d8b", "#b9684c", "#6d80a8", "#a97c9b", "#d3cab6", "#8e9a5b", "#c98a6b", "#5f8f96"],
-  bright: ["#ffcd3c", "#36c389", "#ff6a3d", "#4b7bff", "#ff8fc6", "#f1f1ef", "#b8e04a", "#ff9d2e", "#38c6d9"],
-  mono: ["#f1f1ef", "#d8d8d4", "#bfbfba", "#a7a7a2", "#e6e6e2", "#cdcdc8", "#b3b3ae", "#ebebe7", "#c4c4bf"],
+  muted: [
+    "#c9a43a",
+    "#7f9d8b",
+    "#b9684c",
+    "#6d80a8",
+    "#a97c9b",
+    "#d3cab6",
+    "#8e9a5b",
+    "#c98a6b",
+    "#5f8f96",
+  ],
+  bright: [
+    "#ffcd3c",
+    "#36c389",
+    "#ff6a3d",
+    "#4b7bff",
+    "#ff8fc6",
+    "#f1f1ef",
+    "#b8e04a",
+    "#ff9d2e",
+    "#38c6d9",
+  ],
+  mono: [
+    "#f1f1ef",
+    "#d8d8d4",
+    "#bfbfba",
+    "#a7a7a2",
+    "#e6e6e2",
+    "#cdcdc8",
+    "#b3b3ae",
+    "#ebebe7",
+    "#c4c4bf",
+  ],
 };
 
 type AlbumStamp = {
@@ -35,20 +73,24 @@ function Strip({ title, stamps, colours, offset, size }: StripProps) {
       <div className="album__strip">
         <ul className="album__stamps">
           {stamps.map((stamp, index) => (
-            <li key={stamp.id} className="album__slot" data-tilt={index % 2 === 0 ? "left" : "right"}>
+            <li
+              key={stamp.id}
+              className="album__slot"
+              data-tilt={index % 2 === 0 ? "left" : "right"}
+            >
               <div className="album__mount">
-              <Stamp
-                className="album__stamp"
-                width={size}
-                height={Math.round(size * 1.22)}
-                paper={colours[(offset + index) % colours.length]}
-              >
-                <div className="album__face" style={{ fontSize: size / 9 }}>
-                  <span className="album__value">{stamp.value}</span>
-                  <span className="album__title">{stamp.title}</span>
-                  <span className="album__country">Taya</span>
-                </div>
-              </Stamp>
+                <Stamp
+                  className="album__stamp"
+                  width={size}
+                  height={Math.round(size * 1.22)}
+                  paper={colours[(offset + index) % colours.length]}
+                >
+                  <div className="album__face" style={{ fontSize: size / 9 }}>
+                    <span className="album__value">{stamp.value}</span>
+                    <span className="album__title">{stamp.title}</span>
+                    <span className="album__country">Taya</span>
+                  </div>
+                </Stamp>
               </div>
               <p className="album__caption">
                 <span>{stamp.caption}</span>

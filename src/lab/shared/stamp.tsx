@@ -9,7 +9,15 @@ export const STAMPS: { id: string; label: string; shape: Shape; colour: string }
   { id: "projects", label: "Projects", shape: "triangle", colour: "#f2735a" },
 ];
 
-export function ShapeMark({ shape, size, filled }: { shape: Shape; size: number; filled?: boolean }) {
+export function ShapeMark({
+  shape,
+  size,
+  filled,
+}: {
+  shape: Shape;
+  size: number;
+  filled?: boolean;
+}) {
   const half = size / 2;
   const fill = filled ? "currentColor" : "none";
 
@@ -24,7 +32,17 @@ export function ShapeMark({ shape, size, filled }: { shape: Shape; size: number;
   return <polygon points={`${half},2 ${size - 2},${size - 3} 2,${size - 3}`} fill={fill} />;
 }
 
-export function Stamp({ label, shape, colour, number }: { label: string; shape: Shape; colour: string; number: number }) {
+export function Stamp({
+  label,
+  shape,
+  colour,
+  number,
+}: {
+  label: string;
+  shape: Shape;
+  colour: string;
+  number: number;
+}) {
   return (
     <span className="stamp" style={{ "--stamp-colour": colour } as CSSProperties}>
       <span className="stamp__field">

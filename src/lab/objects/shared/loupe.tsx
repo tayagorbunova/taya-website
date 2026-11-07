@@ -38,7 +38,9 @@ export function Loupe({ isEnabled, zoom = 2.6, size = 132, children }: LoupeProp
         >
           <div
             className="loupe__content"
-            style={{ transform: `translate(${size / 2 - point.x * zoom}px, ${size / 2 - point.y * zoom}px) scale(${zoom})` }}
+            style={{
+              transform: `translate(${size / 2 - point.x * zoom}px, ${size / 2 - point.y * zoom}px) scale(${zoom})`,
+            }}
           >
             {children}
           </div>

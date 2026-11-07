@@ -32,7 +32,17 @@ type PlanProps = {
   only?: RegionId[];
 };
 
-function Text({ x, y, children, anchor }: { x: number; y: number; children: ReactNode; anchor?: "middle" | "end" }) {
+function Text({
+  x,
+  y,
+  children,
+  anchor,
+}: {
+  x: number;
+  y: number;
+  children: ReactNode;
+  anchor?: "middle" | "end";
+}) {
   return (
     <text className="dr-text" x={x} y={y} textAnchor={anchor}>
       {children}
@@ -41,11 +51,35 @@ function Text({ x, y, children, anchor }: { x: number; y: number; children: Reac
 }
 
 // A line standing in for a line of text
-function Line({ x, y, w, faint }: { x: number; y: number; w: number; faint?: boolean }) {
+function Line({
+  x,
+  y,
+  w,
+  faint,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  faint?: boolean | undefined;
+}) {
   return <line className={faint ? "dr-faint" : "dr-line"} x1={x} y1={y} x2={x + w} y2={y} />;
 }
 
-function Label({ x, y, w, text, labelled, faint }: { x: number; y: number; w: number; text: string; labelled: boolean; faint?: boolean }) {
+function Label({
+  x,
+  y,
+  w,
+  text,
+  labelled,
+  faint,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  text: string;
+  labelled: boolean;
+  faint?: boolean | undefined;
+}) {
   return labelled ? (
     <Text x={x} y={y + 4}>
       {text}
@@ -64,7 +98,21 @@ export function Checkbox({ x, y, checked }: { x: number; y: number; checked?: bo
   );
 }
 
-export function Button({ x, y, w, text, labelled, primary }: { x: number; y: number; w: number; text: string; labelled: boolean; primary?: boolean }) {
+export function Button({
+  x,
+  y,
+  w,
+  text,
+  labelled,
+  primary,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  text: string;
+  labelled: boolean;
+  primary?: boolean;
+}) {
   return (
     <g className="dr-ds" data-primary={primary || undefined}>
       <rect className="dr-line dr-button" x={x} y={y} width={w} height={30} rx={5} />
@@ -79,7 +127,19 @@ export function Button({ x, y, w, text, labelled, primary }: { x: number; y: num
   );
 }
 
-export function Badge({ x, y, w, text, labelled }: { x: number; y: number; w: number; text: string; labelled: boolean }) {
+export function Badge({
+  x,
+  y,
+  w,
+  text,
+  labelled,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  text: string;
+  labelled: boolean;
+}) {
   return (
     <g className="dr-ds">
       <rect className="dr-line" x={x} y={y} width={w} height={20} rx={10} />
@@ -130,7 +190,14 @@ function Profile({ labelled }: { labelled: boolean }) {
       )}
       {[0, 1].map((row) => (
         <g key={row}>
-          <rect className="dr-faint" x={W.x} y={W.y + 250 + row * 52} width={W.w} height={42} rx={5} />
+          <rect
+            className="dr-faint"
+            x={W.x}
+            y={W.y + 250 + row * 52}
+            width={W.w}
+            height={42}
+            rx={5}
+          />
           <circle className="dr-line" cx={W.x + 24} cy={W.y + 271 + row * 52} r={11} />
           <Line x={W.x + 48} y={W.y + 271 + row * 52} w={140} />
         </g>
@@ -158,7 +225,13 @@ function Accounts({ labelled }: { labelled: boolean }) {
         <g key={x}>
           <rect className="dr-line" x={x} y={W.y} width={155} height={110} rx={6} />
           <rect className="dr-line" x={x + 14} y={W.y + 14} width={22} height={15} rx={3} />
-          <Label x={x + 14} y={W.y + 52} w={70} text={index ? "•••• 0932" : "•••• 4417"} labelled={labelled} />
+          <Label
+            x={x + 14}
+            y={W.y + 52}
+            w={70}
+            text={index ? "•••• 0932" : "•••• 4417"}
+            labelled={labelled}
+          />
           <Line x={x + 14} y={W.y + 70} w={46} faint />
           <Toggle x={x + 111} y={W.y + 82} on />
         </g>
@@ -187,7 +260,13 @@ function Accounts({ labelled }: { labelled: boolean }) {
 }
 
 function Compliance({ labelled }: { labelled: boolean }) {
-  const items = ["Business details", "Directors", "Owners and controllers", "Proof of address", "Nature of business"];
+  const items = [
+    "Business details",
+    "Directors",
+    "Owners and controllers",
+    "Proof of address",
+    "Nature of business",
+  ];
 
   return (
     <g>
@@ -203,7 +282,13 @@ function Compliance({ labelled }: { labelled: boolean }) {
           <g key={item}>
             <rect className="dr-faint" x={W.x} y={y} width={W.w} height={42} rx={5} />
             <Checkbox x={W.x + 14} y={y + 14} checked={row < 3} />
-            <Label x={W.x + 42} y={y + 21} w={110 + (row % 2) * 30} text={item} labelled={labelled} />
+            <Label
+              x={W.x + 42}
+              y={y + 21}
+              w={110 + (row % 2) * 30}
+              text={item}
+              labelled={labelled}
+            />
             <Line x={W.x + 400} y={y + 21} w={row < 3 ? 90 : 60} faint />
           </g>
         );
@@ -219,18 +304,26 @@ function Tasks({ labelled }: { labelled: boolean }) {
     <g>
       <Heading text="Tasks" labelled={labelled} />
       <Button x={1000} y={W.y} w={96} text="+ New task" labelled={labelled} />
-      {["Confirm supplier payment", "Request proof of address", "Answer invoice question"].map((task, row) => {
-        const y = W.y + 50 + row * 54;
+      {["Confirm supplier payment", "Request proof of address", "Answer invoice question"].map(
+        (task, row) => {
+          const y = W.y + 50 + row * 54;
 
-        return (
-          <g key={task}>
-            <rect className="dr-faint" x={W.x} y={y} width={W.w} height={44} rx={5} />
-            <Checkbox x={W.x + 14} y={y + 15} checked={row === 0} />
-            <Label x={W.x + 42} y={y + 22} w={150 - row * 20} text={task} labelled={labelled} />
-            <Badge x={1022} y={y + 12} w={60} text={["Today", "Fri", "Next wk"][row]!} labelled={labelled} />
-          </g>
-        );
-      })}
+          return (
+            <g key={task}>
+              <rect className="dr-faint" x={W.x} y={y} width={W.w} height={44} rx={5} />
+              <Checkbox x={W.x + 14} y={y + 15} checked={row === 0} />
+              <Label x={W.x + 42} y={y + 22} w={150 - row * 20} text={task} labelled={labelled} />
+              <Badge
+                x={1022}
+                y={y + 12}
+                w={60}
+                text={["Today", "Fri", "Next wk"][row]!}
+                labelled={labelled}
+              />
+            </g>
+          );
+        },
+      )}
       {labelled && (
         <text className="dr-text dr-small dr-caps" x={W.x} y={W.y + 236}>
           Dispute form
@@ -240,7 +333,14 @@ function Tasks({ labelled }: { labelled: boolean }) {
         [0, 1].map((col) => (
           <g key={`${row}-${col}`}>
             <Line x={W.x + col * 284} y={W.y + 262 + row * 70} w={60} faint />
-            <rect className="dr-line dr-ds" x={W.x + col * 284} y={W.y + 274 + row * 70} width={268} height={32} rx={5} />
+            <rect
+              className="dr-line dr-ds"
+              x={W.x + col * 284}
+              y={W.y + 274 + row * 70}
+              width={268}
+              height={32}
+              rx={5}
+            />
           </g>
         )),
       )}
@@ -249,7 +349,14 @@ function Tasks({ labelled }: { labelled: boolean }) {
 }
 
 function History({ labelled }: { labelled: boolean }) {
-  const events = ["Chat", "Payment confirmed", "Document uploaded", "Receipt matched", "Check confirmed", "Note added"];
+  const events = [
+    "Chat",
+    "Payment confirmed",
+    "Document uploaded",
+    "Receipt matched",
+    "Check confirmed",
+    "Note added",
+  ];
 
   return (
     <g>
@@ -257,15 +364,34 @@ function History({ labelled }: { labelled: boolean }) {
       {["All", "Chat", "Docs", "Checks"].map((filter, index) => (
         <Badge key={filter} x={872 + index * 56} y={W.y} w={50} text={filter} labelled={labelled} />
       ))}
-      <line className="dr-faint dr-dashed dr-divider" x1={W.x + 16} y1={W.y + 62} x2={W.x + 16} y2={W.y + 452} />
+      <line
+        className="dr-faint dr-dashed dr-divider"
+        x1={W.x + 16}
+        y1={W.y + 62}
+        x2={W.x + 16}
+        y2={W.y + 452}
+      />
       {events.map((event, row) => {
         const y = W.y + 62 + row * 78;
 
         return (
           <g key={event}>
             <circle className="dr-line dr-paper" cx={W.x + 16} cy={y} r={14} />
-            <rect className="dr-faint" x={W.x + 44} y={y - 22} width={W.w - 44} height={44} rx={5} />
-            <Label x={W.x + 60} y={y} w={[180, 130, 150, 160, 140, 100][row]!} text={event} labelled={labelled} />
+            <rect
+              className="dr-faint"
+              x={W.x + 44}
+              y={y - 22}
+              width={W.w - 44}
+              height={44}
+              rx={5}
+            />
+            <Label
+              x={W.x + 60}
+              y={y}
+              w={[180, 130, 150, 160, 140, 100][row]!}
+              text={event}
+              labelled={labelled}
+            />
             <Line x={W.x + W.w - 70} y={y} w={50} faint />
           </g>
         );
@@ -290,6 +416,12 @@ const BUBBLES = [
   { x: 80, y: 542, w: 140, h: 30, lines: [100] },
 ];
 
+function xywh(region: RegionId) {
+  const { x, y, w, h } = REGIONS[region];
+
+  return { x, y, width: w, height: h };
+}
+
 export function Plan({ tab, labelled, active, only }: PlanProps) {
   const shows = (region: RegionId) => !only || only.includes(region);
   const Widget = WIDGETS[tab];
@@ -305,8 +437,20 @@ export function Plan({ tab, labelled, active, only }: PlanProps) {
           <rect className="dr-line dr-solid-fill" x={14} y={14} width={36} height={36} rx={6} />
           {[0, 1, 2, 3, 4].map((index) => (
             <g key={index}>
-              <rect className={index ? "dr-faint" : "dr-line"} x={14} y={74 + index * 46} width={36} height={36} rx={6} />
-              <circle className={index ? "dr-faint" : "dr-line"} cx={32} cy={92 + index * 46} r={6} />
+              <rect
+                className={index ? "dr-faint" : "dr-line"}
+                x={14}
+                y={74 + index * 46}
+                width={36}
+                height={36}
+                rx={6}
+              />
+              <circle
+                className={index ? "dr-faint" : "dr-line"}
+                cx={32}
+                cy={92 + index * 46}
+                r={6}
+              />
             </g>
           ))}
           <circle className="dr-line" cx={32} cy={670} r={14} />
@@ -322,7 +466,14 @@ export function Plan({ tab, labelled, active, only }: PlanProps) {
 
             return (
               <g key={name}>
-                <rect className={index ? "dr-faint" : "dr-line"} x={x} y={9} width={152} height={30} rx={5} />
+                <rect
+                  className={index ? "dr-faint" : "dr-line"}
+                  x={x}
+                  y={9}
+                  width={152}
+                  height={30}
+                  rx={5}
+                />
                 <Label x={x + 12} y={24} w={80} text={name} labelled={labelled} faint={index > 0} />
                 {index === 1 && <circle className="dr-line" cx={x + 120} cy={24} r={6} />}
                 <path className="dr-faint" d={`M${x + 133} ${20}l8 8m0 -8l-8 8`} />
@@ -365,13 +516,23 @@ export function Plan({ tab, labelled, active, only }: PlanProps) {
           ))}
           <rect className="dr-line" x={80} y={636} width={424} height={46} rx={8} />
           <Label x={96} y={659} w={120} text="Write a reply…" labelled={labelled} faint />
-          <rect className="dr-line dr-solid-fill dr-ds" x={460} y={643} width={32} height={32} rx={6} />
+          <rect
+            className="dr-line dr-solid-fill dr-ds"
+            x={460}
+            y={643}
+            width={32}
+            height={32}
+            rx={6}
+          />
           <line className="dr-line dr-divider" x1={520} y1={48} x2={520} y2={700} />
         </g>
       )}
 
       {shows("tabs") && (
-        <g data-part="panel" data-lit={keeps("panel", "accounts", "compliance", "tasks", "timeline")}>
+        <g
+          data-part="panel"
+          data-lit={keeps("panel", "accounts", "compliance", "tasks", "timeline")}
+        >
           <rect className={lit("panel")} {...xywh("tabs")} />
           {TABS.map((item) => {
             const slot = TAB_SLOTS[item.id];
@@ -387,7 +548,15 @@ export function Plan({ tab, labelled, active, only }: PlanProps) {
                   labelled={labelled}
                   faint={item.id !== tab}
                 />
-                {item.id === tab && <line className="dr-line dr-thick dr-divider" x1={slot.x} y1={91} x2={slot.x + slot.w} y2={91} />}
+                {item.id === tab && (
+                  <line
+                    className="dr-line dr-thick dr-divider"
+                    x1={slot.x}
+                    y1={91}
+                    x2={slot.x + slot.w}
+                    y2={91}
+                  />
+                )}
               </g>
             );
           })}
@@ -396,7 +565,12 @@ export function Plan({ tab, labelled, active, only }: PlanProps) {
       )}
 
       {shows("widget") && (
-        <g data-part={TAB_PARTS[tab]} data-lit={keeps(TAB_PARTS[tab])} key={tab} className="dr-widget">
+        <g
+          data-part={TAB_PARTS[tab]}
+          data-lit={keeps(TAB_PARTS[tab])}
+          key={tab}
+          className="dr-widget"
+        >
           <rect className={lit(TAB_PARTS[tab])} {...xywh("widget")} />
           <Widget labelled={labelled} />
         </g>
@@ -405,18 +579,18 @@ export function Plan({ tab, labelled, active, only }: PlanProps) {
   );
 }
 
-function xywh(region: RegionId) {
-  const { x, y, w, h } = REGIONS[region];
-
-  return { x, y, width: w, height: h };
-}
-
 export function Foundation({ labelled, active }: { labelled: boolean; active: boolean }) {
   const { x, y, w, h } = FOUNDATION;
 
   return (
     <g data-part="platform" className="dr-foundation">
-      <rect className={active ? "dr-region dr-lit" : "dr-region"} x={x} y={y} width={w} height={h} />
+      <rect
+        className={active ? "dr-region dr-lit" : "dr-region"}
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+      />
       <rect className="dr-line dr-hatch" x={x} y={y} width={w} height={h} />
       {labelled && (
         <text className="dr-text dr-small dr-on-hatch" x={x + 12} y={y + 12.5}>

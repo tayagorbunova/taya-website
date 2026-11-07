@@ -1,5 +1,14 @@
 import { Avatar, Badge, Button, Checkbox, Field, Scribble, Toggle } from "./atoms";
-import { CARDS, CHECKLIST, TASKS, TIMELINE, TRANSACTIONS, balance, customer, type TimelineKind } from "./data";
+import {
+  CARDS,
+  CHECKLIST,
+  TASKS,
+  TIMELINE,
+  TRANSACTIONS,
+  balance,
+  customer,
+  type TimelineKind,
+} from "./data";
 import { Icon, type IconName } from "./icons";
 
 export function ProfileWidget() {
@@ -75,7 +84,10 @@ export function AccountsWidget({
               <span className="wsk-card__holder">{card.holder}</span>
               <span className="wsk-card__freeze">
                 {card.frozen ? "Frozen" : "Active"}
-                <Toggle on={!card.frozen} onClick={onToggleCard ? () => onToggleCard(card.id) : undefined} />
+                <Toggle
+                  on={!card.frozen}
+                  onClick={onToggleCard ? () => onToggleCard(card.id) : undefined}
+                />
               </span>
             </div>
           ))}
@@ -107,6 +119,18 @@ export function AccountsWidget({
 
 export type ChecklistItem = { id: string; label: string; done: boolean; busy?: boolean };
 
+function reviewStatus(item: ChecklistItem) {
+  if (item.busy) {
+    return "checking…";
+  }
+
+  if (item.done) {
+    return "confirmed";
+  }
+
+  return "to review";
+}
+
 export function ComplianceWidget({
   items = CHECKLIST,
   onRun,
@@ -127,18 +151,24 @@ export function ComplianceWidget({
             {done} of {items.length} sections confirmed
           </span>
         </div>
-        <Badge tone={done === items.length ? "quiet" : "accent"}>{done === items.length ? "Complete" : "In progress"}</Badge>
+        <Badge tone={done === items.length ? "quiet" : "accent"}>
+          {done === items.length ? "Complete" : "In progress"}
+        </Badge>
       </header>
       <div className="wsk-progress" aria-hidden="true">
         <span style={{ width: `${(done / items.length) * 100}%` }} />
       </div>
       <ul className="wsk-list">
         {items.map((item) => (
-          <li key={item.id} className="wsk-list__row wsk-check-row" data-busy={item.busy || undefined}>
+          <li
+            key={item.id}
+            className="wsk-list__row wsk-check-row"
+            data-busy={item.busy || undefined}
+          >
             <Checkbox checked={item.done} busy={item.busy} />
             <span className="wsk-grow">{item.label}</span>
             <Scribble width={item.done ? 110 : 70} />
-            <span className="wsk-muted">{item.busy ? "checking…" : item.done ? "confirmed" : "to review"}</span>
+            <span className="wsk-muted">{reviewStatus(item)}</span>
           </li>
         ))}
       </ul>
@@ -154,7 +184,13 @@ export function ComplianceWidget({
 
 export type TaskState = (typeof TASKS)[number];
 
-export function TasksWidget({ tasks = TASKS, onToggleTask }: { tasks?: TaskState[]; onToggleTask?: (id: string) => void }) {
+export function TasksWidget({
+  tasks = TASKS,
+  onToggleTask,
+}: {
+  tasks?: TaskState[];
+  onToggleTask?: (id: string) => void;
+}) {
   return (
     <div className="wsk-widget wsk-tasks">
       <header className="wsk-widget__head">

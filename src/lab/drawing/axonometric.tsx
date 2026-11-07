@@ -27,18 +27,46 @@ function DesignSystemSheet({ labelled }: { labelled: boolean }) {
     <g>
       {[0, 1, 2].map((row) => (
         <g key={row}>
-          <Button x={80} y={90 + row * 70} w={140} text={["Primary", "Secondary", "Take next"][row]!} labelled={labelled} primary={row === 0} />
+          <Button
+            x={80}
+            y={90 + row * 70}
+            w={140}
+            text={["Primary", "Secondary", "Take next"][row]!}
+            labelled={labelled}
+            primary={row === 0}
+          />
           <Checkbox x={280} y={98 + row * 70} checked={row !== 1} />
           <Toggle x={340} y={97 + row * 70} on={row !== 2} />
-          <Badge x={420} y={95 + row * 70} w={80} text={["on hold", "Complete", "UK"][row]!} labelled={labelled} />
+          <Badge
+            x={420}
+            y={95 + row * 70}
+            w={80}
+            text={["on hold", "Complete", "UK"][row]!}
+            labelled={labelled}
+          />
         </g>
       ))}
       {[0, 1].map((row) => (
-        <rect key={row} className="dr-line dr-ds" x={80} y={330 + row * 60} width={420} height={34} rx={5} />
+        <rect
+          key={row}
+          className="dr-line dr-ds"
+          x={80}
+          y={330 + row * 60}
+          width={420}
+          height={34}
+          rx={5}
+        />
       ))}
       <rect className="dr-line dr-ds" x={600} y={90} width={420} height={44} rx={5} />
       {[0, 1, 2, 3].map((row) => (
-        <line key={row} className="dr-faint" x1={600} y1={180 + row * 40} x2={1020} y2={180 + row * 40} />
+        <line
+          key={row}
+          className="dr-faint"
+          x1={600}
+          y1={180 + row * 40}
+          x2={1020}
+          y2={180 + row * 40}
+        />
       ))}
       <rect className="dr-line dr-ds" x={600} y={360} width={200} height={130} rx={6} />
       <rect className="dr-line dr-ds" x={820} y={360} width={200} height={130} rx={6} />
@@ -52,7 +80,16 @@ function DesignSystemSheet({ labelled }: { labelled: boolean }) {
 }
 
 function PlatformPlate({ labelled }: { labelled: boolean }) {
-  const modules = ["api clients", "auth", "permissions", "forms", "analytics", "errors", "hotkeys", "websockets"];
+  const modules = [
+    "api clients",
+    "auth",
+    "permissions",
+    "forms",
+    "analytics",
+    "errors",
+    "hotkeys",
+    "websockets",
+  ];
 
   return (
     <g>
@@ -83,11 +120,35 @@ function PlatformPlate({ labelled }: { labelled: boolean }) {
 
 // Top to bottom
 const LAYERS: Layer[] = [
-  { id: "shell", title: "Shell and navigation", draw: (labelled) => <Plan tab="accounts" labelled={labelled} active={null} only={["rail", "topbar"]} /> },
-  { id: "chat", title: "Real-time chat", draw: (labelled) => <Plan tab="accounts" labelled={labelled} active={null} only={["chat"]} /> },
-  { id: "panel", title: "Widgets", draw: (labelled) => <Plan tab="compliance" labelled={labelled} active={null} only={["tabs", "widget"]} /> },
-  { id: "design-system", title: "Design system", draw: (labelled) => <DesignSystemSheet labelled={labelled} /> },
-  { id: "platform", title: "Platform library", draw: (labelled) => <PlatformPlate labelled={labelled} /> },
+  {
+    id: "shell",
+    title: "Shell and navigation",
+    draw: (labelled) => (
+      <Plan tab="accounts" labelled={labelled} active={null} only={["rail", "topbar"]} />
+    ),
+  },
+  {
+    id: "chat",
+    title: "Real-time chat",
+    draw: (labelled) => <Plan tab="accounts" labelled={labelled} active={null} only={["chat"]} />,
+  },
+  {
+    id: "panel",
+    title: "Widgets",
+    draw: (labelled) => (
+      <Plan tab="compliance" labelled={labelled} active={null} only={["tabs", "widget"]} />
+    ),
+  },
+  {
+    id: "design-system",
+    title: "Design system",
+    draw: (labelled) => <DesignSystemSheet labelled={labelled} />,
+  },
+  {
+    id: "platform",
+    title: "Platform library",
+    draw: (labelled) => <PlatformPlate labelled={labelled} />,
+  },
 ];
 
 const PROJECT = `scale(1 ${SQUASH}) rotate(${ANGLE})`;
@@ -118,9 +179,20 @@ export function Axonometric({ labelled, spread }: { labelled: boolean; spread: n
   return (
     <Fit width={SHEET.width} height={SHEET.height}>
       <div className="dr-sheet dr-axo" data-active={active ?? undefined}>
-        <svg className="dr-svg" viewBox={`0 0 ${SHEET.width} ${SHEET.height}`} width={SHEET.width} height={SHEET.height}>
+        <svg
+          className="dr-svg"
+          viewBox={`0 0 ${SHEET.width} ${SHEET.height}`}
+          width={SHEET.width}
+          height={SHEET.height}
+        >
           <defs>
-            <pattern id="dr-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <pattern
+              id="dr-hatch"
+              width="7"
+              height="7"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
               <line className="dr-hatch-line" x1="0" y1="0" x2="0" y2="7" />
             </pattern>
           </defs>
@@ -136,7 +208,16 @@ export function Axonometric({ labelled, spread }: { labelled: boolean; spread: n
               const px = x! * COS - y! * SIN;
               const py = (x! * SIN + y! * COS) * SQUASH;
 
-              return <line key={`${x}-${y}`} className="dr-faint dr-dashed" x1={px} y1={py - depth(0)} x2={px} y2={py} />;
+              return (
+                <line
+                  key={`${x}-${y}`}
+                  className="dr-faint dr-dashed"
+                  x1={px}
+                  y1={py - depth(0)}
+                  x2={px}
+                  y2={py}
+                />
+              );
             })}
 
             {[...LAYERS].reverse().map((layer) => {
@@ -183,11 +264,23 @@ export function Axonometric({ labelled, spread }: { labelled: boolean; spread: n
             const y = oy + (CORNER.y - depth(index) - (active === layer.id ? LIFT : 0)) * scale;
 
             return (
-              <g key={layer.id} className="dr-callout" data-active={active === layer.id || undefined}>
-                <path className="dr-leader" d={`M${x} ${y}L${labelX - 50} ${labels[index]}H${labelX - 15}`} />
+              <g
+                key={layer.id}
+                className="dr-callout"
+                data-active={active === layer.id || undefined}
+              >
+                <path
+                  className="dr-leader"
+                  d={`M${x} ${y}L${labelX - 50} ${labels[index]}H${labelX - 15}`}
+                />
                 <circle className="dr-anchor" cx={x} cy={y} r={2.6} />
                 <circle className="dr-balloon" cx={labelX} cy={labels[index]} r={13} />
-                <text className="dr-balloon-text" x={labelX} y={labels[index]! + 4} textAnchor="middle">
+                <text
+                  className="dr-balloon-text"
+                  x={labelX}
+                  y={labels[index]! + 4}
+                  textAnchor="middle"
+                >
                   {index + 1}
                 </text>
                 <text className="dr-text dr-axo-label" x={labelX + 24} y={labels[index]! + 4}>

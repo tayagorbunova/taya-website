@@ -15,7 +15,9 @@ const LABELS_H = 96;
 
 // Labels sit in two staggered rows above the console, in the same left-to-right order as their parts
 function labelSlots(anchors: Partial<Record<PartId, Anchor>>) {
-  const placed = VISIBLE_PARTS.filter((part) => anchors[part.id]).sort((a, b) => anchors[a.id]!.x - anchors[b.id]!.x);
+  const placed = VISIBLE_PARTS.filter((part) => anchors[part.id]).sort(
+    (a, b) => anchors[a.id]!.x - anchors[b.id]!.x,
+  );
   const step = (SCENE.width - 140) / Math.max(1, placed.length - 1);
 
   return Object.fromEntries(
@@ -46,7 +48,9 @@ export function Memo({ values }: VersionProps) {
     setPinned((current) => (current === part ? null : part));
     const next = findPart(part);
 
-    if (next.tab) setChosenTab(next.tab);
+    if (next.tab) {
+      setChosenTab(next.tab);
+    }
   }
 
   return (
@@ -92,7 +96,9 @@ export function Memo({ values }: VersionProps) {
                     onClick: () => choose(part.id),
                   };
 
-                  if (!anchor) return null;
+                  if (!anchor) {
+                    return null;
+                  }
 
                   return (
                     <Fragment key={part.id}>
@@ -125,7 +131,10 @@ export function Memo({ values }: VersionProps) {
             )}
           </div>
 
-          <aside className="memo__paper wsk-sketchy" style={below ? { height: BELOW_H } : { width: MEMO_W }}>
+          <aside
+            className="memo__paper wsk-sketchy"
+            style={below ? { height: BELOW_H } : { width: MEMO_W }}
+          >
             <span className="memo__tape" aria-hidden="true" />
             {activePart ? (
               <div className="memo__part" key={activePart.id}>
@@ -147,7 +156,11 @@ export function Memo({ values }: VersionProps) {
                   ))}
                 </p>
                 {pinned && (
-                  <button type="button" className="memo__back wsk-hand" onClick={() => setPinned(null)}>
+                  <button
+                    type="button"
+                    className="memo__back wsk-hand"
+                    onClick={() => setPinned(null)}
+                  >
                     ← back to the overview
                   </button>
                 )}

@@ -15,7 +15,11 @@ export const IDENTITY: Cam = { s: 1, x: 0, y: 0 };
 export function frame(rect: Rect, pad = 0): Cam {
   const s = Math.min((VIEW.width - pad * 2) / rect.w, (VIEW.height - pad * 2) / rect.h);
 
-  return { s, x: VIEW.width / 2 - s * (rect.x + rect.w / 2), y: VIEW.height / 2 - s * (rect.y + rect.h / 2) };
+  return {
+    s,
+    x: VIEW.width / 2 - s * (rect.x + rect.w / 2),
+    y: VIEW.height / 2 - s * (rect.y + rect.h / 2),
+  };
 }
 
 // Camera after a placement: what a nested scene's own root needs to look right
@@ -25,7 +29,12 @@ export function compose(cam: Cam, place: Place): Cam {
 
 // A rect in a nested scene, in its parent's coordinates
 export function placeRect(place: Place, rect: Rect): Rect {
-  return { x: place.x + place.s * rect.x, y: place.y + place.s * rect.y, w: rect.w * place.s, h: rect.h * place.s };
+  return {
+    x: place.x + place.s * rect.x,
+    y: place.y + place.s * rect.y,
+    w: rect.w * place.s,
+    h: rect.h * place.s,
+  };
 }
 
 export function toCss({ s, x, y }: Cam) {
@@ -38,7 +47,11 @@ export function zoomPath(from: Cam, to: Cam) {
   const ratio = to.s / from.s;
 
   if (Math.abs(ratio - 1) < 1e-6) {
-    return (t: number): Cam => ({ s: from.s, x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t });
+    return (t: number): Cam => ({
+      s: from.s,
+      x: from.x + (to.x - from.x) * t,
+      y: from.y + (to.y - from.y) * t,
+    });
   }
 
   // The fixed point, in world coordinates, and where it sits on screen
