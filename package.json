@@ -12,7 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "lint": "eslint --max-warnings 0 . && stylelint \"**/*.{css,astro}\" && prettier --check .",
+    "lint": "astro sync && eslint --max-warnings 0 . && stylelint \"**/*.{css,astro}\" && prettier --check .",
     "format": "prettier --write ."
   },
   "dependencies": {
