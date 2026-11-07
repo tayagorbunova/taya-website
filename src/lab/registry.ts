@@ -1,29 +1,7 @@
-import { album } from "./album/definition.ts";
-import { direction } from "./direction/definition.ts";
-import { drawing } from "./drawing/definition.ts";
-import { folder } from "./folder/definition.ts";
-import { inside } from "./inside/definition.ts";
-import { objects } from "./objects/definition.ts";
-import { paper } from "./paper/definition.ts";
-import { portrait } from "./portrait/definition.ts";
 import { sleeve } from "./sleeve/definition.ts";
-import { swivel } from "./swivel/definition.ts";
-import { workstation } from "./workstation/definition.ts";
 import type { Controls, Exploration, Stage, State, Version } from "./types.ts";
 
-export const EXPLORATIONS: Exploration[] = [
-  inside,
-  drawing,
-  workstation,
-  swivel,
-  sleeve,
-  paper,
-  portrait,
-  folder,
-  objects,
-  album,
-  direction,
-];
+export const EXPLORATIONS: Exploration[] = [sleeve];
 
 export function findExploration(id: string) {
   const exploration = EXPLORATIONS.find((candidate) => candidate.id === id);

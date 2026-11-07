@@ -1,6 +1,6 @@
 # taya-website
 
-Taya Gorbunova's personal site, built with [Astro](https://astro.build). The live site is a placeholder while the visual direction is explored in the lab. All resume content, in `src/lab/shared/resume.ts`, is placeholder.
+Taya Gorbunova's personal site, built with [Astro](https://astro.build). The live site is a placeholder while the visual direction is explored in the lab.
 
 Where the direction stands: [docs/direction.md](docs/direction.md).
 

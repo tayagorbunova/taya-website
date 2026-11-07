@@ -8,7 +8,7 @@ The owner is restarting the visual direction from scratch with new references. E
 
 What still holds:
 
-- The site: a small personal site with a resume and some fun things. Placeholder content is in `src/lab/shared/resume.ts`.
+- The site: a small personal site with a resume and some fun things.
 - The way of working: explorations in the lab at `/lab`, three versions by default named by character, live controls for two to five key values, visuals only until a winner is picked.
 - Site copy avoids em dashes.
 
@@ -82,6 +82,10 @@ Next step, the sketch itself. The versions are now three sketch styles for the s
 Detail now has a third option, **minimal**, which drops the stand-in text lines and keeps the shapes.
 
 Reactions: none yet.
+
+### Lab cleanup (2026-11-07)
+
+The owner kept only Sleeve in the lab. Every other exploration was removed, including Swivel, Workstation, Drawing and Inside; their sections here are a record only. The code is in git history: `8e4de3a` is the last commit that has it.
 
 ---
 
