@@ -1,5 +1,13 @@
 export type Control =
-  | { kind: "range"; label: string; min: number; max: number; step: number; unit: string; default: number }
+  | {
+      kind: "range";
+      label: string;
+      min: number;
+      max: number;
+      step: number;
+      unit: string;
+      default: number;
+    }
   | { kind: "colour"; label: string; default: string }
   | { kind: "choice"; label: string; options: readonly [string, ...string[]]; default: string };
 

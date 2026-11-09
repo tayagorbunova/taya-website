@@ -1,0 +1,44 @@
+.stamp {
+  display: block;
+  width: 90px;
+  height: 110px;
+  padding: 6px;
+  background: #fffefa;
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat,
+    radial-gradient(circle at center, #0000 2.6px, #000 3px) -5px -5px / 10px 10px;
+}
+
+.stamp__field {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  padding: 5px 6px 4px;
+  background: var(--stamp-colour);
+  color: #fffefa;
+}
+
+.stamp__top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stamp__mark {
+  place-self: center;
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.stamp__foot {
+  font-size: 6.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}

@@ -43,7 +43,13 @@ function ExplorationBar({ id, mounted, isHidden, onPickExploration }: Exploratio
   }
 
   function handleKeyDown(event: KeyboardEvent) {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || isTyping(event.target)) {
+    if (
+      event.defaultPrevented ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      isTyping(event.target)
+    ) {
       return;
     }
 
@@ -98,7 +104,11 @@ function ExplorationBar({ id, mounted, isHidden, onPickExploration }: Exploratio
       )}
       <div className="lab-flip-bar__row">
         {mounted.length > 1 ? (
-          <select aria-label="Exploration" value={id} onChange={(event) => onPickExploration(event.target.value)}>
+          <select
+            aria-label="Exploration"
+            value={id}
+            onChange={(event) => onPickExploration(event.target.value)}
+          >
             {mounted.map((mountedId) => (
               <option key={mountedId} value={mountedId}>
                 {findExploration(mountedId).title}
@@ -108,7 +118,11 @@ function ExplorationBar({ id, mounted, isHidden, onPickExploration }: Exploratio
         ) : (
           <span className="lab-flip-bar__title">{state.exploration.title}</span>
         )}
-        <div className="lab-flip-bar__options" role="group" aria-label={isStates ? "States" : "Versions"}>
+        <div
+          className="lab-flip-bar__options"
+          role="group"
+          aria-label={isStates ? "States" : "Versions"}
+        >
           {state.options.map((option, index) => (
             <button
               key={option.id}
@@ -148,5 +162,12 @@ export function FlipBar() {
     return null;
   }
 
-  return <ExplorationBar id={id} mounted={store.mounted} isHidden={store.isHidden} onPickExploration={setPickedId} />;
+  return (
+    <ExplorationBar
+      id={id}
+      mounted={store.mounted}
+      isHidden={store.isHidden}
+      onPickExploration={setPickedId}
+    />
+  );
 }

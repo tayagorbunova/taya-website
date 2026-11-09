@@ -20,13 +20,6 @@ const STORAGE_PREFIX = "personal-site:lab:";
 const listeners = new Set<() => void>();
 const mountCounts = new Map<string, number>();
 
-let snapshot: LabSnapshot = {
-  stored: Object.fromEntries(EXPLORATIONS.map((exploration) => [exploration.id, readStored(exploration.id)])),
-  mounted: [],
-  replays: {},
-  isHidden: false,
-};
-
 function readStored(id: string): Stored {
   try {
     const raw = localStorage.getItem(STORAGE_PREFIX + id);
@@ -36,6 +29,15 @@ function readStored(id: string): Stored {
     return { values: {} };
   }
 }
+
+let snapshot: LabSnapshot = {
+  stored: Object.fromEntries(
+    EXPLORATIONS.map((exploration) => [exploration.id, readStored(exploration.id)]),
+  ),
+  mounted: [],
+  replays: {},
+  isHidden: false,
+};
 
 function update(next: LabSnapshot) {
   snapshot = next;
@@ -83,7 +85,9 @@ export function setValue(
 
 export function resetValues(id: string, key: string) {
   updateStored(id, (stored) => {
-    const { [key]: _removed, ...values } = stored.values;
+    const values = { ...stored.values };
+
+    delete values[key];
 
     return { ...stored, values };
   });

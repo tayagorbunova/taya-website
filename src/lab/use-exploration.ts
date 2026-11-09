@@ -30,7 +30,10 @@ function validTweak(control: Control, tweak: unknown): number | string | null {
 
 function resolveValues(controls: Controls, stored: Record<string, Tweak> | undefined): Values {
   return Object.fromEntries(
-    Object.entries(controls).map(([name, control]) => [name, validTweak(control, stored?.[name]) ?? control.default]),
+    Object.entries(controls).map(([name, control]) => [
+      name,
+      validTweak(control, stored?.[name]) ?? control.default,
+    ]),
   );
 }
 
@@ -41,8 +44,9 @@ export function useExplorationState(id: string) {
   const options = stageOptions(exploration.stage);
   const linked = exploration.stage.kind === "states" ? searchParams.get("state") : null;
   const remembered = store.stored[id]?.current;
-  const isOption = (optionId: string | null | undefined) => options.some((option) => option.id === optionId);
-  const current = isOption(linked) ? linked! : isOption(remembered) ? remembered! : options[0]!.id;
+  const isOption = (optionId: string | null | undefined): optionId is string =>
+    options.some((option) => option.id === optionId);
+  const current = [linked, remembered].find(isOption) ?? options[0]!.id;
   const controls = stageControls(exploration.stage, current);
   const key = valuesKey(exploration.stage, current);
 
