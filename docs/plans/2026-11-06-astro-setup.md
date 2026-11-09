@@ -17,10 +17,10 @@
 
 - [x] 3. **Lint and format under the standards**
   - Changes: `pnpm lint` and `pnpm format` work across the project, and the existing code is brought in line.
-  - Decisions: the shared ESLint, Stylelint and Prettier configs, pinned to `v0.1.0`, with Astro support added to each. React hooks rules apply to the lab only. Stylelint skips the lab's CSS entirely (decided 2026-11-07): its findings were accessibility and polish rules that explorations skip, and fixing them would change how explorations look. ESLint and Prettier still cover the lab. File names are kebab-case everywhere, and the rule is extended to `.astro` files. Existing lab ESLint problems are fixed, not silenced.
+  - Decisions: the shared ESLint, Stylelint and Prettier configs, pinned to `v0.1.0` (moved to `v0.2.0` and ESLint 10 on 2026-11-09), with Astro support added to each. React hooks rules apply to the lab only. Stylelint skips the lab's CSS entirely (decided 2026-11-07): its findings were accessibility and polish rules that explorations skip, and fixing them would change how explorations look. ESLint and Prettier still cover the lab. File names are kebab-case everywhere, and the rule is extended to `.astro` files. Existing lab ESLint problems are fixed, not silenced.
   - Check: `pnpm lint` passes with no warnings and the lab looks and works the same as after step 2.
 
-- [ ] 4. **A CI check on every push**
+- [x] 4. **A CI check on every push**
   - Changes: GitHub shows a check on every push and pull request.
   - Decisions: one GitHub Actions job runs lint, type checks and the production build. No pre-commit hooks.
   - Check: the check passes on the `astro-setup` pull request.
