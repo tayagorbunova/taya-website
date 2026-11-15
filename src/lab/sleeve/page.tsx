@@ -1,14 +1,16 @@
 import { useExploration } from "../use-exploration";
-import { Sleeve, type Motion } from "./sleeve";
-
-const MOTIONS: Record<string, Motion> = {
-  "still-life": "slide",
-  showroom: "swing",
-  "after-dark": "pop",
-};
+import { SETTLED } from "./definition";
+import { Sleeve } from "./sleeve";
 
 export default function SleevePage() {
   const { current, values, key } = useExploration("sleeve");
 
-  return <Sleeve key={key} motion={MOTIONS[current] ?? "slide"} values={values} />;
+  return (
+    <Sleeve
+      key={key}
+      cover={current === "inside" ? "off" : "on"}
+      contents={current === "first-draft" ? "card" : "envelope"}
+      values={current === "first-draft" ? values : { ...SETTLED, ...values }}
+    />
+  );
 }

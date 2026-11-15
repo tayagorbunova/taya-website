@@ -1,10 +1,10 @@
 .sleeve-page {
-  --sl-bg: #1b1f29;
+  --sl-bg: #e9e8e5;
   --sl-paper: #f5f3ee;
   --sl-ink: #1d1d1f;
   --sl-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --sl-top: 170px;
   --sl-speed: 520ms;
+  --sl-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   display: grid;
   place-items: center;
@@ -16,31 +16,15 @@
   font-family: var(--sl-mono);
 }
 
-.sleeve-page[data-motion="slide"] {
-  --sl-bg:
-    radial-gradient(ellipse 60% 50% at 50% 55%, rgb(255 255 255 / 7%), transparent 70%), #1b1f29;
-}
-
-.sleeve-page[data-motion="swing"] {
-  --sl-bg: #e9e8e5;
-  --sl-top: 130px;
-}
-
-.sleeve-page[data-motion="pop"] {
-  --sl-bg: #050505;
-  --sl-top: 235px;
-  --sl-speed: 640ms;
-}
-
 .sleeve-page__frame {
   width: calc(440px * var(--sl-scale));
-  height: calc(640px * var(--sl-scale));
+  height: calc(540px * var(--sl-scale));
 }
 
 .sleeve-page__scene {
   position: relative;
   width: 440px;
-  height: 640px;
+  height: 540px;
   scale: var(--sl-scale);
   transform-origin: 0 0;
 }
@@ -49,22 +33,14 @@
 
 .sleeve {
   position: absolute;
-  inset-inline-start: 80px;
-  inset-block-start: var(--sl-top);
+  inset-inline-start: 40px;
+  inset-block-start: 80px;
   width: 280px;
   height: 380px;
   cursor: pointer;
   animation: sl-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  -webkit-tap-highlight-color: transparent;
-}
-
-[data-motion="slide"] .sleeve {
-  rotate: var(--sl-tilt);
-}
-
-[data-motion="swing"] .sleeve {
-  inset-inline-start: 40px;
   perspective: 1400px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @keyframes sl-in {
@@ -78,23 +54,62 @@
 .sleeve[data-open]::before {
   content: "";
   position: absolute;
-  inset: -280px -60px 0;
-}
-
-[data-motion="swing"] .sleeve[data-open]::before {
   inset: -20px -140px -20px 0;
 }
 
+/* The folder lies flat on the surface with the light up and to the right. Its shadow is the folder's outline swept down and to the left: a band along the left and bottom edges with diagonal ends at the corners. A near layer stays fairly crisp; a longer far layer is blurrier, so the shadow softens with distance like a real penumbra */
 .sleeve__shadow {
   position: absolute;
-  inset: 14px -6px -16px 6px;
-  border-radius: 8px;
-  background: rgb(0 0 0 / 45%);
-  filter: blur(18px);
+  inset: -60px -60px -200px -200px;
+  filter: blur(var(--blur));
+  pointer-events: none;
+
+  /* Only outside the folder, so the shadow never darkens the frost */
+  clip-path: polygon(0 0, 200px 0, 200px 440px, 100% 440px, 100% 100%, 0 100%);
 }
 
-[data-motion="swing"] .sleeve__shadow {
+.sleeve__shadow--near {
+  --length: var(--sl-shadow-length);
+  --blur: calc(var(--sl-shadow-softness) * 0.12);
+  --alpha: 10%;
+}
+
+.sleeve__shadow--far {
+  --length: calc(var(--sl-shadow-length) * 1.6);
+  --blur: var(--sl-shadow-softness);
+  --alpha: 7%;
+}
+
+/* Darkest where it meets the folder, fading out along the light's direction */
+.sleeve__shadow-shape {
+  --dx: calc(var(--length) * 0.8);
+  --dy: var(--length);
+
+  position: absolute;
+  inset-block-start: 60px;
+  inset-inline-start: calc(200px - var(--dx));
+  width: calc(280px + var(--dx));
+  height: calc(380px + var(--dy));
+  background: rgb(0 0 0 / var(--alpha));
+  clip-path: polygon(
+    var(--dx) 0,
+    var(--dx) calc(100% - var(--dy)),
+    100% calc(100% - var(--dy)),
+    calc(100% - var(--dx)) 100%,
+    0 100%,
+    0 var(--dy)
+  );
+  mask:
+    linear-gradient(to right, transparent, #000 var(--dx)),
+    linear-gradient(to top, transparent, #000 var(--dy));
+  mask-composite: intersect;
+}
+
+/* First draft keeps its original floor shadow */
+.sleeve__floor-shadow {
+  position: absolute;
   inset: auto 10px -22px;
+  pointer-events: none;
   height: 26px;
   border-radius: 50%;
   background: rgb(0 0 0 / 22%);
@@ -108,7 +123,126 @@
   background: rgb(255 255 255 / 22%);
 }
 
+/* A coloured envelope fills the sleeve; its flap on the left is open a little, with the white sheet tucked under it */
+
+.sleeve__envelope {
+  position: absolute;
+  inset: 5px 6px 6px;
+  border-radius: 2px;
+  background: var(--sl-envelope);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 6%);
+}
+
+/* Nearly fills the envelope, its left part under the flap; the gap above lets the envelope show through the thumb cut */
 .sleeve__sheet {
+  position: absolute;
+  inset: var(--sl-sheet-gap) 12px 14px 20px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: #fbfbf8;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 4%),
+    0 1px 3px rgb(0 0 0 / 14%);
+}
+
+/* The flap hinges at the envelope's left edge; opening tips its free edge up off the sheet */
+.sleeve__flap {
+  position: absolute;
+  inset-inline-start: 6px;
+  inset-block: 5px 6px;
+  width: var(--sl-flap-width);
+  transform: rotateY(calc(var(--sl-flap-open) * -1deg));
+  transform-origin: 0 50%;
+  filter: drop-shadow(
+    calc(var(--sl-flap-open) * 0.25px) calc(var(--sl-flap-open) * 0.1px)
+      calc(var(--sl-flap-open) * 0.3px) rgb(0 0 0 / 28%)
+  );
+}
+
+.sleeve__flap-paper {
+  --sl-flap-taper: calc(var(--sl-flap-width) * 0.11);
+
+  height: 100%;
+  background:
+    linear-gradient(to right, rgb(0 0 0 / 10%), transparent 1.5px),
+    linear-gradient(to right, rgb(0 0 0 / 6%), transparent 35%),
+    linear-gradient(to left, rgb(255 255 255 / 12%), transparent 18%), var(--sl-envelope);
+  clip-path: polygon(
+    0 0,
+    100% var(--sl-flap-taper),
+    100% calc(100% - var(--sl-flap-taper)),
+    0 100%
+  );
+}
+
+/* A sticky note on the flap, hanging a little past its free edge; it lifts with the flap */
+
+.memo {
+  position: absolute;
+  inset-block-start: var(--sl-note-top);
+  inset-inline-start: var(--sl-note-left);
+  width: 92px;
+  height: 92px;
+  padding: 12px 6px 0 10px;
+  rotate: var(--sl-note-tilt);
+  pointer-events: none;
+}
+
+.memo::before,
+.memo::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+
+/* Stuck flat along the top, so the shadow only grows towards the lifted bottom edge */
+.memo::before {
+  inset: auto 5px 3px;
+  height: 45%;
+  box-shadow: 0 5px 7px rgb(0 0 0 / 24%);
+}
+
+.memo::after {
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 3%),
+      transparent 14%,
+      transparent 62%,
+      rgb(0 0 0 / 5%) 94%,
+      rgb(255 255 255 / 25%)
+    ),
+    var(--sl-note);
+  box-shadow: 0 0.5px 1px rgb(0 0 0 / 16%);
+}
+
+.memo__writing {
+  color: #27336b;
+  font-family: "Bradley Hand", Noteworthy, "Segoe Print", cursive;
+  font-size: 11px;
+  line-height: 13px;
+}
+
+/* The owner's Polaroid slid under the flap's free edge; a real one is about 117px wide at the folder's scale. The image has rounded transparent corners, so the shadow follows its outline */
+.photo {
+  position: absolute;
+  inset-block-start: var(--sl-photo-top);
+  inset-inline-start: var(--sl-photo-left);
+  width: var(--sl-photo-size);
+  rotate: var(--sl-photo-tilt);
+  filter: drop-shadow(0 0.5px 0.5px rgb(0 0 0 / 22%)) drop-shadow(0 2px 4px rgb(0 0 0 / 12%));
+}
+
+.photo__picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* First draft: a coloured card over a sheet of outlined shapes, the stamps tucked between them */
+
+.sleeve__shape-sheet {
   position: absolute;
   inset: 34px 14px 10px;
   border-radius: 2px;
@@ -133,18 +267,82 @@
   border-radius: 3px;
   background: var(--sl-card);
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 6%);
-  transition: translate var(--sl-speed) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-motion="slide"] [data-open] .sleeve__card {
-  translate: 0 -34px;
+/* The CV printed on the sheet */
+
+.cv {
+  display: grid;
+  align-content: start;
+  gap: 1.8em;
+  height: 100%;
+  padding: var(--sl-cv-margin);
+  overflow: hidden;
+  color: #1d1d1f;
+  font-family: var(--sl-cv-font);
+  font-size: var(--sl-cv-size);
+  line-height: 1.45;
 }
 
-[data-motion="pop"] [data-open] .sleeve__card {
-  translate: 0 -16px;
+.cv__header {
+  display: grid;
+  gap: 0.35em;
 }
 
-/* Frosted front, with the thumb cut showing the card bright */
+.cv__name {
+  margin-block-end: 0.35em;
+  font-size: 2.8em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.cv__headline,
+.cv__heading,
+.cv__job-title b {
+  font-weight: 700;
+}
+
+.cv__section {
+  display: grid;
+  gap: 0.8em;
+}
+
+.cv__heading {
+  font-size: 0.95em;
+  text-transform: uppercase;
+}
+
+.cv__expertise {
+  display: grid;
+  gap: 1em;
+}
+
+.cv__expertise-row {
+  display: grid;
+  grid-template-columns: 18% 1fr;
+  gap: 1em;
+}
+
+.cv__job {
+  display: grid;
+  gap: 0.4em;
+}
+
+.cv__job-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.cv__highlights {
+  display: grid;
+  gap: 0.25em;
+  padding-inline-start: 1.6em;
+  list-style: "•  ";
+}
+
+/* Frosted front, with the thumb cut showing the envelope bright */
 
 .sleeve__cover {
   position: absolute;
@@ -154,7 +352,7 @@
   pointer-events: none;
 }
 
-[data-motion="swing"] [data-open] .sleeve__cover {
+[data-open] .sleeve__cover {
   transform: rotateY(calc(-1 * var(--sl-swing)));
 }
 
@@ -175,29 +373,87 @@
   mask: radial-gradient(circle 34px at 214px 0, #0000 97%, #000);
 }
 
-/* The paper band wrapped round the sleeve */
+/* As the cover swings away, the gap behind it grows from the hinge to the free edge, so the contents blur more there */
+.sleeve__depth {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  opacity: 0;
+  backdrop-filter: blur(var(--sl-open-blur));
+  mask:
+    radial-gradient(circle 34px at 214px 0, #0000 97%, #000),
+    linear-gradient(to right, #0000 5%, #000 90%);
+  mask-composite: intersect;
+  transition: opacity var(--sl-speed) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-open] .sleeve__depth {
+  opacity: 1;
+}
+
+/* The paper band wrapped round the sleeve; thin paper glued flat on a thin folder, so only a hairline crease and contact shadow */
 
 .sleeve__band {
   position: absolute;
-  inset-inline: -7px;
-  inset-block-start: 222px;
+  inset-inline: calc(-1px * var(--sl-band-wrap));
+  inset-block-start: var(--sl-band-top);
   display: grid;
   align-content: center;
   gap: 6px;
   height: 92px;
   padding-inline: 22px;
+  font-family: var(--sl-band-font);
   background:
     linear-gradient(
       90deg,
-      rgb(0 0 0 / 14%),
-      transparent 7px,
-      transparent calc(100% - 7px),
-      rgb(0 0 0 / 14%)
+      rgb(0 0 0 / 9%),
+      transparent calc(1px * var(--sl-band-wrap)),
+      transparent calc(100% - 1px * var(--sl-band-wrap)),
+      rgb(0 0 0 / 9%)
     ),
     var(--sl-paper);
   box-shadow:
-    0 1px 1px rgb(0 0 0 / 12%),
+    0 0 0 0.5px rgb(0 0 0 / 5%),
+    0 0.5px 0.5px rgb(0 0 0 / 12%);
+}
+
+/* First draft keeps its original thick band */
+[data-contents="card"] .sleeve__band {
+  background:
+    linear-gradient(
+      90deg,
+      rgb(0 0 0 / 16%),
+      rgb(0 0 0 / 4%) 7px,
+      transparent 8px,
+      transparent calc(100% - 8px),
+      rgb(0 0 0 / 4%) calc(100% - 7px),
+      rgb(0 0 0 / 16%)
+    ),
+    var(--sl-paper);
+  box-shadow:
+    0 0.5px 1px rgb(0 0 0 / 12%),
     0 6px 14px rgb(0 0 0 / 14%);
+}
+
+/* Paper tooth: soft streaks of fibre plus fine specks, from SVG noise */
+.sleeve__band::before,
+.sleeve__band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sleeve__band::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.57 0 0 0 0 0.52 1.2 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 360px;
+  opacity: calc(var(--sl-band-texture) * 0.5);
+}
+
+.sleeve__band::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.57 0 0 0 0 0.52 1.6 0 0 0 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 140px;
+  opacity: var(--sl-band-texture);
 }
 
 .sleeve__name {
@@ -218,12 +474,13 @@
 .sleeve__stamps {
   position: absolute;
   inset: 0;
+  isolation: isolate;
 }
 
 .sleeve__stamp {
   position: absolute;
-  inset-inline-start: 95px;
-  inset-block-start: 28px;
+  inset-inline-start: 180px;
+  inset-block-start: calc(26px + var(--n) * 112px);
   display: block;
   color: inherit;
   text-decoration: none;
@@ -236,34 +493,12 @@
 }
 
 [data-open] .sleeve__stamp {
+  translate: var(--sl-peek) 0;
+  rotate: calc(4deg - var(--n) * 5deg + max(var(--n) - 1, 0) * 12deg);
   transition-delay: calc(var(--n) * 50ms);
 }
 
 .sleeve__stamp:hover {
   scale: 1.06;
   z-index: 1;
-}
-
-[data-motion="slide"] [data-open] .sleeve__stamp {
-  translate: calc(var(--i) * 82px) calc(-1 * var(--sl-lift) + max(var(--i), -1 * var(--i)) * 10px);
-  rotate: calc(var(--i) * 7deg);
-}
-
-[data-motion="swing"] .sleeve__stamp {
-  inset-inline-start: 180px;
-  inset-block-start: calc(26px + var(--n) * 112px);
-}
-
-[data-motion="swing"] [data-open] .sleeve__stamp {
-  translate: var(--sl-peek) 0;
-  rotate: calc(4deg - var(--n) * 5deg + max(var(--n) - 1, 0) * 12deg);
-}
-
-[data-motion="pop"] [data-open] .sleeve__stamp {
-  translate: calc(var(--i) * 104px) calc(-1 * var(--sl-pop) + max(var(--i), -1 * var(--i)) * 26px);
-  rotate: calc(var(--i) * var(--sl-spread));
-}
-
-[data-motion="pop"] [data-open] .sleeve__stamp:not(:hover) {
-  scale: 1.08;
 }

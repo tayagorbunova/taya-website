@@ -101,7 +101,8 @@
   cursor: pointer;
 }
 
-.lab-flip-bar button[aria-pressed="true"] {
+.lab-flip-bar button[aria-pressed="true"],
+.lab-flip-bar button[aria-expanded="true"] {
   border-color: #f5f5f5;
   background: #f5f5f5;
   color: #1d1d1f;
@@ -120,11 +121,35 @@
   outline-offset: 2px;
 }
 
+/* Docked to the right edge, clear of the bar at the bottom, so it doesn't cover the exploration */
 .lab-controls {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-end: 12px;
   display: grid;
   gap: 8px;
-  width: min(360px, 100%);
+  box-sizing: border-box;
+  width: min(360px, 100% - 24px);
+  max-block-size: calc(100dvh - 88px);
+  overflow-y: auto;
   padding: 12px;
+}
+
+.lab-controls__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lab-controls__header h2 {
+  margin: 0;
+  color: #aaa;
+  font: inherit;
+}
+
+.lab-controls__header button {
+  min-width: 32px;
 }
 
 .lab-controls__row {

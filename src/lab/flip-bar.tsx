@@ -43,6 +43,12 @@ function ExplorationBar({ id, mounted, isHidden, onPickExploration }: Exploratio
   }
 
   function handleKeyDown(event: KeyboardEvent) {
+    if (event.key === "Escape" && isControlsOpen) {
+      setIsControlsOpen(false);
+
+      return;
+    }
+
     if (
       event.defaultPrevented ||
       event.ctrlKey ||
@@ -100,6 +106,7 @@ function ExplorationBar({ id, mounted, isHidden, onPickExploration }: Exploratio
           valuesKey={state.valuesKey}
           controls={state.controls}
           values={state.values}
+          onClose={() => setIsControlsOpen(false)}
         />
       )}
       <div className="lab-flip-bar__row">

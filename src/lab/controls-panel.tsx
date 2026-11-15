@@ -8,6 +8,7 @@ type ControlsPanelProps = {
   valuesKey: string;
   controls: Controls;
   values: Values;
+  onClose: () => void;
 };
 
 type CopyResult = { line: string; status: "copied" | "blocked" };
@@ -22,6 +23,7 @@ export function ControlsPanel({
   valuesKey,
   controls,
   values,
+  onClose,
 }: ControlsPanelProps) {
   const [copy, setCopy] = useState<CopyResult | null>(null);
   const fallbackRef = useRef<HTMLTextAreaElement>(null);
@@ -51,16 +53,27 @@ export function ControlsPanel({
     }
   }
 
+  const header = (
+    <div className="lab-controls__header">
+      <h2>{optionName}</h2>
+      <button type="button" aria-label="Close controls" onClick={onClose}>
+        ×
+      </button>
+    </div>
+  );
+
   if (entries.length === 0) {
     return (
-      <p id="lab-controls" className="lab-controls">
-        No controls for this one.
-      </p>
+      <section id="lab-controls" className="lab-controls" aria-label="Controls">
+        {header}
+        <p>No controls for this one.</p>
+      </section>
     );
   }
 
   return (
     <section id="lab-controls" className="lab-controls" aria-label="Controls">
+      {header}
       {entries.map(([name, control]) => {
         const value = values[name] ?? control.default;
         const inputId = `lab-control-${name}`;
