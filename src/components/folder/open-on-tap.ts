@@ -6,6 +6,7 @@ export function openOnTap(folder: HTMLElement) {
   function handlePointerMove(event: PointerEvent) {
     if (event.pointerType === "mouse") {
       folder.removeAttribute("data-touch");
+      folder.removeAttribute("data-open");
     }
   }
 

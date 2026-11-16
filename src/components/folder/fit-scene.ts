@@ -1,6 +1,12 @@
 export function fitScene(frame: HTMLElement, scene: HTMLElement) {
   const observer = new ResizeObserver(() => {
-    frame.style.setProperty("--scale", String(frame.clientWidth / scene.offsetWidth));
+    const scale = Math.min(
+      1,
+      frame.clientWidth / scene.offsetWidth,
+      frame.clientHeight / scene.offsetHeight,
+    );
+
+    frame.style.setProperty("--scale", String(scale));
   });
 
   observer.observe(frame);

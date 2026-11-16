@@ -165,6 +165,10 @@ Centred folder (2026-11-16): the closed folder sat 40px left of centre, because 
 
 Footer links (2026-11-16): the owner asked for two small links, LinkedIn and GitHub, at the bottom centre of the page. They're in DM Mono at the size of "Product Engineer", in the same muted grey, and turn dark and underlined on hover. Keyboard focus is underlined, matching the bookmarks. The folder is now centred in the space above them.
 
+Motion comparison (2026-11-16): an animation review found that the bookmarks' hover and focus nudge and the whole close reuse the 520ms open spring, so the close bounces and the nudge is slow. `/lab/motion` showed the current folder next to the proposal (same open; 200ms close without the bounce; a 160ms nudge with no delay; instant on keyboard focus), with Open both, Close both and a slow-motion control. The owner prefers the current motion, so the home page keeps the lab's timing, and the comparison page is removed.
+
+Review fixes (2026-11-16): a code review found that the folder no longer shrank to fit short windows as it did in the lab (on a landscape phone it was cut off until you scrolled). It now fits both the width and the height of the space above the footer. On a touchscreen laptop, a folder opened by a tap now hands over to the mouse: once the mouse moves over it, hover opens and closes it as usual.
+
 Lab cleanup (2026-11-16): with the folder on the home page, the owner had the Sleeve and Folder explorations removed. The lab is empty until the next exploration. The Sleeve code is in git history at `86b47f5`.
 
 ### Swivel exploration (`/lab/swivel`, 2026-11-02)

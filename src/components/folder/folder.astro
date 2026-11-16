@@ -34,14 +34,7 @@ const BOOKMARKS = [
       <div class="sheet" aria-hidden="true">
         <Cv />
       </div>
-      <Image
-        class="photo"
-        src={polaroid}
-        width={117}
-        densities={[1.5, 2, 3]}
-        loading="eager"
-        alt=""
-      />
+      <Image class="photo" src={polaroid} width={117} densities={[1.5, 2, 3]} priority alt="" />
       <div class="pass" aria-hidden="true">
         <BoardingPass />
       </div>
@@ -82,19 +75,22 @@ const BOOKMARKS = [
 <style>
   .frame {
     --scene-width: 27.5rem;
+    --scene-height: 33.75rem;
     --folder-start: 2.5rem;
 
-    width: min(100%, var(--scene-width));
-    height: calc(33.75rem * var(--scale, 1));
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    width: 100%;
+    height: 100%;
     overflow: clip;
   }
 
   .scene {
     position: relative;
     width: var(--scene-width);
-    height: 33.75rem;
+    height: var(--scene-height);
     scale: var(--scale, 1);
-    transform-origin: 0 0;
   }
 
   @media (min-width: 32.5rem) {

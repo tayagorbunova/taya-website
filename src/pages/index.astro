@@ -24,14 +24,12 @@ import "@/styles/global.css";
 <style>
   body {
     display: grid;
-    grid-template-rows: 1fr auto;
-    min-height: 100dvh;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100dvh;
   }
 
   main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    justify-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   }
 </style>
