@@ -1,4 +1,7 @@
 ---
+import { Font } from "astro:assets";
+import Folder from "@/components/folder/folder.astro";
+import Footer from "@/components/footer.astro";
 import "@/styles/global.css";
 ---
 
@@ -7,22 +10,26 @@ import "@/styles/global.css";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Taya Gorbunova</title>
-    <meta name="description" content="Taya Gorbunova, senior frontend engineer." />
+    <meta name="description" content="Taya Gorbunova, product engineer." />
+    <Font cssVariable="--font-dm-mono" preload />
   </head>
   <body>
     <main>
-      <h1>Taya Gorbunova</h1>
-      <p>Senior Frontend Engineer</p>
+      <Folder />
     </main>
+    <Footer />
   </body>
 </html>
 
 <style>
+  body {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100dvh;
+  }
+
   main {
     display: grid;
-    place-content: center;
-    min-height: 100dvh;
-    font-family: system-ui, sans-serif;
-    text-align: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   }
 </style>

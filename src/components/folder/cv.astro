@@ -1,0 +1,186 @@
+---
+const EXPERTISE = [
+  {
+    area: "Frontend",
+    skills: "React, TypeScript, JavaScript, MobX, Redux, Next.js, CSS",
+  },
+  {
+    area: "Platforms",
+    skills: "Design systems, React Aria, monorepos, micro-frontends, WebSockets",
+  },
+  {
+    area: "Tooling",
+    skills: "Vitest, Jest, Playwright, Storybook, Vite, GitHub Actions",
+  },
+];
+
+const JOBS = [
+  {
+    title: "ANNA Money | Senior Frontend Engineer",
+    period: "2022 - 2026",
+    highlights: [
+      "Led frontend technical direction and reviewed 700+ pull requests.",
+      "Merged about 35 repositories into one monorepo of 40+ widgets.",
+      "Rebuilt the shared design system on React Aria.",
+    ],
+  },
+  {
+    title: "Citymobil | Frontend Engineer",
+    period: "2021 - 2022",
+    highlights: ["Led a major refactor of the corporate-client app."],
+  },
+  {
+    title: "Polytechnic Museum | Frontend Engineer",
+    period: "2020 - 2021",
+    highlights: ["Built interfaces for a public educational platform."],
+  },
+  {
+    title: "Big Museum | Frontend Engineer",
+    period: "2018 - 2020",
+    highlights: ["Built a media platform and a SaaS product for museums."],
+  },
+];
+---
+
+<div class="cv">
+  <header class="header">
+    <p class="name">Taya Gorbunova</p>
+    <p class="headline">PRODUCT ENGINEER | React, TypeScript</p>
+    <p>Dubai, UAE | gorbunovataisia@gmail.com</p>
+  </header>
+
+  <section class="section">
+    <h2 class="heading">Summary</h2>
+    <p>
+      Nearly nine years of React and TypeScript, most recently leading frontend direction at ANNA
+      Money for a platform used by about 150 people.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2 class="heading">Core expertise</h2>
+    <dl class="expertise">
+      {EXPERTISE.map((row) => (
+        <div class="expertise-row">
+          <dt>{row.area}</dt>
+          <dd>{row.skills}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section">
+    <h2 class="heading">Experience</h2>
+    {JOBS.map((job) => (
+      <div class="job">
+        <p class="job-title">
+          <b>{job.title}</b>
+          <span>{job.period}</span>
+        </p>
+        <ul class="highlights">
+          {job.highlights.map((highlight) => (
+            <li>{highlight}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <section class="section">
+    <h2 class="heading">Education</h2>
+    <p class="job-title">
+      <span>Far Eastern Federal University | B.A. in Translation</span>
+      <span>2013 - 2017</span>
+    </p>
+  </section>
+
+  <section class="section">
+    <h2 class="heading">Languages</h2>
+    <p>English, Russian, French</p>
+  </section>
+</div>
+
+<style>
+  .cv {
+    --cv-gap-section: 1.8em;
+    --cv-gap-header: 0.35em;
+    --cv-gap-rows: 0.8em;
+    --cv-gap-row: 1em;
+    --cv-gap-job: 0.4em;
+    --cv-gap-highlight: 0.25em;
+    --cv-indent: 1.6em;
+    --cv-margin: 1.375rem;
+    --cv-text: 0.2875rem;
+    --cv-text-name: 0.805rem;
+    --cv-text-heading: 0.2731rem;
+
+    display: grid;
+    align-content: start;
+    gap: var(--cv-gap-section);
+    height: 100%;
+    padding: var(--cv-margin);
+    overflow: hidden;
+    color: var(--neutral-900);
+    font-family: system-ui, sans-serif;
+    font-size: var(--cv-text);
+    line-height: 1.45;
+  }
+
+  .header {
+    display: grid;
+    gap: var(--cv-gap-header);
+  }
+
+  .name {
+    margin-block-end: var(--cv-gap-header);
+    font-size: var(--cv-text-name);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .headline,
+  .heading,
+  .job-title b {
+    font-weight: 700;
+  }
+
+  .section {
+    display: grid;
+    gap: var(--cv-gap-rows);
+  }
+
+  .heading {
+    font-size: var(--cv-text-heading);
+    text-transform: uppercase;
+  }
+
+  .expertise {
+    display: grid;
+    gap: var(--cv-gap-row);
+  }
+
+  .expertise-row {
+    display: grid;
+    grid-template-columns: 18% 1fr;
+    gap: var(--cv-gap-row);
+  }
+
+  .job {
+    display: grid;
+    gap: var(--cv-gap-job);
+  }
+
+  .job-title {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--cv-gap-row);
+  }
+
+  .highlights {
+    display: grid;
+    gap: var(--cv-gap-highlight);
+    padding-inline-start: var(--cv-indent);
+    list-style: "•  ";
+  }
+</style>

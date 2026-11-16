@@ -1,0 +1,56 @@
+---
+const LINKS = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/tayagorbunova/" },
+  { label: "GitHub", href: "https://github.com/tayagorbunova" },
+];
+---
+
+<footer>
+  <ul>
+    {LINKS.map((link) => (
+      <li>
+        <a href={link.href} target="_blank">
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</footer>
+
+<style>
+  ul {
+    --footer-gap: 0.5rem;
+    --footer-link-padding: 0 0.5rem;
+    --footer-text: 0.75rem;
+
+    display: flex;
+    justify-content: center;
+    gap: var(--footer-gap);
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--footer-link-padding);
+    font-family: var(--font-dm-mono);
+    font-size: var(--footer-text);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-text);
+      text-decoration: underline;
+    }
+  }
+
+  a:focus-visible {
+    color: var(--color-text);
+    text-decoration: underline;
+    outline: var(--focus-ring-width) solid transparent;
+  }
+</style>

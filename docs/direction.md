@@ -38,6 +38,139 @@ Shared by all three: a portrait frosted sleeve (backdrop blur over a vivid card,
 
 Reactions (2026-11-02): **Showroom is good, keep it for now.** No comment yet on Still life or After dark. The owner is bringing another reference to try next.
 
+**Decision (2026-11-09): Showroom is the main version** of the home page folder, and the work continues on it. Still life and After dark were removed from the lab; their code is in git history at `773f9e0`.
+
+Next (2026-11-09): **what's inside the folder.** The owner wants the folder realistic and detailed, and feels the contents under the frosted cover don't look like what a real folder holds. To see them plainly, the lab has a second version, **Inside**: the same folder with the frosted cover and the paper band taken off, showing the coloured card, the white sheet of shapes and the stamps. Both versions will be used to try different contents.
+
+Contents pared back (2026-11-09): the coloured card and the sheet of shapes are gone. The folder now holds only a plain white paper sheet and the three stamps, in both versions. The Card control went with the card.
+
+The CV on the sheet (2026-11-09): the white sheet now carries page 1 of the owner's real CV, word for word, set like the PDF (name, headline, contact lines, Summary, Core expertise, the ANNA Money entry). The owner asked for the exact text, not a placeholder. It's printed at a realistic size for a page this small, to see how it reads under the frost. Controls on both versions: text size, typeface (sans, mono, serif) and page margin.
+
+The orange card is back (2026-11-09), on top of the CV's header area only, with the stamps tucked under it as before. A Card height control sets how much of the page it covers.
+
+Envelope instead of card (2026-11-09): the colour was read as a large envelope with the CV sheet on top, covering nearly all of it. Reaction: wrong, it didn't look like the photo at all, just a coral page with a frame of colour.
+
+A plain coloured page (2026-11-09): the colour was then misread as a plain page with a smaller sheet on its right. Reaction: wrong again; the photo shows an envelope with a flap.
+
+The envelope with its flap (2026-11-09): what the photo shows is a coloured envelope whose straight flap is open a little, with a white paper sheet tucked under the flap. The lab now has that: the envelope fills the sleeve; its flap is on the **left side** (the owner's correction: not the top), hinged at the left edge, and its free edge tips up off the sheet, casting a soft shadow; the CV sheet lies to the right, with its left part tucked under the flap; the stamps lie on the sheet. The CV keeps its layout and scales with the sheet. Controls: envelope colour (coral, teal, slate blue), flap width, how far the flap opens, and sheet size.
+
+The sheet sits in the envelope's bottom-right corner (2026-11-09): its right edge on the envelope's right edge and its bottom edge level with the bottom end of the flap. Reaction: too far, no margin at all, and the sheet too small.
+
+The sheet nearly fills the envelope (2026-11-09): it runs from under the flap almost to the right edge, sits a little above the bottom with a small margin, and leaves a gap at the top so the envelope's colour shows through the thumb cut in the frost. The CV text reflows to the sheet. A "Gap above sheet" control (default 44px) replaces Sheet size. The flap is now 100px wide (was 110px), and its taper scales with its width so it keeps its shape.
+
+A third version, **First draft** (2026-11-09), brings back the very first Showroom for comparison: a coloured card across the top of the sleeve over a white sheet of outlined shapes, with the stamps tucked between them, under the frosted cover. Controls: card colour, frost, how far the cover opens, how far the stamps peek. The versions are now Showroom, Inside and First draft.
+
+The CV is now a complete page (2026-11-09): the owner noticed it was cut off at the bottom of the sheet. It doesn't need to be the real text word for word, since it's only seen through the frost; it needs to look like a real, finished page. It's now condensed from the CV into one page that ends with a proper bottom margin: header, short summary, three rows of expertise, four jobs (ANNA Money with three bullets, the others with one line), education and languages. It fits at the default text size in all three typefaces.
+
+Paper texture on the envelope (2026-11-09): a fine grain with soft mottling was tried on the envelope and flap. Reaction: it didn't look any different, so it was removed.
+
+More blur as the cover opens (2026-11-09): the owner wants the frost to behave like the real thing. As the cover swings away, the gap between it and the contents grows, so the contents should look blurrier. Showroom now adds extra blur while open, fading in with the swing. It's strongest at the cover's free (right) edge and close to none at the hinge, because that's where the gap is widest. A "Blur when open" control (0 to 16px, default 6px) sets the extra blur. First draft is unchanged.
+
+The paper band (2026-11-09): the owner felt it bent too much, as if wrapped round a thick book cover rather than a thin folder. It now reaches only 2px past each edge, with a tight crease and a smaller shadow. It also has a paper tooth now, made of faint fibre streaks and light specks. Controls in Showroom: Band wrap (0 to 8px, default 2px) and Band texture (0 to 1, default 0.2). Reaction to the first texture (default 0.5, dark specks): too prominent, looks dirty; it should be very slight. The specks are now a soft warm grey and the default is much lower.
+
+A handwritten memo (2026-11-09): the owner wants a handwritten note inside, clipped to the envelope flap, later in their own handwriting (they'll write it on paper and send a photo; the ink gets cut out of the paper and laid on the note). For now it's a prototype: a small note lies on the flap near the top, hangs a little past the flap's free edge, and a clip grips it across that edge, so it lifts with the flap. The text is a placeholder ("Hi there! Pick a stamp to look around. T.") in a stand-in handwriting font from macOS (Bradley Hand), in blue ink. Controls in Showroom and Inside: Note (notepad page with a torn top edge, index card, plain slip), Clip (paper clip, binder clip) and Note tilt. Under the frost it shows as a pale slip on the flap.
+
+The memo becomes a sticky note (2026-11-09): the owner removed the clip entirely and asked for a sticky note instead. It's now a square sticky note stuck to the flap: flat along its glued top edge, with the bottom lifting slightly, so its shadow grows towards the bottom. Controls: Sticky note colour (cream, yellow, pink; cream by default, close to the plain slip the owner had picked) and Note tilt. The Note paper and Clip controls are gone. Then (2026-11-09): the owner prefers yellow, now the default, and wanted it lower, towards the middle of the folder. It now starts 130px down, just above the paper band, and a "Note height" control (20 to 270px; it slides under the band past about 130) moves it. The owner then set the note to 100px down with a −10° tilt, now the defaults. First draft keeps its original thick wrap and no texture.
+
+The band text changes (2026-11-09): the owner asked for "Taya Gorbunova" and "Product Engineer" (no full stop after the name) in Showroom. First draft shares the cover, so it changes too. The CV headline and the site's placeholder page now say Product Engineer as well; the CV keeps Senior Frontend Engineer as the past job title at ANNA Money.
+
+The owner set Cover opens to 22° in Showroom, now its default (2026-11-09). First draft keeps 24°.
+
+Reaction (2026-11-09): the band still looked too thick, especially on hover. The soft shadow under it and the dark shaded ends read as a raised slab of card. Now it's paper glued flat: a hairline contact shadow, a light crease at each end, and Band wrap down to 1px by default. First draft keeps its original thick band.
+
+Bug fixed (2026-11-09): with the cursor over a stamp while the folder opened, that stamp jumped above the cover before it was out of the folder. Hovered stamps now only rise above the other stamps.
+
+Band font (2026-11-09): the owner asked to try Geist Mono on the band instead of IBM Plex Mono. Showroom now uses Geist Mono, with a "Band font" control to flip back to IBM Plex Mono. The lab loads both from Google Fonts. First draft keeps IBM Plex Mono. Then the owner asked for more pretty monos close to the original kit photo. Its band lettering looks like Letter Gothic (a typewriter-era sans mono, not free). Out of sixteen free monos compared on the band, three were added: Anonymous Pro (closest to Letter Gothic: narrow, plain, light; now the default), Fragment Mono (clean, Swiss, near Helvetica) and DM Mono (soft and rounded). The owner picked DM Mono, now the default.
+
+Passport photo (2026-11-09): out of a list of small things to add to the folder (postmark, museum ticket, fill-in line on the band, received stamp, passport photo, pressed flower), the owner chose a passport photo. It's 35 × 45 mm at the folder's scale, slid under the flap's free edge above the sticky note, so it lies over the top of the CV and shows through the frost. The portrait is a stand-in until the owner sends their own photo. Controls in Showroom and Inside: Photo height, Photo under flap and Photo tilt. Then the owner sent a selfie and asked for a Polaroid instead. It's now a Polaroid at real scale (88 × 107 mm card with a 79 mm square picture, about 117px wide), with the photo cropped square to hair, face, the blue jacket and the necklace, and a light instant-film look (a touch faded and warm). The flap, the sticky note and the About stamp overlap it. A Photo size control was added. Then the owner sent a finished Polaroid image (their selfie in a textured Polaroid frame) to use instead. It's now that image, trimmed to the card, replacing the CSS frame and film look. On 2026-11-15 the owner sent a new version of it, with the jacket recoloured a light blue, and it replaced the old one.
+
+Smaller stamps (2026-11-09): the owner asked for the stamps a bit smaller. They're now 85% size (77 × 94px instead of 90 × 110px) in Showroom and Inside, with a "Stamp size" control. The stack keeps its right edge and the slight overlap between stamps, and is now centred on the folder top to bottom (it never starts above 44px, so it stays clear of the thumb cut). First draft keeps full-size stamps.
+
+Markers instead of stamps (2026-11-09): the owner feels the postage stamps don't suit the project and asked to try bookmarks or something like them, in several prototypes. Three new versions, each Showroom with different stationery markers for About, Resume and Projects (Showroom keeps its stamps for comparison):
+
+1. **Tabs:** pressboard index dividers filed behind the envelope, like 1/3-cut card dividers, with only their tabs sticking out past the folder's right edge and a vertical label on each. On open they pull out a little, one after another. Controls: colours (manila by default), tab reach, pull on open.
+2. **Flags:** translucent Post-it page flags stuck along the CV's right edge, hand-applied at slightly different angles, deeper colour on the free end, labelled by hand. Controls: colours (neon by default), flag reach, lettering (handwritten or typed).
+3. **Bookmarks:** slim paper bookmarks tucked behind the envelope at different heights, sticking up out of the top, each with a punched hole, a cotton tassel and a vertical label. On open they rise. Controls: colours (stamp colours by default), bookmark height, rise on open.
+
+Reaction (2026-11-09): Bookmarks is the closest to what the owner wants, but they should sit on the right side like the stamps did, barely visible at first (just the corners peeking) and come out on hover. Reworked: the bookmarks now lie sideways behind the envelope, stacked down the right side and centred on the folder. Closed, only their slightly tilted ends peek 8px past the folder's edge. On hover they slide out 100px one after another, showing the label, the punched hole and the tassel hanging from it. Controls: colours, peeking, slide out. Then the owner asked to remove the tassels; the bookmarks keep their punched hole. Then the owner described film markers with pointed ends, a bit transparent but colourful, and the bookmarks were tried as translucent film with an arrow or notched end. The owner didn't like it, so they're back to paper, and then asked to remove the holes too: now plain paper bookmarks with the label near the end. Then the owner asked for them shorter and straight: they now slide out 65px instead of 100px (73px showing in all), with no tilt. The light sheen on their ends read as a glow, so it's gone: flat paper with a soft shadow. Then the owner asked for the first bookmark to be on the first page: About now lies on the CV (under the Polaroid), so it shows softly through the frost, and all the bookmarks sit on top of the orange envelope: Resume and Projects lie between the envelope and the CV.
+
+Bookmarks is the main version now (2026-11-09): it's first in the lab, with the full Showroom controls (cover, band and contents) plus its bookmark controls. Inside matches it, with the same bookmarks instead of stamps. Order: Bookmarks, Inside, Showroom (stamps), Tabs, Flags, First draft. Then the owner had Showroom, Tabs and Flags removed: the lab is now Bookmarks, Inside and First draft (the original reference, which keeps its stamps).
+
+Tighter bookmarks (2026-11-09): the owner asked for them even shorter, closer together and nearer the top. They now slide out 50px (58px showing in all), start 56px from the folder's top and sit 46px apart (12px gaps instead of 40px). Then even closer and higher: 40px from the top with 6px gaps, just below the thumb cut, which reaches 34px down.
+
+Cast shadow (2026-11-09): the owner asked to remove the shadow under the folder and imagine it lying flat on the surface, lit from the top right, so it casts a soft angled shadow toward the bottom left. Now a tight contact shadow at the edges plus a softer one thrown down and to the left, with "Shadow distance" (22px) and "Shadow softness" (26px) controls in Bookmarks and Inside. The bookmarks' own shadows fall the same way. First draft keeps its original floor shadow. Then the owner asked for a truer shadow, not a blurred offset square, a bit more transparent, and earlier for it softer and longer. It's now a projected shadow: the folder's outline swept down and to the left, so a band along the left and bottom edges with diagonal ends at the corners. It's darkest where it meets the folder and fades out with distance. A fairly crisp near layer plus a longer, blurrier far layer make it soften with distance, like a real penumbra. It's lighter than before (13% and 9% black at the folder's edge) and never darkens the frost. Controls: "Shadow length" (36px) and "Shadow softness" (20px). Then the owner halved the length to 18px and lowered the opacity by a fifth (10.4% and 7.2% black at the folder's edge), then asked for it much fainter: now half that (5.2% and 3.6%), just a hint of shadow. Then more prominent and shorter: 10% and 7% black, 10px long.
+
+Palette without orange (2026-11-15): the owner wants to move away from orange, toward bright, fun colours that aren't neon. A "Palette" control in Bookmarks and Inside now sets the envelope and the three bookmarks together (it replaces the separate Envelope and bookmark Colours controls):
+
+1. **Pool** (default): cobalt envelope; yellow, pink and green bookmarks.
+2. **Candy**: bubblegum pink envelope; cobalt, yellow and green bookmarks.
+3. **Garden**: grass green envelope; lilac, yellow and pink bookmarks.
+4. **Berry**: raspberry envelope; yellow, sky blue and green bookmarks.
+5. **Coral**: the earlier scheme, kept for comparison.
+
+First draft keeps its coral card as the original reference.
+
+Then the owner shared a reference palette: Crimson Ink #8B162B, Dusty Rose #F9B6B8, Cosmic Latte #F6F3CF, Neon Pear #C6B63B, Burnt Sienna #F37521 and Arctic Blue #BAD2E8. Burnt Sienna is orange, so it's left out. Two palettes from it, with crimson as the ink on the light colours:
+
+- **Crimson** (now the default): Crimson Ink envelope; Dusty Rose, Neon Pear and Arctic Blue bookmarks.
+- **Rose**: Dusty Rose envelope; Crimson Ink, Neon Pear and Arctic Blue bookmarks.
+- **Olive**: Neon Pear envelope; Crimson Ink, Dusty Rose and Arctic Blue bookmarks.
+- **Arctic**: Arctic Blue envelope; Crimson Ink, Dusty Rose and Neon Pear bookmarks.
+
+Then the owner asked to replace pink with lavender everywhere. Dusty Rose is now a soft lavender (#CFC3EC) in Crimson, Olive and Arctic, and the Rose palette became **Lavender** (soft lavender envelope). In the bright palettes, bubblegum pink became a brighter lavender (#B197FC): Pool's Resume bookmark and Candy's envelope. Garden already had a lilac, so its pink became sky blue. The owner then asked to bring pink back, so all of this is undone: the palettes are as before, with Dusty Rose, the Rose palette and bubblegum pink. The yellow sticky note is now a brighter yellow (#FFE45C, was #FBE98C). The owner then made **Olive** the default palette.
+
+Something more in the folder (2026-11-15): out of a list of small additions (wireframe sketch, washi tape, museum ticket, index card, boarding pass, pressed flower), the owner chose to try a **wireframe sketch**. It's a small graph-paper card lying on the CV's lower right, with a pencil wireframe of a phone screen (image placeholder, text lines, a button, a nav bar) and a blue ballpoint arrow with "tap!" pointing at the button. A slight wobble makes the lines look hand-drawn. Most of it sits below the band, so its lower half shows through the frost; it overhangs the CV's bottom edge a little. Controls in Bookmarks and Inside: Sketch height, Sketch across and Sketch tilt. Reaction: the owner didn't like it, so it's removed.
+
+A tucked item (2026-11-15): the owner wants something horizontal tucked under the flap, lying across the lower part of the CV. Three options, at real size for the folder's scale, switched with a "Tucked item" control:
+
+1. **Museum ticket** (default): cream card stock printed in one dark red ink, "Polytechnic Museum", "Admit one", with a perforated stub and a ticket number.
+2. **Boarding pass**: a stub with a blue header, "SVO → DXB" (Moscow to Dubai), seat, gate and time, and a barcode on the end.
+3. **Business card**: name, "Product Engineer" and email on white card.
+
+Its left end hides under the flap. Controls in Bookmarks and Inside: Tucked item, Item height, Item under flap and Item tilt. The owner chose the boarding pass, from Vladivostok to Dubai: it now reads "VVO → DXB" and is the default. Then a bit more fun and prominent: a bright cobalt header and route with a small plane between the codes, the city names underneath, and a sunny yellow tear-off stub with the seat and barcode behind a perforation. Then the cobalt became Crimson Ink (#8B162B), from the palette, and the stub became Dusty Rose (#F9B6B8) with the seat and barcode in crimson. The dashed tear line looked blocky at this size, so the ticket and the boarding pass now have a row of tiny round punched holes instead. Then the owner asked to remove the line altogether, so neither has one. The barcode's gradient stripes broke up at this size, so it's now a real barcode: vertical bars of varied widths drawn in SVG.
+
+Fewer controls (2026-11-15): the owner found the panel too busy. Bookmarks and Inside now show only the three choices still open: Palette, Sticky note and Tucked item. Everything else the owner has settled is fixed at its current value (in `SETTLED` in the sleeve's definition), and the unused band fonts are no longer loaded. First draft keeps its own controls. Then the owner asked for position controls: Note height and across, Photo height and across, Item height and across, and Band height (the band wraps the folder, so it only moves up and down). The owner then set them: note 110px down and 24px across, photo 36px down, item 298px down, band 216px down (First draft keeps 222px); now the defaults.
+
+Page background (2026-11-15): the owner wants to try a few colours for the whole page. A "Background" control in Bookmarks and Inside: **Paper** (the current warm light grey, default), **Linen** (warm cream), **Sage** (muted grey-green, with the olive envelope), **Mist** (pale blue-grey, like Arctic Blue), **Blush** (pale pink, like Dusty Rose) and **Charcoal** (near-black). First draft keeps its own. Then more greys and beiges: **Fog** (light cool grey), **Concrete** (mid cool grey), **Pebble** (mid warm grey), **Stone** (deeper warm grey), **Bisque** (lightest cream), **Oat** (soft light beige), **Sand** (mid beige) and **Latte** (deeper beige), plus **Ice**, a very light clear blue. Bisque was then made a little lighter twice: now #FBF8F2 (was #F5EFE5). The owner picked **Bisque** as the default background.
+
+Bigger folder (2026-11-15): the owner asked for the whole folder a bit bigger. The scene had 130px of empty space above and below the folder, which made it shrink to fit short windows; that's trimmed to 80px each, so the folder fits at a larger scale (about 18% bigger on a typical laptop window) and stays centred. On a tall window, where it was already full size, nothing changes.
+
+Bug fixed (2026-11-15): hover felt laggy, as if the trigger zone were wider than the folder. It was: the cast shadow's layer reaches 200px left of and below the folder and was catching the mouse, so the folder opened early and closed late. Shadows now ignore the mouse, so only the folder (and, while open, the bookmarks) count as hovering.
+
+Full version (2026-11-15): Bookmarks is the winner and is being built for the home page. The lab has a new **Folder** page (`/lab/folder`) with every state the folder can be in: Closed, Open, Bookmark hovered, Bookmark focused, Reduced motion and Stress. It looks exactly like Bookmarks with its defaults. What changed underneath:
+
+- The three bookmarks are one list of links in reading order (About, Resume, Projects). Tab reaches them in that order, and keyboard focus opens the folder and draws a dark ring round the bookmark's end.
+- A tap on a peeking bookmark opens the folder instead of following the link. A tap on the frost always opens or closes the folder; it can no longer hit About underneath.
+- The folder grows with the reader's text size and shrinks to fit narrow screens, down to 320px wide, without sideways scrolling.
+- With Reduce motion on, the folder appears without fading in and opens without the swing or slide.
+- Each bookmark's end grows with its label, so a longer label still slides fully clear of the folder.
+- The pointer cursor over the whole folder is gone, since a mouse click there does nothing.
+
+Reaction to keyboard focus (2026-11-15): the focused bookmark should come out further, like on hover, and the dark ring round it is ugly. Focus now pulls the bookmark out the same 6px as hover. A "Focus" control on `/lab/folder` tries three styles in place of the ring:
+
+1. **Stitched** (default): a dashed line sewn just inside the bookmark's end, in its label colour.
+2. **Traced**: a thin crimson line round the end, open where it comes out of the folder.
+3. **Underlined**: the label underlined, like a text link.
+
+The owner chose **Underlined** (2026-11-15), as long as it meets accessibility standards. It does: the underline is in the label's colour, at least 5.5:1 against the bookmark, and Windows high-contrast mode still draws a ring. Stitched, Traced and the Focus control are gone.
+
+On the home page (2026-11-16): the owner said to add it to the real app. The home page now shows the folder, rebuilt without React in `src/components/folder/`, and it matches Bookmarks pixel for pixel. Two decisions:
+
+- The bookmarks link to `/about`, `/resume` and `/projects`. Those pages don't exist yet, so they 404 until they're built.
+- DM Mono is hosted with the site (two 9 KB files in `src/assets/fonts/`, loaded through Astro's Fonts API), so visitors' browsers never contact Google Fonts.
+
+A review then caught one more case: on a touchscreen laptop, a second tap couldn't close the folder, because Chrome keeps the hover after a tap. Hover now stops counting after a touch, until the mouse moves again.
+
+Centred folder (2026-11-16): the closed folder sat 40px left of centre, because the scene keeps room on the right for the bookmarks to slide into. The owner asked to centre it. On windows at least 520px wide, the scene now has the same room on both sides, so the closed folder is centred and the open bookmarks reach to the right. Narrower screens keep the lab's layout, so the folder doesn't shrink on phones.
+
+Footer links (2026-11-16): the owner asked for two small links, LinkedIn and GitHub, at the bottom centre of the page. They're in DM Mono at the size of "Product Engineer", in the same muted grey, and turn dark and underlined on hover. Keyboard focus is underlined, matching the bookmarks. The folder is now centred in the space above them.
+
+Motion comparison (2026-11-16): an animation review found that the bookmarks' hover and focus nudge and the whole close reuse the 520ms open spring, so the close bounces and the nudge is slow. `/lab/motion` showed the current folder next to the proposal (same open; 200ms close without the bounce; a 160ms nudge with no delay; instant on keyboard focus), with Open both, Close both and a slow-motion control. The owner prefers the current motion, so the home page keeps the lab's timing, and the comparison page is removed.
+
+Review fixes (2026-11-16): a code review found that the folder no longer shrank to fit short windows as it did in the lab (on a landscape phone it was cut off until you scrolled). It now fits both the width and the height of the space above the footer. On a touchscreen laptop, a folder opened by a tap now hands over to the mouse: once the mouse moves over it, hover opens and closes it as usual.
+
+Lab cleanup (2026-11-16): with the folder on the home page, the owner had the Sleeve and Folder explorations removed. The lab is empty until the next exploration. The Sleeve code is in git history at `86b47f5`.
+
 ### Swivel exploration (`/lab/swivel`, 2026-11-02)
 
 From the red vellum photo. A separate exploration, not a replacement for Sleeve. The owner chose **a fan of cards**: About, Resume and Projects are three cards on one brass screw, with a sheet of coloured vellum on top carrying "Taya Gorbunova." and "Senior Frontend Engineer". On hover (tap on a phone) the stack swivels open around the screw. Each card has real placeholder text from `resume.ts` and its postage stamp from Sleeve.

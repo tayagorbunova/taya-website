@@ -1,0 +1,538 @@
+---
+import { Image } from "astro:assets";
+import BoardingPass from "./boarding-pass.astro";
+import Cv from "./cv.astro";
+import polaroid from "./polaroid.png";
+
+const BOOKMARKS = [
+  { label: "About", href: "/about" },
+  { label: "Resume", href: "/resume" },
+  { label: "Projects", href: "/projects" },
+];
+---
+
+<div class="frame" data-folder>
+  <div class="scene">
+    <div class="folder">
+      <div class="shadow far"></div>
+      <div class="shadow near"></div>
+      <div class="back"></div>
+      <div class="envelope"></div>
+
+      <nav aria-label="Sections">
+        <ul class="bookmarks">
+          {BOOKMARKS.map((bookmark) => (
+            <li>
+              <a class="bookmark" href={bookmark.href}>
+                <span class="bookmark-label">{bookmark.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="sheet" aria-hidden="true">
+        <Cv />
+      </div>
+      <Image class="photo" src={polaroid} width={117} densities={[1.5, 2, 3]} priority alt="" />
+      <div class="pass" aria-hidden="true">
+        <BoardingPass />
+      </div>
+      <div class="flap" aria-hidden="true">
+        <p class="note">
+          Hi there!
+          <br />
+          Pick a stamp
+          <br />
+          to look around.
+          <br />
+          T.
+        </p>
+      </div>
+
+      <div class="cover">
+        <div class="front"></div>
+        <div class="depth"></div>
+        <div class="band">
+          <h1 class="name">Taya Gorbunova</h1>
+          <p class="role">Product Engineer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { fitScene } from "./fit-scene";
+  import { openOnTap } from "./open-on-tap";
+
+  for (const frame of document.querySelectorAll<HTMLElement>("[data-folder]")) {
+    fitScene(frame, frame.querySelector<HTMLElement>(".scene")!);
+    openOnTap(frame.querySelector<HTMLElement>(".folder")!);
+  }
+</script>
+
+<style>
+  .frame {
+    --scene-width: 27.5rem;
+    --scene-height: 33.75rem;
+    --folder-start: 2.5rem;
+
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    overflow: clip;
+  }
+
+  .scene {
+    position: relative;
+    width: var(--scene-width);
+    height: var(--scene-height);
+    scale: var(--scale, 1);
+  }
+
+  @media (min-width: 32.5rem) {
+    .frame {
+      --scene-width: 32.5rem;
+      --folder-start: 7.5rem;
+    }
+  }
+
+  .folder {
+    --folder-envelope: oklch(76.79% 0.1399 101.76);
+    --folder-sheet: oklch(98.73% 0.004 106.47);
+    --folder-band: oklch(96.43% 0.007 88.64);
+    --folder-muted: var(--neutral-600);
+    --folder-note: oklch(91.67% 0.1548 98);
+    --folder-note-ink: oklch(34.33% 0.0982 271.27);
+    --folder-cream: oklch(95.73% 0.047 103.33);
+    --folder-arctic: oklch(85.29% 0.0402 245.95);
+    --folder-back: oklch(100% 0 0 / 22%);
+    --folder-frost: oklch(96.02% 0.0034 247.86 / 42%);
+    --folder-text-name: 1.1875rem;
+    --folder-text-role: 0.75rem;
+    --folder-text-note: 0.6875rem;
+    --folder-text-label: 0.5313rem;
+    --folder-flap-width: 6.25rem;
+    --folder-speed: 520ms;
+    --folder-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --folder-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --open: 0;
+
+    position: absolute;
+    inset-inline-start: var(--folder-start);
+    inset-block-start: 5rem;
+    width: 17.5rem;
+    height: 23.75rem;
+    perspective: 87.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: hover) {
+    .folder:not([data-touch]):hover {
+      --open: 1;
+    }
+  }
+
+  .folder:is([data-open], :has(:focus-visible)) {
+    --open: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .folder {
+      animation: folder-in 700ms var(--folder-ease-out) both;
+    }
+
+    .cover {
+      transition: transform var(--folder-speed) var(--folder-ease-out);
+    }
+
+    .depth {
+      transition: opacity var(--folder-speed) var(--folder-ease-out);
+    }
+
+    .bookmark {
+      transition: translate var(--folder-speed) var(--folder-ease-spring);
+      transition-delay: calc(
+        var(--open) * var(--n) * 50ms + (1 - var(--open)) * (2 - var(--n)) * 30ms
+      );
+    }
+  }
+
+  @keyframes folder-in {
+    from {
+      opacity: 0;
+      translate: 0 1.125rem;
+    }
+  }
+
+  .folder::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--open) * -1.25rem) calc(var(--open) * -8.75rem) calc(var(--open) * -1.25rem) 0;
+  }
+
+  .shadow {
+    position: absolute;
+    inset: -3.75rem -3.75rem -12.5rem -12.5rem;
+    filter: blur(var(--blur));
+    pointer-events: none;
+
+    clip-path: polygon(0 0, 12.5rem 0, 12.5rem 27.5rem, 100% 27.5rem, 100% 100%, 0 100%);
+  }
+
+  .near {
+    --length: 0.625rem;
+    --blur: 2.4px;
+    --shadow-colour: oklch(0% 0 0 / 10%);
+  }
+
+  .far {
+    --length: 1rem;
+    --blur: 20px;
+    --shadow-colour: oklch(0% 0 0 / 7%);
+  }
+
+  .shadow::before {
+    --dx: calc(var(--length) * 0.8);
+    --dy: var(--length);
+
+    content: "";
+    position: absolute;
+    inset-block-start: 3.75rem;
+    inset-inline-start: calc(12.5rem - var(--dx));
+    width: calc(17.5rem + var(--dx));
+    height: calc(23.75rem + var(--dy));
+    background-color: var(--shadow-colour);
+    clip-path: polygon(
+      var(--dx) 0,
+      var(--dx) calc(100% - var(--dy)),
+      100% calc(100% - var(--dy)),
+      calc(100% - var(--dx)) 100%,
+      0 100%,
+      0 var(--dy)
+    );
+    mask:
+      linear-gradient(to right, transparent, black var(--dx)),
+      linear-gradient(to top, transparent, black var(--dy));
+    mask-composite: intersect;
+  }
+
+  .back {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.25rem;
+    background-color: var(--folder-back);
+  }
+
+  .envelope {
+    position: absolute;
+    inset: 0.3125rem 0.375rem 0.375rem;
+    border-radius: 0.125rem;
+    background-color: var(--folder-envelope);
+    box-shadow: inset 0 0 0 1px oklch(0% 0 0 / 6%);
+  }
+
+  .sheet {
+    position: absolute;
+    z-index: 2;
+    inset: 2.75rem 0.75rem 0.875rem 1.25rem;
+    overflow: hidden;
+    border-radius: 0.0625rem;
+    background-color: var(--folder-sheet);
+    box-shadow:
+      0 0 0 1px oklch(0% 0 0 / 4%),
+      0 1px 3px oklch(0% 0 0 / 14%);
+  }
+
+  .photo {
+    position: absolute;
+    z-index: 4;
+    inset-block-start: 2.25rem;
+    inset-inline-start: 5.625rem;
+    width: 7.3125rem;
+    height: auto;
+    rotate: 4deg;
+    filter: drop-shadow(0 0.5px 0.5px oklch(0% 0 0 / 22%))
+      drop-shadow(0 2px 4px oklch(0% 0 0 / 12%));
+  }
+
+  .pass {
+    position: absolute;
+    z-index: 4;
+    inset-block-start: 18.625rem;
+    inset-inline-start: 5.875rem;
+    rotate: -3deg;
+  }
+
+  .flap {
+    --folder-flap-taper: calc(var(--folder-flap-width) * 0.11);
+
+    position: absolute;
+    z-index: 4;
+    inset-inline-start: 0.375rem;
+    inset-block: 0.3125rem 0.375rem;
+    width: var(--folder-flap-width);
+    transform: rotateY(-14deg);
+    transform-origin: 0 50%;
+    filter: drop-shadow(3.5px 1.4px 4.2px oklch(0% 0 0 / 28%));
+  }
+
+  .flap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--folder-envelope);
+    background-image:
+      linear-gradient(to right, oklch(0% 0 0 / 10%), transparent 1.5px),
+      linear-gradient(to right, oklch(0% 0 0 / 6%), transparent 35%),
+      linear-gradient(to left, oklch(100% 0 0 / 12%), transparent 18%);
+    clip-path: polygon(
+      0 0,
+      100% var(--folder-flap-taper),
+      100% calc(100% - var(--folder-flap-taper)),
+      0 100%
+    );
+  }
+
+  .note {
+    --note-padding: 0.75rem 0.375rem 0 0.625rem;
+
+    position: absolute;
+    inset-block-start: 6.875rem;
+    inset-inline-start: 1.5rem;
+    width: 5.75rem;
+    min-height: 5.75rem;
+    padding: var(--note-padding);
+    rotate: -10deg;
+    color: var(--folder-note-ink);
+    font-family: "Bradley Hand", Noteworthy, "Segoe Print", cursive;
+    font-size: var(--folder-text-note);
+    line-height: 1.1818;
+  }
+
+  .note::before,
+  .note::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+  }
+
+  .note::before {
+    inset: auto 0.3125rem 0.1875rem;
+    height: 45%;
+    box-shadow: 0 5px 7px oklch(0% 0 0 / 24%);
+  }
+
+  .note::after {
+    inset: 0;
+    background-color: var(--folder-note);
+    background-image: linear-gradient(
+      to bottom,
+      oklch(0% 0 0 / 3%),
+      transparent 14%,
+      transparent 62%,
+      oklch(0% 0 0 / 5%) 94%,
+      oklch(100% 0 0 / 25%)
+    );
+    box-shadow: 0 0.5px 1px oklch(0% 0 0 / 16%);
+  }
+
+  .cover {
+    --thumb-cut: radial-gradient(circle 2.125rem at 13.375rem 0, transparent 97%, black);
+
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    transform: rotateY(calc(var(--open) * -22deg));
+    transform-origin: 0 50%;
+  }
+
+  .front {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.25rem;
+    background-color: var(--folder-frost);
+    background-image: linear-gradient(
+      160deg,
+      oklch(100% 0 0 / 30%),
+      oklch(100% 0 0 / 8%) 45%,
+      oklch(100% 0 0 / 20%)
+    );
+    box-shadow: inset 0 0 0 1px oklch(100% 0 0 / 45%);
+    backdrop-filter: blur(6px) saturate(0.8);
+    mask: var(--thumb-cut);
+  }
+
+  .depth {
+    position: absolute;
+    inset: 0;
+    border-radius: 0.25rem;
+    opacity: var(--open);
+    backdrop-filter: blur(6px);
+    mask: var(--thumb-cut), linear-gradient(to right, transparent 5%, black 90%);
+    mask-composite: intersect;
+  }
+
+  .band {
+    --band-gap: 0.375rem;
+    --band-padding: 0.5rem 1.375rem;
+
+    position: absolute;
+    inset-inline: -0.0625rem;
+    inset-block-start: 13.5rem;
+    display: grid;
+    align-content: center;
+    gap: var(--band-gap);
+    min-height: 5.75rem;
+    padding: var(--band-padding);
+    background-color: var(--folder-band);
+    background-image: linear-gradient(
+      90deg,
+      oklch(0% 0 0 / 9%),
+      transparent 1px,
+      transparent calc(100% - 1px),
+      oklch(0% 0 0 / 9%)
+    );
+    box-shadow:
+      0 0 0 0.5px oklch(0% 0 0 / 5%),
+      0 0.5px 0.5px oklch(0% 0 0 / 12%);
+    font-family: var(--font-dm-mono);
+  }
+
+  .band::before,
+  .band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .band::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.09' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.57 0 0 0 0 0.52 1.2 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    background-size: 22.5rem;
+    opacity: 0.1;
+  }
+
+  .band::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.57 0 0 0 0 0.52 1.6 0 0 0 -0.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    background-size: 8.75rem;
+    opacity: 0.2;
+  }
+
+  .name {
+    color: var(--neutral-900);
+    font-size: var(--folder-text-name);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .role {
+    color: var(--folder-muted);
+    font-size: var(--folder-text-role);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .bookmarks {
+    list-style: none;
+  }
+
+  .bookmarks > li:nth-child(1) {
+    --n: 0;
+    --fill: var(--crimson-700);
+    --ink: var(--folder-cream);
+  }
+
+  .bookmarks > li:nth-child(2) {
+    --n: 1;
+    --fill: var(--rose-200);
+    --ink: var(--crimson-700);
+  }
+
+  .bookmarks > li:nth-child(3) {
+    --n: 2;
+    --fill: var(--folder-arctic);
+    --ink: var(--crimson-700);
+  }
+
+  .bookmark {
+    --lift: 0rem;
+    --bookmark-padding: 0 0.625rem 0 0;
+
+    position: absolute;
+    z-index: 1;
+
+    inset-inline-end: -0.5rem;
+    inset-block-start: calc(2.5rem + var(--n) * 2.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: max-content;
+    min-width: 3.625rem;
+    min-height: 2.125rem;
+    padding: var(--bookmark-padding);
+    border-radius: 0 0.1875rem 0.1875rem 0;
+    color: var(--ink);
+    font-family: var(--font-dm-mono);
+    text-decoration: none;
+    filter: drop-shadow(-1.5px 2px 2px oklch(0% 0 0 / 16%));
+    translate: calc(var(--open) * (100% - 0.5rem + var(--lift))) 0;
+    outline-offset: calc(var(--focus-ring-offset) / var(--scale, 1));
+  }
+
+  .bookmark:focus-visible {
+    --lift: 0.375rem;
+
+    outline: calc(var(--focus-ring-width) / var(--scale, 1)) solid transparent;
+    transition-delay: 0ms;
+  }
+
+  .bookmarks > li:nth-child(1) > .bookmark {
+    z-index: 3;
+  }
+
+  .bookmark::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 10.625rem;
+    border-radius: inherit;
+    background-color: var(--fill);
+  }
+
+  @media (hover: hover) {
+    .folder:not([data-touch]) .bookmark:hover {
+      --lift: 0.375rem;
+
+      transition-delay: 0ms;
+    }
+  }
+
+  .bookmark-label {
+    font-size: var(--folder-text-label);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .bookmark:focus-visible .bookmark-label {
+    text-decoration: underline;
+    text-decoration-thickness: calc(1px / var(--scale, 1));
+    text-underline-offset: 0.2em;
+  }
+
+  @media (forced-colors: active) {
+    .bookmark {
+      border: 1px solid;
+    }
+  }
+</style>
