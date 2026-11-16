@@ -222,6 +222,45 @@ The owner kept only Sleeve in the lab. Every other exploration was removed, incl
 
 ---
 
+### Favicon (`/lab/favicon`, 2026-11-16)
+
+The owner's first idea: a green circle in the folder's colour with "TG" in the blue of the Projects bookmark (Neon Pear #C6B63B and Arctic Blue #BAD2E8). Three versions: **Bold** (heavy Helvetica), **Band** (DM Mono, like the folder's band) and **Sticker** (rounded letters, cream outline). Reaction: "kinda bad". The two colours are about equally light, so the letters disappear at tab size, and stock fonts look generic.
+
+Second round: marks made from the folder's bookmarks (**Peek**, the closed folder in miniature with its bookmark ends; **Stack**, the three bookmarks alone; **Ribbon**, an olive square with a notched ribbon). The owner meant something else: no folder, just one bookmark on its own with a version of their name on it.
+
+Third round: a lone paper bookmark like the ones on the folder, with a square cut end, a rounded end and an uppercase DM Mono label at the rounded end. Every version has the sleeve's Palette control (default Olive) and takes the bookmark's own fill and ink. The page shows the icon large, at 16 to 64px, and in a light and a dark browser tab bar, and it sets the lab tab's own icon.
+
+1. **Label:** one level bookmark across the square, cut end at the left edge, name at the right end. Controls: Bookmark (about, resume, projects; default projects), Name (TG, T.G., TAYA, T.; default TG), Bookmark height, Letter size.
+2. **Tossed:** the same bookmark lying at an angle, as if dropped on a desk. Controls: Bookmark, Name (default TAYA), Tilt, Letter size.
+3. **Pair:** two bookmarks, one under the other, "T" on the About one and "G" on the Projects one, the top one a little shorter. Controls: Stagger, Bookmark height, Letter size.
+
+Reaction: "nah, all bad". After three rounds of guesses, the next step is real references before any more versions.
+
+References (`/lab/favicon-references`, 2026-11-16): a board of 20 real favicons from personal sites, studios, type foundries and apps, in six kinds, each at 64, 32 and 16px: just a dot (rauno.me, frankchimero.com, nothing.tech), lettermark with a voice (gwern.net, klim.co.nz, kinfolk.com, posthaven.com), tiny drawing (maggieappleton.com, robinrendle.com, poolsuite.net), a symbol (avara.xyz, tldraw.com, mschf.com, are.na, jvns.ca), pattern (instrument.com, cosmos.so, readymag.com) and your face (joshwcomeau.com, leerob.com). The owner chose: a crimson T on a blue background.
+
+Fourth round: one crimson T (Crimson Ink #8B162B) on Arctic Blue (#BAD2E8), the colours of the Projects bookmark. The versions differ only in the T's typeface; the lab loads three display fonts from Google Fonts for them. Controls on all four: Shape (rounded, square, circle; default rounded), Letter size, Background and Letter colours.
+
+1. **Gothic:** blackletter T (UnifrakturMaguntia), like gwern.net and Klim.
+2. **Editorial:** fat high-contrast serif T (DM Serif Display), like Kinfolk.
+3. **Italic:** slim serif italic T (Instrument Serif).
+4. **Band:** DM Mono T, the folder band's typeface.
+
+Then the owner asked for "TG" instead of the single T. Same four typefaces, colours and controls; the letters now shrink to fit 84% of the icon's width when they would run wider.
+
+Picked (2026-11-16): **Band**. The owner pointed at the folder band's "Taya Gorbunova" (DM Mono, weight 500) and said to use that font. Gothic, Editorial and Italic are removed, and the lab no longer loads their fonts. The favicon is "TG" in DM Mono 500, Crimson Ink on Arctic Blue, rounded square.
+
+Green outline (2026-11-16): the owner asked for a green outline. It's Neon Pear (#C6B63B), the folder's colour, drawn as a band inside the icon's edge; the letters size to the blue area inside it. Crimson and Arctic Blue are now fixed. Controls: Shape, Letter size, Outline width (default 8% of the icon) and Outline colour.
+
+Lowercase (2026-11-16): the owner asked why the capitals looked stretched. They weren't distorted: DM Mono's capitals are narrow, and "TG" filled most of the icon's height. The owner then asked for lowercase, so the mark is now "tg". The g's descender is included when centring, so the pair sits in the middle of the blue.
+
+"t." (2026-11-16): lowercase "tg" reminded the owner of something; it reads as Telegram's usual short name. The mark is now "t.", like the full stop after "Taya Gorbunova." on the band. In DM Mono the dot sat a full letter-width from the t, so the owner asked to tighten it: the t and the dot are now placed by their own shapes with a Dot gap between them (4% of the blue area, then 7% when the owner asked for a bit more space), and Letter size sets the height again.
+
+Outline and background choices (2026-11-16): the owner asked to try a pink outline, no outline and a green background. Outline is now a choice (green Neon Pear, pink Dusty Rose #F9B6B8, none), and Background is a choice (blue Arctic Blue, green Neon Pear); defaults stay green outline on blue. The outline width is fixed at 8% so the panel stays at five controls: Shape, Letter size, Dot gap, Outline, Background.
+
+**Winner (2026-11-16):** "t." in DM Mono 500, Crimson Ink (#8B162B) on a Neon Pear (#C6B63B) rounded square, no outline. Letter size 63%, dot gap 7%. These are now the lab's defaults.
+
+Shipped (2026-11-16): the favicon is in the site. `public/icon.svg` holds the "t." as vector outlines taken from DM Mono 500 (so it doesn't depend on the web font loading), on the green rounded square. `public/favicon.ico` is a 32px fallback and `public/apple-touch-icon.png` a 180px full square (iOS rounds the corners itself). The home page's `<head>` links all three. Contrast: crimson on green is 4.52:1, just above WCAG AA for text. The favicon lab and the reference board are removed.
+
 ## Earlier record (before the fresh start)
 
 ## The site
