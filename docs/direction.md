@@ -137,6 +137,36 @@ Bigger folder (2026-11-15): the owner asked for the whole folder a bit bigger. T
 
 Bug fixed (2026-11-15): hover felt laggy, as if the trigger zone were wider than the folder. It was: the cast shadow's layer reaches 200px left of and below the folder and was catching the mouse, so the folder opened early and closed late. Shadows now ignore the mouse, so only the folder (and, while open, the bookmarks) count as hovering.
 
+Full version (2026-11-15): Bookmarks is the winner and is being built for the home page. The lab has a new **Folder** page (`/lab/folder`) with every state the folder can be in: Closed, Open, Bookmark hovered, Bookmark focused, Reduced motion and Stress. It looks exactly like Bookmarks with its defaults. What changed underneath:
+
+- The three bookmarks are one list of links in reading order (About, Resume, Projects). Tab reaches them in that order, and keyboard focus opens the folder and draws a dark ring round the bookmark's end.
+- A tap on a peeking bookmark opens the folder instead of following the link. A tap on the frost always opens or closes the folder; it can no longer hit About underneath.
+- The folder grows with the reader's text size and shrinks to fit narrow screens, down to 320px wide, without sideways scrolling.
+- With Reduce motion on, the folder appears without fading in and opens without the swing or slide.
+- Each bookmark's end grows with its label, so a longer label still slides fully clear of the folder.
+- The pointer cursor over the whole folder is gone, since a mouse click there does nothing.
+
+Reaction to keyboard focus (2026-11-15): the focused bookmark should come out further, like on hover, and the dark ring round it is ugly. Focus now pulls the bookmark out the same 6px as hover. A "Focus" control on `/lab/folder` tries three styles in place of the ring:
+
+1. **Stitched** (default): a dashed line sewn just inside the bookmark's end, in its label colour.
+2. **Traced**: a thin crimson line round the end, open where it comes out of the folder.
+3. **Underlined**: the label underlined, like a text link.
+
+The owner chose **Underlined** (2026-11-15), as long as it meets accessibility standards. It does: the underline is in the label's colour, at least 5.5:1 against the bookmark, and Windows high-contrast mode still draws a ring. Stitched, Traced and the Focus control are gone.
+
+On the home page (2026-11-16): the owner said to add it to the real app. The home page now shows the folder, rebuilt without React in `src/components/folder/`, and it matches Bookmarks pixel for pixel. Two decisions:
+
+- The bookmarks link to `/about`, `/resume` and `/projects`. Those pages don't exist yet, so they 404 until they're built.
+- DM Mono is hosted with the site (two 9 KB files in `src/assets/fonts/`, loaded through Astro's Fonts API), so visitors' browsers never contact Google Fonts.
+
+A review then caught one more case: on a touchscreen laptop, a second tap couldn't close the folder, because Chrome keeps the hover after a tap. Hover now stops counting after a touch, until the mouse moves again.
+
+Centred folder (2026-11-16): the closed folder sat 40px left of centre, because the scene keeps room on the right for the bookmarks to slide into. The owner asked to centre it. On windows at least 520px wide, the scene now has the same room on both sides, so the closed folder is centred and the open bookmarks reach to the right. Narrower screens keep the lab's layout, so the folder doesn't shrink on phones.
+
+Footer links (2026-11-16): the owner asked for two small links, LinkedIn and GitHub, at the bottom centre of the page. They're in DM Mono at the size of "Product Engineer", in the same muted grey, and turn dark and underlined on hover. Keyboard focus is underlined, matching the bookmarks. The folder is now centred in the space above them.
+
+Lab cleanup (2026-11-16): with the folder on the home page, the owner had the Sleeve and Folder explorations removed. The lab is empty until the next exploration. The Sleeve code is in git history at `86b47f5`.
+
 ### Swivel exploration (`/lab/swivel`, 2026-11-02)
 
 From the red vellum photo. A separate exploration, not a replacement for Sleeve. The owner chose **a fan of cards**: About, Resume and Projects are three cards on one brass screw, with a sheet of coloured vellum on top carrying "Taya Gorbunova." and "Senior Frontend Engineer". On hover (tap on a phone) the stack swivels open around the screw. Each card has real placeholder text from `resume.ts` and its postage stamp from Sleeve.
