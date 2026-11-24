@@ -35,7 +35,7 @@
     "prettier": "3.9.10",
     "prettier-plugin-astro": "1.1.2",
     "stylelint": "17.16.0",
-    "taya-dev-standards": "github:tayagorbunova/taya-dev-standards#v0.2.0",
+    "taya-dev-standards": "github:tayagorbunova/taya-dev-standards#v0.3.1",
     "typescript": "6.0.3"
   }
 }
