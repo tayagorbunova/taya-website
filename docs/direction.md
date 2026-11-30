@@ -350,6 +350,30 @@ Shipped (2026-11-16): the favicon is in the site. `public/icon.svg` holds the "t
 
 Replaced (2026-11-30): the owner supplied a new "t." from their Figma file, a handwritten t with round ends and a dot. The colours stay Crimson Ink on Neon Pear; the background has rounded corners (13% of its width; the owner tried 22%, 16% and 10%); the "t." is 79% of the icon's height, centred, because the supplied 68% looked very small in a browser tab and 82% a tiny bit too big; the supplied files were full squares, and the Apple icon stays square because iOS rounds it. `public/icon.svg`, `public/favicon.ico` (16, 32 and 48px) and `public/apple-touch-icon.png` (180px) replace the DM Mono ones.
 
+Page background, again (2026-12-01): the owner tried very pale versions of the main colours for the whole page: **Blush** (red), **Butter** (yellow), **Mint** (green), **Sky** (blue) and **Lilac** (violet). Decision: keep the current Bisque. The exploration is removed.
+
+Typeface (2026-12-01): the owner doesn't want a mono font any more, because it looks too AI. `/lab/typeface` shows the real site in five proportional typefaces, with sample text on the pages:
+
+1. **Stationery:** Zen Maru Gothic, a soft Japanese sans with round ends, like the handwritten "t." favicon.
+2. **Office:** Libre Franklin, a plain American sans.
+3. **Modernist:** Jost, a geometric sans in the spirit of Futura.
+4. **Letterpress:** Besley, a Clarendon serif with sturdy, rounded slabs.
+5. **File label:** Archivo Narrow, a narrow bold sans.
+
+**DM Mono (now)** is there to compare. Controls: Name size, Weight, Text size, Bookmarks (capitals or as written). Eighteen free typefaces were compared on the band first. Inter, Geist, Space Grotesk, Instrument Serif, Playfair and Fraunces were left out, because AI-made sites use them a lot. The lab loads the fonts from Google Fonts; the winner will be hosted with the site.
+
+Second typeface round (2026-12-01): the owner asked which fonts suit the folder, then asked to keep **Modernist** (Jost) and try different options as well. Office, Letterpress and File label are removed; Stationery stays as Claude's recommendation. Three new ones join them, picked from twenty-one compared on the band: **Deco** (Josefin Sans, a more elegant geometric sans with a low waist), **Worn** (Averia Sans Libre, soft and uneven edges, like print worn down by use) and **Pen** (Klee One, neat pen handwriting from Japanese textbooks). Same controls. Reaction: none of them, maybe Modernist; nothing flashy or fancy.
+
+Third typeface round (2026-12-01): quiet, plain sans-serifs next to **Modernist** (Jost), picked from twenty-four compared on the band. All have the same weight and capitals on the bookmarks, and sizes matched by eye and measurement, so only the typeface differs: **Plain** (Arimo, like Helvetica), **Airy** (Zen Kaku Gothic New, an open, light Japanese sans), **Slim** (Source Sans 3, narrow and readable) and **Warm** (Karla, compact with a little character). Deco, Stationery, Worn and Pen are removed. Same controls. The owner didn't pick one and asked to go back to mono, but less obvious.
+
+Fourth typeface round (2026-12-01): less obvious mono, picked from sixteen compared with DM Mono on the band: **Halfway** (Sono, whose Mono control goes from normal to fully mono), **Writer** (iA Writer Quattro, a mono look with four letter widths), **Narrow** (M PLUS Code Latin, a true mono with slimmer letters), **Tight** (DM Mono with its letters closer together) and **Accent** (Karla for the name and text, DM Mono only on the small labels). **DM Mono (now)** is there to compare. Controls as before, plus Mono, Width or Spacing where the typeface has one. Writer loads from jsDelivr, the others from Google Fonts. Then the owner asked to see **Modernist** (Jost) again; it replaces Narrow. Then the owner asked for their name in DM Mono and the rest in Modernist: **Nameplate**, which replaces Tight.
+
+Fifth typeface round (2026-12-01): the owner likes Modernist but finds it a bit too much for plain long text, and asked for something similar but more subtle. Picked from nineteen compared with Jost on a paragraph: **Gentle** (Afacad, the closest to Jost, with softer curves), **Even** (Nunito Sans, in the spirit of Avenir), **Familiar** (Cabin, geometric but closer to Gill Sans) and **Pair** (Jost on the folder and headings, Nunito Sans for the reading text). **Modernist** stays to compare. About has a long sample text. Nameplate is now a Name font control (own font or DM Mono) on every version. Halfway, Writer and Accent are removed.
+
+**Winner (2026-12-01):** **Gentle** (Afacad). The other versions are removed.
+
+On the real site (2026-12-01): the owner asked to build it. Afacad replaces DM Mono everywhere, including the boarding pass, and is hosted with the site as one 21 KB file. Text is 1.2 times larger than in DM Mono (the name 26px instead of 19px), because Afacad's letters are small for their size. The boarding pass keeps its sizes, as in the lab. Bookmarks stay in capitals, with a little less space between letters. The favicon is the owner's drawing, so it doesn't change. The exploration is removed.
+
 ## Earlier record (before the fresh start)
 
 ## The site

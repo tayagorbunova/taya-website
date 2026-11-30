@@ -6,13 +6,12 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: "DM Mono",
-      cssVariable: "--font-dm-mono",
-      fallbacks: ["ui-monospace", "monospace"],
+      name: "Afacad",
+      cssVariable: "--font-text",
+      fallbacks: ["system-ui", "sans-serif"],
       options: {
         variants: [
-          { src: ["./src/assets/fonts/dm-mono-400.woff2"], weight: 400, style: "normal" },
-          { src: ["./src/assets/fonts/dm-mono-500.woff2"], weight: 500, style: "normal" },
+          { src: ["./src/assets/fonts/afacad.woff2"], weight: "400 700", style: "normal" },
         ],
       },
     },
