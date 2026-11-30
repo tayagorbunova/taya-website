@@ -13,6 +13,10 @@
 - The wide-layout media query is repeated here and in `src/layouts/site.astro`, because CSS can't share a media query. Change both together.
 - The white paper and the bookmark tail start their animations when `data-page` changes, not when `data-change` is set. `data-change` is set a frame earlier, so they would run ahead of the sheet.
 
+## `src/assets/fonts/afacad.woff2`
+
+- Google Fonts' basic Latin subset of Afacad: one variable file with weights 400 to 700, unchanged. Other characters, such as Cyrillic or ł, fall back to Arial at 89% size, which Astro adds to match Afacad while it loads, and then to the system font. Source: [Afacad on Google Fonts](https://fonts.google.com/specimen/Afacad).
+
 ## `src/components/page-sheet.astro`
 
 - The scroll fades have a duration of `1s`, which a scroll timeline ignores. Without one, the production build writes `animation-duration: 0s`, and both fades stay on.

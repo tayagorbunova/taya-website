@@ -140,10 +140,10 @@ const { current } = Astro.props;
     --folder-arctic: oklch(85.29% 0.0402 245.95);
     --folder-back: oklch(100% 0 0 / 22%);
     --folder-frost: oklch(96.02% 0.0034 247.86 / 42%);
-    --folder-text-name: 1.1875rem;
-    --folder-text-role: 0.75rem;
+    --folder-text-name: 1.625rem;
+    --folder-text-role: 0.9rem;
     --folder-text-note: 0.6875rem;
-    --folder-text-label: 0.6875rem;
+    --folder-text-label: 0.825rem;
     --folder-flap-width: 6.25rem;
     --folder-speed: 520ms;
     --folder-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -217,7 +217,7 @@ const { current } = Astro.props;
     (width >= 55em) and (orientation: landscape),
     (width >= 55em) and (height < 53.125em) {
     .folder {
-      --folder-text-label: 0.5313rem;
+      --folder-text-label: 0.6375rem;
     }
 
     .folder::before {
@@ -502,7 +502,7 @@ const { current } = Astro.props;
     box-shadow:
       0 0 0 0.5px oklch(0% 0 0 / 5%),
       0 0.5px 0.5px oklch(0% 0 0 / 12%);
-    font-family: var(--font-dm-mono);
+    font-family: var(--font-text);
   }
 
   .band::before,
@@ -591,7 +591,7 @@ const { current } = Astro.props;
     padding: var(--bookmark-padding);
     border-radius: 0.1875rem 0.1875rem 0 0;
     color: var(--ink);
-    font-family: var(--font-dm-mono);
+    font-family: var(--font-text);
     text-decoration: none;
     filter: drop-shadow(-1.5px 2px 2px oklch(0% 0 0 / 16%));
     pointer-events: auto;
@@ -633,7 +633,7 @@ const { current } = Astro.props;
   .bookmark-label {
     font-size: var(--folder-text-label);
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
   }
