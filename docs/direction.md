@@ -171,6 +171,93 @@ Review fixes (2026-11-16): a code review found that the folder no longer shrank 
 
 Lab cleanup (2026-11-16): with the folder on the home page, the owner had the Sleeve and Folder explorations removed. The lab is empty until the next exploration. The Sleeve code is in git history at `86b47f5`.
 
+### Opening a page (2026-11-30)
+
+The owner's idea: clicking a bookmark moves the folder to the left part of the screen, and a white page with the content comes out of the folder and takes the right part. The animation must use view transitions. Being discussed before prototyping.
+
+- **End state:** the owner chose **Sheet**, a loose white paper with margins next to the folder, over Panel (white from edge to edge) and Tucked (the paper's left edge stays inside the folder).
+- **Folder on the left:** the owner chose **Labelled**: the cover closes but all three bookmarks stay out with their labels, the current one furthest; hover opens the cover. Not chosen: Open (the cover stays open) and Quiet (only the current bookmark stays out).
+- **Motions to prototype:** the owner agreed to three. **Pulled** (the bookmark drags the paper out, then slips back), **Sleeve** (the folder slides left off the paper) and **Page turn** (the paper swings open from the folder's right edge).
+
+Prototype (`/lab/open-page`): first the three motions, now only Sleeve, on the site's real folder, with real view transitions inside one page. The site itself will use transitions between pages. Controls: the three durations, page width and text size. Page text is placeholder.
+
+Reaction: a control first offered the paper from above the folder's contents or from behind the whole folder. Both were bad. The paper is **inside the folder, behind all its contents**: it sits on the yellow envelope, under the CV, photo, pass, flap and bookmarks, and starts hidden behind the CV. The control is gone. For this, the folder's shadows, back and envelope now share one wrapper in `folder.astro`, so they can be their own layer in the transition.
+
+**Sleeve is the winner**; Pulled and Page turn are removed. The paper's shape took two tries. First it followed the window and came out nearly square. Then it was A4, but text stretched it in narrow windows (up to 1:2.6). The owner doesn't want exact A4, but a shape like the folder's. So it took the **folder's proportions** (280:380), and starts almost exactly the CV's size inside the folder.
+
+Reaction: closer to the right edge, and wider. The landed paper now sits **24px from the right edge and is half the window wide** (480px or 56% of a narrow window, whichever is smaller, if that's wider). It's as tall as the window allows, but never taller than the folder's proportions. So on a typical laptop it's wider than the folder's shape. Inside the folder it still has the folder's shape; the extra width opens as it grows.
+
+Reaction: the animation should be fast, around 300 to 400ms, and felt abrupt at that speed. The old curve crossed up to 16% of the way in one frame and ran the folder and the paper one after the other. Now both move together for **380ms** (the paper starts 20ms later) on a softer curve that never crosses more than 10% per frame. Not yet judged by the owner.
+
+Clicks (the owner's decision): clicking outside the folder and the paper closes the page, and clicking the folder itself opens the first bookmark, About. Built so that clicking the folder goes to About even when another page is open; the gaps between bookmarks do nothing; and a text selection dragged off the paper doesn't close it. The pointer cursor is back over the folder, because a click there now does something.
+
+Reaction: not realistic, because the paper grew out of the folder; it should slide out. Three versions that changed the folder's or the paper's size (Closer, Life size, Slot) were rejected and removed: **the folder stays as it is, and the sheet starts small and then grows**. Now the sheet slides out at the CV's size and only starts to grow once it has left the folder; closing shrinks it first, then slides it in. Opening and closing each take 400ms. Closing now retraces the opening's exact path backwards, with the chosen curve.
+
+Reaction: closing seemed longer than opening. The folder and sheet took the same time, but the bookmarks used their 520ms hover motion and stopped about 120ms later. On closing they now slide in over the same 400ms, without delays or bounce; hover is unchanged.
+
+Reaction: in some windows the text was cut while sliding, because the page slid out in the folder's narrower shape and landed wider. The page now has a **fixed 1:1.3 shape** (248:322, the CV's), so it only changes size and nothing is hidden. It's as tall as the window allows, and never wider than before (half the window, or 480px or 56% in narrow windows). It's still 24px from the right edge. Closing with the synced bookmarks is confirmed.
+
+Reaction: too narrow. Four wider shapes were compared: Runs off (1:1.3 and larger, going below the window), **Squarer** (a fixed 1:1.06, always fully visible), Wide margin (slides out upright, then opens up wider) and Blank first (the text fades in as it lands). **Squarer is the winner**; the others are removed. It's 56% of the window wide where the height allows (802 × 850 at 1440 × 900), with 15px text.
+
+While any part of the sheet is inside the folder, it's **exactly as tall as the CV and lined up with its top and bottom** (304 × 322 at full folder size). It shows only past the CV's right edge and starts to grow only once it's fully out; closing does the reverse. The owner rejected a sheet smaller or larger than the CV, growth before it's out, and anything showing under the frost next to the CV. The "Grows once out by" and "Size in folder" controls are gone.
+
+Reaction: no scaling on desktop; the page should always be full height. The folder now **never shrinks to make room for the page** (only windows under about 590px tall still shrink it, on home and open alike). The page is **always the full height of the window** minus 24px at the top and bottom, whatever its width. The width is whatever fits beside the folder: at most 56% of the window ("Page width") and never wider than Squarer's shape, so narrower windows get a more upright page. The folder with its bookmarks is centred in the space left of the page. Windows under 880px can't fit both at full size, so they use Pull up (below).
+
+Bookmarks while a page is open: the owner found "Projects" cut off by the closed cover, and hovering janky. Every bookmark is now **12px longer** ("Bookmarks longer by"), so all labels clear the folder, and the active one is another 12px longer and never changes on hover. Hovering another one moves only that one, by 6px in 200ms, with no delay or bounce. Switching swaps the active length at once. The home page's hover is unchanged. The cause: the hover length replaced the active one's extra length, so it shrank on hover and grew back when the mouse moved to another bookmark.
+
+The cover opens **only when no page is open** (the owner's decision, replacing "hover opens the cover" above). While a page is open it stays closed on hover and keyboard focus; the bookmarks still respond. A click in the small gaps between the bookmarks still does nothing.
+
+Footer links (the owner's choice): they **follow the folder**. When a page opens they slide left with it and stay at the bottom of the window, centred under the folder; switching doesn't move them, and clicking one doesn't close the page. Not chosen: fading out, or moving onto the paper.
+
+Durations (agreed): **opening 400ms, closing 300ms, switching 320ms**, each with its own control. Opening has two steps that need to be seen, closing can be about 75% of it, and switching is one slide that may happen several times in a row.
+
+**Switching pages is a stack** (the owner's idea, confirmed after trying it): the pages lie in a pile on the right in bookmark order, About on top. Going to a later bookmark slides the visible page off the screen to the right and shows the next one underneath; going to an earlier one slides that page back in from the right. Only the two pages move: skipped pages aren't shown, and the order comes from the bookmarks, not from what was visited. The folder isn't part of this transition, so its cover stays as it is and clicks on it work during the motion.
+
+Long text (the owner's choice): it **scrolls inside the paper**, which keeps its size and place. A soft 64px fade shows at the top or bottom edge wherever there's more text; a page that fits has none. Not chosen: a longer paper that scrolls past the bottom of the window.
+
+Phones (the owner's choice): **Pull up**. The folder slides down until only its top edge shows, the sheet slides up out of it and grows to fill the screen, and the bookmarks are tabs along the bottom. Not chosen: Side tabs (the folder slides off to the left, sideways labels on the edge) and Full page (the sheet covers everything, with a small folder button). Prototyped in the lab below 880px wide (first 640px): the sheet is as wide as the CV until it's fully out of the folder's top edge, and shows only above that edge. On the phone's home the bookmarks sit along the folder's top edge as 44px tabs with 11px labels, so one tap opens a page; this replaces the side bookmarks on phones and waits for the owner's OK. Tapping the folder's edge closes the page; the footer links go down with the folder. Switching is the same stack. Reaction: the page grew late and abruptly. Its top edge slowed, waited and then rushed. Now the top edge glides up in one curve, so the page is out sooner and grows over a longer part with a gentle start and end (440ms). Closing shrinks gently while the folder rises in one curve (360ms). Larger screens keep their motion. The tabs end exactly at the yellow paper's edge, so there's no gap in the thumb cut, also when a tab is lifted. The owner asked for shorter tabs and confirmed **36px** instead of 44px (58px instead of 70px on iPads), while the tappable area stays 44px and 70px. The owner confirmed the smoother motion and the gap fix, and asked for the same on iPads. **iPads held upright use Pull up too**, with the folder and tabs at 1.6× and a page of at most 640px. It applies by shape (portrait, up to 1032px wide and at least 850px tall), so a tall, narrow desktop window gets it as well. iPads held sideways keep the desktop layout (confirmed). To do in the full version: a taller tap area for the 34px bookmarks on touch screens.
+
+What the prototype showed:
+
+- The frost survives a view transition only if the cover's frost, extra blur and name band are each captured as their own layer, both blurs are repeated on their layers, and the page background is left out of the transition. With the cover as one layer, its contents flickered on click.
+- Those parts may have a transition name only while moving. At rest the name switches the frost off.
+
+Tested on real Astro pages (2026-11-30, a throwaway copy, not in the repo): opening, closing and the stack work between `/`, `/about`, `/resume` and `/projects` with Astro's `ClientRouter`, including the back and forward buttons, direct links, the keyboard and fast second clicks. Passed in Chrome, Firefox 157, WebKit 27.2 and the Mac's own Safari engine (macOS 26.5.1). Without view transitions the pages still change, without motion; the links work without JavaScript too. Not tested: the Safari app itself, a real iPhone or Android phone, and how the frost looks in Firefox.
+
+To build in:
+
+- Use a custom swap that keeps the folder in place and replaces only the sheet. With `transition:persist`, Astro moves the folder, which replays its first fade-in and cancels the bookmarks' slide.
+- Don't set `transition:animate` on `<html>`. It gives the whole page a transition name, which blocks clicks during the motion.
+- Read whether the cover is open in `astro:after-preparation`. By `astro:before-swap` the browser has already dropped the hover.
+- Give each layer its start position in a style rule during the swap. Without it, Firefox's first frame can be at the end position.
+- Switch off `backdrop-filter` on the frost elements themselves while moving. Safari otherwise applies the frost twice, which flickers. The folder's inner edges stay slightly softer in Safari during the motion.
+- Skip the motion with Reduce motion on. The script-run animations ignore that setting by themselves.
+
+How to build it (the owner chose the simple version after trying it next to the layered one, which is removed): the folder never changes size, so it isn't captured. The folder and footer stay live and move with a CSS transition; the view transition holds only two layers, the sheet and the bookmark ends. The sheet's motion is CSS keyframes, and a short script (`path.ts`) sets six values: where the sheet starts, how small it is, what's hidden and when it's fully out, read from the folder's own transition. The stack and Pull up use the same ones. This needs no wrapper in `folder.astro` and no frost fixes. The sheet appears at the folder's right edge, not at the CV's edge 12px earlier under the frost (changed on the real site, see below). The active bookmark is marked with `aria-current`. The folder, sheet and bookmarks run on the same clock in Chrome, Firefox 157, WebKit 27.2 and the Mac's own Safari engine.
+
+Of the notes above, these still hold for the full version: the custom swap, no `transition:animate` on `<html>`, and Reduce motion (now one CSS rule).
+
+Full version in the lab (2026-11-30): `/lab/open-page` has every state: Closed, About, Resume, Projects, Keyboard focus, Long text, Reduced motion, No transitions and Stress. New since the prototype:
+
+- **Esc** closes the page. If you were in the sheet, focus returns to its bookmark, and the cover opens to show it; otherwise it stays where it was. A "Back to the folder" button appears at the top of the sheet only on keyboard focus.
+- **Reduce motion**, or a browser without view transitions: the page opens, switches and closes at once.
+- **Text size:** everything is in `rem`, so the sheet, folder and tabs grow with the reader's setting, and the switch to Pull up follows it too (55em).
+- **Touch:** the side bookmarks take taps over 40px (34px before; they sit 40px apart).
+- **Mouse in Pull up:** a hovered tab lifts half as much as the active one.
+- **Interrupting:** quick clicks, Esc or Replay during a move always end on the last thing asked for, with the folder, bookmarks and footer in step.
+- **Pull up:** the footer links, hidden below the window while a page is open, can't get keyboard focus.
+- **Windows high contrast:** the sheet has a border and the focused bookmark a ring.
+
+On the real site (2026-11-30): the owner asked for the real version. `/about`, `/resume` and `/projects` are real pages, with the same look and motion as the lab. The exploration is removed.
+
+- **Layout:** small screens are the base (Pull up), wide windows add the side-by-side layout. The rules live in `src/layouts/site.astro` and in the folder component, so nothing overrides the folder from outside.
+- **Motion:** `src/page-transition/` holds the custom swap, the sheet's path, the clicks and the keyframes.
+- **Folder:** a tap or click on it opens About, so the old "first tap opens the cover" on touch screens is gone. The bookmark ends under the frost during the motion are real elements now, in the bookmarks' own colours.
+- **Pull up:** a mouse or keyboard focus on a tab lifts it half as much as the active one, on the home page too.
+- **Double-click:** it counts as one click everywhere, so it neither cuts the motion short nor hits what moved under the pointer.
+- **Inside the folder:** on the site the owner noticed that the sheet seemed to go behind the folder, because the strip next to the CV stayed yellow in front of it. Now a plain white paper inside the folder, under the CV, moves with the sheet and is cut at the folder's edge, so the sheet visibly passes under the frost. It shows only while the sheet passes. On phones the sheet now starts level with the CV, 44px lower than before. The owner confirmed closing looks right.
+- **Text:** the pages have only their titles for now (the owner's request).
+
 ### Swivel exploration (`/lab/swivel`, 2026-11-02)
 
 From the red vellum photo. A separate exploration, not a replacement for Sleeve. The owner chose **a fan of cards**: About, Resume and Projects are three cards on one brass screw, with a sheet of coloured vellum on top carrying "Taya Gorbunova." and "Senior Frontend Engineer". On hover (tap on a phone) the stack swivels open around the screw. Each card has real placeholder text from `resume.ts` and its postage stamp from Sleeve.

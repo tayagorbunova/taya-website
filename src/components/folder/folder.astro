@@ -3,12 +3,13 @@ import { Image } from "astro:assets";
 import BoardingPass from "./boarding-pass.astro";
 import Cv from "./cv.astro";
 import polaroid from "./polaroid.png";
+import { PAGES, type PageId } from "@/data/pages";
 
-const BOOKMARKS = [
-  { label: "About", href: "/about" },
-  { label: "Resume", href: "/resume" },
-  { label: "Projects", href: "/projects" },
-];
+type Props = {
+  current?: PageId | undefined;
+};
+
+const { current } = Astro.props;
 ---
 
 <div class="frame" data-folder>
@@ -19,16 +20,29 @@ const BOOKMARKS = [
       <div class="back"></div>
       <div class="envelope"></div>
 
+      <div class="pocket" aria-hidden="true">
+        <div class="paper"></div>
+      </div>
+
       <nav aria-label="Sections">
         <ul class="bookmarks">
-          {BOOKMARKS.map((bookmark) => (
+          {PAGES.map((page) => (
             <li>
-              <a class="bookmark" href={bookmark.href}>
-                <span class="bookmark-label">{bookmark.label}</span>
+              <a
+                class="bookmark"
+                href={`/${page.id}`}
+                aria-current={page.id === current ? "page" : undefined}
+              >
+                <span class="bookmark-label">{page.label}</span>
               </a>
             </li>
           ))}
         </ul>
+        <div class="tails" aria-hidden="true">
+          {PAGES.map(() => (
+            <span class="tail" />
+          ))}
+        </div>
       </nav>
 
       <div class="sheet" aria-hidden="true">
@@ -64,39 +78,54 @@ const BOOKMARKS = [
 
 <script>
   import { fitScene } from "./fit-scene";
-  import { openOnTap } from "./open-on-tap";
 
   for (const frame of document.querySelectorAll<HTMLElement>("[data-folder]")) {
     fitScene(frame, frame.querySelector<HTMLElement>(".scene")!);
-    openOnTap(frame.querySelector<HTMLElement>(".folder")!);
   }
 </script>
 
 <style>
   .frame {
-    --scene-width: 27.5rem;
-    --scene-height: 33.75rem;
-    --folder-start: 2.5rem;
+    --scene-width: 18.5rem;
+    --scene-height: 29.25rem;
+    --folder-start: 0.5rem;
+    --folder-top: 4rem;
 
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     width: 100%;
     height: 100%;
-    overflow: clip;
   }
 
   .scene {
     position: relative;
     width: var(--scene-width);
     height: var(--scene-height);
-    scale: var(--scale, 1);
+    scale: calc(var(--scale, 1) * var(--folder-zoom));
+    transition: translate var(--move-time) var(--move-curve);
   }
 
-  @media (min-width: 32.5rem) {
+  :global(html[data-page]) .scene {
+    translate: 0px
+      calc(
+        50dvh + var(--footer-height) / 2 + (var(--scene-height) / 2 - var(--folder-top)) *
+          var(--scale, 1) * var(--folder-zoom) - var(--folder-peek)
+      );
+  }
+
+  @media (width > 64.5em),
+    (width >= 55em) and (orientation: landscape),
+    (width >= 55em) and (height < 53.125em) {
     .frame {
       --scene-width: 32.5rem;
+      --scene-height: 33.75rem;
       --folder-start: 7.5rem;
+      --folder-top: 5rem;
+    }
+
+    :global(html[data-page]) .scene {
+      translate: var(--folder-aside) 0px;
     }
   }
 
@@ -114,51 +143,60 @@ const BOOKMARKS = [
     --folder-text-name: 1.1875rem;
     --folder-text-role: 0.75rem;
     --folder-text-note: 0.6875rem;
-    --folder-text-label: 0.5313rem;
+    --folder-text-label: 0.6875rem;
     --folder-flap-width: 6.25rem;
     --folder-speed: 520ms;
     --folder-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --folder-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
+    --cv-top: 2.75rem;
+    --cv-right: 0.75rem;
+    --cv-bottom: 0.875rem;
+    --cv-left: 1.25rem;
     --open: 0;
 
     position: absolute;
     inset-inline-start: var(--folder-start);
-    inset-block-start: 5rem;
-    width: 17.5rem;
+    inset-block-start: var(--folder-top);
+    width: var(--folder-width);
     height: 23.75rem;
     perspective: 87.5rem;
     -webkit-tap-highlight-color: transparent;
   }
 
+  .folder > * {
+    cursor: pointer;
+  }
+
   @media (hover: hover) {
-    .folder:not([data-touch]):hover {
+    :global(html:not([data-page])) .folder:hover {
       --open: 1;
     }
   }
 
-  .folder:is([data-open], :has(:focus-visible)) {
+  :global(html:not([data-page])) .folder:has(:focus-visible) {
     --open: 1;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .folder {
+      --cover-time: var(--folder-speed);
+      --cover-curve: var(--folder-ease-out);
+
       animation: folder-in 700ms var(--folder-ease-out) both;
     }
 
+    :global(html[data-page]) .folder {
+      --cover-time: var(--move-time);
+      --cover-curve: var(--move-curve);
+    }
+
     .cover {
-      transition: transform var(--folder-speed) var(--folder-ease-out);
+      transition: transform var(--cover-time) var(--cover-curve);
     }
 
     .depth {
-      transition: opacity var(--folder-speed) var(--folder-ease-out);
-    }
-
-    .bookmark {
-      transition: translate var(--folder-speed) var(--folder-ease-spring);
-      transition-delay: calc(
-        var(--open) * var(--n) * 50ms + (1 - var(--open)) * (2 - var(--n)) * 30ms
-      );
+      transition: opacity var(--cover-time) var(--cover-curve);
     }
   }
 
@@ -172,7 +210,25 @@ const BOOKMARKS = [
   .folder::before {
     content: "";
     position: absolute;
-    inset: calc(var(--open) * -1.25rem) calc(var(--open) * -8.75rem) calc(var(--open) * -1.25rem) 0;
+    inset: 0;
+  }
+
+  @media (width > 64.5em),
+    (width >= 55em) and (orientation: landscape),
+    (width >= 55em) and (height < 53.125em) {
+    .folder {
+      --folder-text-label: 0.5313rem;
+    }
+
+    .folder::before {
+      inset: calc(var(--open) * -1.25rem) calc(var(--open) * -8.75rem) calc(var(--open) * -1.25rem)
+        0;
+    }
+
+    :global(html[data-page]) .folder::before {
+      inset: 1.5rem -6rem auto 0;
+      height: 9.5rem;
+    }
   }
 
   .shadow {
@@ -204,7 +260,7 @@ const BOOKMARKS = [
     position: absolute;
     inset-block-start: 3.75rem;
     inset-inline-start: calc(12.5rem - var(--dx));
-    width: calc(17.5rem + var(--dx));
+    width: calc(var(--folder-width) + var(--dx));
     height: calc(23.75rem + var(--dy));
     background-color: var(--shadow-colour);
     clip-path: polygon(
@@ -236,10 +292,56 @@ const BOOKMARKS = [
     box-shadow: inset 0 0 0 1px oklch(0% 0 0 / 6%);
   }
 
+  .pocket {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 var(--cv-bottom) var(--cv-left);
+    overflow: clip;
+  }
+
+  .paper {
+    position: absolute;
+    inset: var(--cv-top) var(--cv-right) auto 0;
+    height: var(--path-length, auto);
+    background-color: var(--color-surface);
+  }
+
+  @media (width > 64.5em),
+    (width >= 55em) and (orientation: landscape),
+    (width >= 55em) and (height < 53.125em) {
+    .paper {
+      inset: var(--cv-top) var(--cv-right) 0 auto;
+      width: var(--path-length, auto);
+      height: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html[data-change="opening"][data-page]) .paper {
+      animation: paper-out var(--move-time) var(--move-curve) both;
+    }
+
+    :global(html[data-change="closing"]:not([data-page])) .paper {
+      animation: paper-in var(--move-time) var(--move-curve) both;
+    }
+  }
+
+  @keyframes paper-out {
+    to {
+      translate: var(--path-inside);
+    }
+  }
+
+  @keyframes paper-in {
+    from {
+      translate: var(--path-inside);
+    }
+  }
+
   .sheet {
     position: absolute;
     z-index: 2;
-    inset: 2.75rem 0.75rem 0.875rem 1.25rem;
+    inset: var(--cv-top) var(--cv-right) var(--cv-bottom) var(--cv-left);
     overflow: hidden;
     border-radius: 0.0625rem;
     background-color: var(--folder-sheet);
@@ -440,22 +542,32 @@ const BOOKMARKS = [
   }
 
   .bookmarks {
+    position: absolute;
+    inset: -4.5rem -1rem auto;
+    height: calc(4.5rem + 0.3125rem);
+    overflow: clip;
     list-style: none;
+    pointer-events: none;
   }
 
-  .bookmarks > li:nth-child(1) {
+  :global(html:is([data-change="opening"], [data-change="closing"])) .bookmarks {
+    view-transition-name: bookmarks;
+  }
+
+  :is(.bookmarks, .tails) > :nth-child(1) {
     --n: 0;
+    --layer: 3;
     --fill: var(--crimson-700);
     --ink: var(--folder-cream);
   }
 
-  .bookmarks > li:nth-child(2) {
+  :is(.bookmarks, .tails) > :nth-child(2) {
     --n: 1;
     --fill: var(--rose-200);
     --ink: var(--crimson-700);
   }
 
-  .bookmarks > li:nth-child(3) {
+  :is(.bookmarks, .tails) > :nth-child(3) {
     --n: 2;
     --fill: var(--folder-arctic);
     --ink: var(--crimson-700);
@@ -463,57 +575,59 @@ const BOOKMARKS = [
 
   .bookmark {
     --lift: 0rem;
-    --bookmark-padding: 0 0.625rem 0 0;
+    --hover-lift: 0.1875rem;
+    --current-lift: 0.375rem;
+    --bookmark-padding: 0 0 0.75rem;
 
     position: absolute;
-    z-index: 1;
-
-    inset-inline-end: -0.5rem;
-    inset-block-start: calc(2.5rem + var(--n) * 2.5rem);
+    z-index: var(--layer, 1);
+    inset-block-start: calc(4.5rem - var(--folder-tab));
+    inset-inline-start: calc(1.75rem + var(--n) * 5.4375rem);
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    width: max-content;
-    min-width: 3.625rem;
-    min-height: 2.125rem;
+    justify-content: center;
+    width: 5.125rem;
+    min-height: calc(var(--folder-tab) + 0.75rem);
     padding: var(--bookmark-padding);
-    border-radius: 0 0.1875rem 0.1875rem 0;
+    border-radius: 0.1875rem 0.1875rem 0 0;
     color: var(--ink);
     font-family: var(--font-dm-mono);
     text-decoration: none;
     filter: drop-shadow(-1.5px 2px 2px oklch(0% 0 0 / 16%));
-    translate: calc(var(--open) * (100% - 0.5rem + var(--lift))) 0;
+    pointer-events: auto;
+    translate: 0 calc(-1 * var(--lift));
     outline-offset: calc(var(--focus-ring-offset) / var(--scale, 1));
   }
 
   .bookmark:focus-visible {
-    --lift: 0.375rem;
+    --lift: var(--hover-lift);
 
     outline: calc(var(--focus-ring-width) / var(--scale, 1)) solid transparent;
-    transition-delay: 0ms;
   }
 
-  .bookmarks > li:nth-child(1) > .bookmark {
-    z-index: 3;
+  @media (hover: hover) {
+    .bookmark:hover {
+      --lift: var(--hover-lift);
+    }
+  }
+
+  .bookmark[aria-current] {
+    --lift: var(--current-lift);
   }
 
   .bookmark::before {
     content: "";
     position: absolute;
     z-index: -1;
-    inset-block: 0;
-    inset-inline-end: 0;
-    width: 10.625rem;
+    inset: 0;
     border-radius: inherit;
     background-color: var(--fill);
   }
 
-  @media (hover: hover) {
-    .folder:not([data-touch]) .bookmark:hover {
-      --lift: 0.375rem;
-
-      transition-delay: 0ms;
-    }
+  .bookmark::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--folder-tab) - 2.75rem) -0.15625rem 0;
   }
 
   .bookmark-label {
@@ -528,6 +642,105 @@ const BOOKMARKS = [
     text-decoration: underline;
     text-decoration-thickness: calc(1px / var(--scale, 1));
     text-underline-offset: 0.2em;
+  }
+
+  .tails {
+    display: none;
+  }
+
+  @media (width > 64.5em),
+    (width >= 55em) and (orientation: landscape),
+    (width >= 55em) and (height < 53.125em) {
+    .bookmarks {
+      inset: 0;
+      height: auto;
+      overflow: visible;
+    }
+
+    .bookmark {
+      --hover-lift: 0.375rem;
+      --current-lift: 0.75rem;
+      --bookmark-padding: 0 0.625rem 0 0;
+
+      inset-block-start: calc(2.5rem + var(--n) * 2.5rem);
+      inset-inline: auto -0.5rem;
+      justify-content: flex-end;
+      width: max-content;
+      min-width: 3.625rem;
+      min-height: 2.125rem;
+      border-radius: 0 0.1875rem 0.1875rem 0;
+      translate: calc(var(--open) * (100% - 0.5rem + var(--lift))) 0;
+    }
+
+    :global(html[data-page]) .bookmark {
+      translate: calc(100% + 0.25rem + var(--lift)) 0;
+    }
+
+    .bookmark::before {
+      inset-inline-start: auto;
+      width: 10.625rem;
+    }
+
+    .bookmark::after {
+      inset: 0;
+    }
+
+    @media (pointer: coarse) {
+      .bookmark::after {
+        inset-block: -0.1875rem;
+      }
+    }
+
+    :global(html:is([data-change="opening"], [data-change="closing"])) .tails {
+      display: block;
+    }
+
+    .tail {
+      position: absolute;
+      z-index: var(--layer, 1);
+      inset-block-start: calc(2.5rem + var(--n) * 2.5rem);
+      inset-inline-end: 0;
+      width: 6rem;
+      height: 2.125rem;
+      background-color: var(--fill);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bookmark {
+      transition: translate 200ms cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    @media (width > 64.5em),
+      (width >= 55em) and (orientation: landscape),
+      (width >= 55em) and (height < 53.125em) {
+      :global(html:not([data-page])) .bookmark {
+        transition: translate var(--folder-speed) var(--folder-ease-spring);
+        transition-delay: calc(
+          var(--open) * var(--n) * 50ms + (1 - var(--open)) * (2 - var(--n)) * 30ms
+        );
+      }
+
+      :global(html:not([data-page])) .bookmark:is(:hover, :focus-visible) {
+        transition-delay: 0ms;
+      }
+
+      :global(html[data-change="closing"]:not([data-page])) .tail:first-child {
+        width: 10rem;
+        transform-origin: 100% 50%;
+        animation: tuck var(--move-time) var(--move-curve) both;
+      }
+    }
+
+    :global(html:is([data-change="opening"], [data-change="closing"])) .bookmark {
+      transition: translate var(--move-time) var(--move-curve);
+    }
+  }
+
+  @keyframes tuck {
+    from {
+      transform: scaleX(0.6);
+    }
   }
 
   @media (forced-colors: active) {
