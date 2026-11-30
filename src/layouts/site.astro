@@ -1,0 +1,148 @@
+---
+import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
+import Folder from "@/components/folder/folder.astro";
+import Footer from "@/components/footer.astro";
+import PageSheet from "@/components/page-sheet.astro";
+import { PAGES, type PageId } from "@/data/pages";
+import "@/styles/global.css";
+import "@/page-transition/page-transition.css";
+
+type Props = {
+  page?: PageId;
+  description: string;
+};
+
+const { page, description } = Astro.props;
+const label = PAGES.find(({ id }) => id === page)?.label;
+---
+
+<html lang="en" data-page={page}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{label ? `${label} | Taya Gorbunova` : "Taya Gorbunova"}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-dm-mono" preload />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <main>
+      <Folder current={page} />
+      {label && (
+        <div class="page">
+          <PageSheet title={label}>
+            <slot />
+          </PageSheet>
+        </div>
+      )}
+    </main>
+    <Footer />
+    <script>
+      import "@/page-transition/swap";
+      import "@/page-transition/clicks";
+    </script>
+  </body>
+</html>
+
+<style>
+  html {
+    --layout: pull-up;
+    --footer-height: 2.75rem;
+    --folder-width: 17.5rem;
+    --folder-zoom: 1;
+    --folder-tab: 2.25rem;
+    --folder-peek: 2rem;
+    --page-margin: 0.75rem;
+    --page-padding: 1.75rem 1.5rem;
+    --page-width: min(100vw - 2 * var(--page-margin), 40rem);
+    --page-height: calc(
+      100dvh - 2 * var(--page-margin) - var(--folder-peek) - var(--folder-tab) * var(--folder-zoom)
+    );
+    --page-away: calc(50vw + 50% + 48px);
+    --page-growth: cubic-bezier(0.35, 0.05, 0.4, 1);
+    --opening-time: 440ms;
+    --closing-time: 360ms;
+    --bookmarks-clip: none;
+
+    overflow: clip;
+  }
+
+  html[data-page] {
+    --footer-move: 0px 60dvh;
+    --footer-visibility: hidden;
+  }
+
+  body {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 100dvh;
+    overflow: clip;
+  }
+
+  main {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  .page {
+    position: absolute;
+    inset: var(--page-margin) 0 auto;
+    width: var(--page-width);
+    height: var(--page-height);
+    margin-inline: auto;
+    view-transition-name: page;
+  }
+
+  @media (width >= 40em) and (orientation: portrait) and (width <= 64.5em) and (height >= 53.125em) {
+    html {
+      --folder-zoom: 1.6;
+      --folder-peek: 3rem;
+      --page-margin: 1.5rem;
+      --page-padding: 3.5rem;
+    }
+  }
+
+  @media (width > 64.5em),
+    (width >= 55em) and (orientation: landscape),
+    (width >= 55em) and (height < 53.125em) {
+    html {
+      --layout: beside;
+      --bookmarks-width: 5.125rem;
+      --page-margin: 1.5rem;
+      --page-padding: 12cqi;
+      --page-height: calc(100dvh - 2 * var(--page-margin));
+      --page-fit: min(
+        56vw,
+        var(--page-height) / 1.06,
+        100vw - var(--folder-width) - var(--bookmarks-width) - 3 * var(--page-margin)
+      );
+      --page-width: var(--page-fit);
+      --page-away: calc(100% + 72px);
+      --page-growth: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --opening-time: 400ms;
+      --closing-time: 300ms;
+      --bookmarks-clip: inset(-2.5rem -10rem -2.5rem 100%);
+    }
+
+    @supports (width: round(down, 1px, 1px)) {
+      html {
+        --page-width: round(down, var(--page-fit), 2px);
+      }
+    }
+
+    html[data-page] {
+      --folder-aside: calc((var(--page-width) + var(--page-margin) + var(--bookmarks-width)) / -2);
+      --footer-move: var(--folder-aside) 0px;
+      --footer-visibility: visible;
+    }
+
+    .page {
+      inset-inline: auto var(--page-margin);
+    }
+  }
+</style>

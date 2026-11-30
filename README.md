@@ -35,7 +35,10 @@ The lab was copied from Scend's prototype lab. An exploration is a `definition.t
 ## Layout
 
 - `src/pages/`: the site's pages.
-- `src/components/`: the pieces pages are built from, such as the home page folder.
+- `src/layouts/site.astro`: the one layout, with the folder, the footer and the open page's sheet.
+- `src/components/`: the pieces pages are built from, such as the folder and the sheet.
+- `src/page-transition/`: opening, switching and closing a page with view transitions.
+- `src/data/pages.ts`: the list of pages, in bookmark order.
 - `src/assets/fonts/`: self-hosted fonts, loaded through Astro's Fonts API (see `astro.config.ts`).
 - `src/styles/global.css`: the reset and the design tokens.
 - `src/lab/`: the lab itself, plus one folder per exploration. `lab-integration.ts` adds it to dev and preview builds.

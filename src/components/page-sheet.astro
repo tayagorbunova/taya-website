@@ -1,0 +1,153 @@
+---
+type Props = {
+  title: string;
+};
+
+const { title } = Astro.props;
+---
+
+<article class="page-sheet">
+  <a class="back" href="/">
+    Back to the folder
+  </a>
+  <div class="text" role="region" aria-label={title} tabindex="0">
+    <div class="content">
+      <h2 class="title">{title}</h2>
+      <slot />
+    </div>
+  </div>
+</article>
+
+<style>
+  .page-sheet {
+    position: relative;
+    container-type: inline-size;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    box-shadow:
+      0 0 0 1px oklch(0% 0 0 / 5%),
+      0 1px 3px oklch(0% 0 0 / 8%),
+      -6px 10px 30px oklch(0% 0 0 / 5%);
+    font-family: var(--font-dm-mono);
+  }
+
+  .text {
+    --text-size: 0.9375rem;
+
+    height: 100%;
+    padding: var(--page-padding);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    font-size: var(--text-size);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  @supports (animation-timeline: scroll(self)) {
+    .text {
+      mask: linear-gradient(
+        to bottom,
+        transparent,
+        black var(--fade-top),
+        black calc(100% - var(--fade-bottom)),
+        transparent
+      );
+      animation:
+        fade-top 1s linear both,
+        fade-bottom 1s linear both;
+      animation-timeline: scroll(self);
+      animation-range:
+        0 64px,
+        calc(100% - 64px) 100%;
+    }
+  }
+
+  @property --fade-top {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @property --fade-bottom {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @keyframes fade-top {
+    to {
+      --fade-top: 64px;
+    }
+  }
+
+  @keyframes fade-bottom {
+    from {
+      --fade-bottom: 64px;
+    }
+
+    to {
+      --fade-bottom: 0px;
+    }
+  }
+
+  .text:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-text);
+    outline-offset: calc(-2 * var(--focus-ring-width));
+  }
+
+  .content {
+    --content-gap: 1.75rem;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--content-gap);
+    max-width: 60ch;
+  }
+
+  .title {
+    --title-size: 1.875rem;
+    --title-space: calc(clamp(1rem, 5cqi, 2rem) - var(--content-gap));
+
+    margin-block-end: var(--title-space);
+    font-size: var(--title-size);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .back {
+    --back-padding: 0 1rem;
+    --back-size: 0.75rem;
+
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--back-padding);
+    background-color: var(--color-surface);
+    font-size: var(--back-size);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .back:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-text);
+    outline-offset: calc(-1 * var(--focus-ring-width));
+  }
+
+  .back:not(:focus-visible) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  @media (forced-colors: active) {
+    .page-sheet {
+      border: 1px solid;
+    }
+  }
+</style>

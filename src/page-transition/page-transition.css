@@ -1,0 +1,131 @@
+:root {
+  --move-time: 0s;
+  --move-curve: linear;
+  --switch-time: 320ms;
+  --switch-curve: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-image-pair(*) {
+  isolation: auto;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(page) {
+  z-index: 1;
+}
+
+::view-transition-group(bookmarks) {
+  z-index: 2;
+  clip-path: var(--bookmarks-clip);
+}
+
+::view-transition-old(bookmarks) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-change="opening"] {
+    --move-time: var(--opening-time);
+    --move-curve: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  :root[data-change="closing"] {
+    --move-time: var(--closing-time);
+    --move-curve: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  }
+
+  :root[data-change="opening"]::view-transition-new(page) {
+    transform-origin: 50% 0;
+    animation:
+      slide-out var(--move-time) var(--move-curve) both,
+      emerge var(--move-time) var(--move-curve) both,
+      grow calc(var(--move-time) * (1 - var(--path-turn))) calc(var(--move-time) * var(--path-turn))
+        var(--page-growth) both;
+  }
+
+  :root[data-change="closing"]::view-transition-old(page) {
+    transform-origin: 50% 0;
+    animation:
+      slide-in var(--move-time) var(--move-curve) both,
+      hide var(--move-time) var(--move-curve) both,
+      shrink calc(var(--move-time) * var(--path-turn)) cubic-bezier(0.445, 0.05, 0.55, 0.95) both;
+  }
+
+  :root[data-change="forward"]::view-transition-old(page) {
+    z-index: 1;
+    animation: leave var(--switch-time) var(--switch-curve) both;
+  }
+
+  :root[data-change="back"]::view-transition-new(page) {
+    z-index: 1;
+    animation: arrive var(--switch-time) var(--switch-curve) both;
+  }
+}
+
+@keyframes slide-out {
+  from {
+    translate: var(--path-slide);
+  }
+}
+
+@keyframes slide-in {
+  to {
+    translate: var(--path-slide);
+  }
+}
+
+@keyframes emerge {
+  from {
+    clip-path: var(--path-hidden);
+  }
+
+  to {
+    clip-path: var(--path-shown);
+  }
+}
+
+@keyframes hide {
+  from {
+    clip-path: var(--path-shown);
+  }
+
+  to {
+    clip-path: var(--path-hidden);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: translate(var(--path-nudge)) scale(var(--path-small));
+  }
+}
+
+@keyframes shrink {
+  to {
+    transform: translate(var(--path-nudge)) scale(var(--path-small));
+  }
+}
+
+@keyframes leave {
+  to {
+    translate: var(--page-away) 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    translate: var(--page-away) 0;
+  }
+}
