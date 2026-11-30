@@ -261,6 +261,8 @@ Outline and background choices (2026-11-16): the owner asked to try a pink outli
 
 Shipped (2026-11-16): the favicon is in the site. `public/icon.svg` holds the "t." as vector outlines taken from DM Mono 500 (so it doesn't depend on the web font loading), on the green rounded square. `public/favicon.ico` is a 32px fallback and `public/apple-touch-icon.png` a 180px full square (iOS rounds the corners itself). The home page's `<head>` links all three. Contrast: crimson on green is 4.52:1, just above WCAG AA for text. The favicon lab and the reference board are removed.
 
+Replaced (2026-11-30): the owner supplied a new "t." from their Figma file, a handwritten t with round ends and a dot. The colours stay Crimson Ink on Neon Pear; the background has rounded corners (13% of its width; the owner tried 22%, 16% and 10%); the supplied files were full squares, and the Apple icon stays square because iOS rounds it. `public/icon.svg`, `public/favicon.ico` (16, 32 and 48px) and `public/apple-touch-icon.png` (180px) replace the DM Mono ones.
+
 ## Earlier record (before the fresh start)
 
 ## The site
