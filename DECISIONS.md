@@ -12,6 +12,7 @@
 
 - The wide-layout media query is repeated here, in `links.astro` and in `src/layouts/site.astro`, because CSS can't share a media query. Change all three together.
 - The narrow scene is 20rem wide, 1.25rem more than the folder on each side, so the LinkedIn and GitHub tabs fit next to the folder with large text too. At 320px with normal text the folder isn't scaled.
+- During the motion the bookmarks are a copy on top of the cover, so the copy is cut at the folder's edge and `.tails` draws the hidden ends under the cover. Without this the folder's edge jumps by 5px when a page opens and closes. On phones the tails reach 2px past the edge, under the copy, so rounding can't open a gap.
 - The white paper and the bookmark tail start their animations when `data-page` changes, not when `data-change` is set. `data-change` is set a frame earlier, so they would run ahead of the sheet.
 
 ## `src/components/folder/links.astro`

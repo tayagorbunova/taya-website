@@ -256,6 +256,7 @@ On the real site (2026-11-30): the owner asked for the real version. `/about`, `
 - **Pull up:** a mouse or keyboard focus on a tab lifts it half as much as the active one, on the home page too.
 - **Double-click:** it counts as one click everywhere, so it neither cuts the motion short nor hits what moved under the pointer.
 - **Inside the folder:** on the site the owner noticed that the sheet seemed to go behind the folder, because the strip next to the CV stayed yellow in front of it. Now a plain white paper inside the folder, under the CV, moves with the sheet and is cut at the folder's edge, so the sheet visibly passes under the frost. It shows only while the sheet passes. On phones the sheet now starts level with the CV, 44px lower than before. The owner confirmed closing looks right.
+- **Phones' top edge:** the folder's top edge jumped when a page opened and closed (the owner, 2026-12-01). The bookmarks' ends now stay behind the cover during the motion, as on desktop.
 - **Text:** the pages have only their titles for now (the owner's request).
 
 ### LinkedIn and GitHub as bookmarks (`/lab/links`, 2026-12-01)
