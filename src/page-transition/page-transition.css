@@ -26,12 +26,14 @@
   z-index: 1;
 }
 
-::view-transition-group(bookmarks) {
+::view-transition-group(bookmarks),
+::view-transition-group(links) {
   z-index: 2;
   clip-path: var(--bookmarks-clip);
 }
 
-::view-transition-old(bookmarks) {
+::view-transition-old(bookmarks),
+::view-transition-old(links) {
   display: none;
 }
 

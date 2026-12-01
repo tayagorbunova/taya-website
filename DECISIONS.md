@@ -10,8 +10,14 @@
 
 ## `src/components/folder/folder.astro`
 
-- The wide-layout media query is repeated here and in `src/layouts/site.astro`, because CSS can't share a media query. Change both together.
+- The wide-layout media query is repeated here, in `links.astro` and in `src/layouts/site.astro`, because CSS can't share a media query. Change all three together.
+- The narrow scene is 20rem wide, 1.25rem more than the folder on each side, so the LinkedIn and GitHub tabs fit next to the folder with large text too. At 320px with normal text the folder isn't scaled.
 - The white paper and the bookmark tail start their animations when `data-page` changes, not when `data-change` is set. `data-change` is set a frame earlier, so they would run ahead of the sheet.
+
+## `src/components/folder/links.astro`
+
+- The LinkedIn icon's `viewBox` is shifted so its letters share the name's baseline. Centred, they read as a second, crooked word.
+- On narrow layouts the tabs sit above the cover, so their touch areas can reach 14px over the folder: at 320px only 19px of each tab shows.
 
 ## `src/assets/fonts/afacad.woff2`
 

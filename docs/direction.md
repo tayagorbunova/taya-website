@@ -258,6 +258,46 @@ On the real site (2026-11-30): the owner asked for the real version. `/about`, `
 - **Inside the folder:** on the site the owner noticed that the sheet seemed to go behind the folder, because the strip next to the CV stayed yellow in front of it. Now a plain white paper inside the folder, under the CV, moves with the sheet and is cut at the folder's edge, so the sheet visibly passes under the frost. It shows only while the sheet passes. On phones the sheet now starts level with the CV, 44px lower than before. The owner confirmed closing looks right.
 - **Text:** the pages have only their titles for now (the owner's request).
 
+### LinkedIn and GitHub as bookmarks (`/lab/links`, 2026-12-01)
+
+The owner asked to try removing LinkedIn and GitHub from the footer and adding them as bookmarks that look secondary to the page bookmarks (smaller, maybe), with icons on phones to save space. The lab shows the real site in a frame without its footer and adds the links to the real folder, so the motion and phone layout are real. No references.
+
+First round: **Siblings** (smaller paper bookmarks under Projects), **Ribbons** (thin cloth ribbons hanging from the bottom) and **Hem** (two small tabs under the bottom edge, in the folder's own olive with crimson names).
+
+Reactions (2026-12-01): they should be in the folder's bottom right corner, on the right. The owner kept **Hem's design**, but horizontal: the tabs come out of the right edge just above the bottom corner. They peek out more, with the LinkedIn and GitHub icons on the peeking part on desktop too; on hover the full tab slides out with its name. Siblings and Ribbons are removed.
+
+Then closed, the icons peeked 24px and the tabs slid out after the page bookmarks; with a page open only the icons showed.
+
+Reaction (2026-12-01): the olive is too bright, because these are secondary links that shouldn't take much attention. The hover motion should be in unison with the page bookmarks, not each group in its own way. Three quieter versions of the same tabs:
+
+1. **Faded** (default): the olive washed out to a pale tint, with dark olive ink.
+2. **Paper:** the name band's paper with a hairline edge and grey ink.
+3. **Frosted:** translucent grey like the cover, with grey ink.
+
+Controls in each: Ink (grey, olive, crimson), Strength, Peek when closed (default 22px), Size. The tabs land on the same line as the page bookmarks, so they're narrower than before (58px, like the page bookmarks), and hovering one pulls it out the same 6px. With a page open the names stay out, like the page bookmarks. On phones nothing changed except the colour.
+
+Motion: first all five bookmarks slid out at the same moment. Reaction: that's not how it was before; the page bookmarks should keep sliding out one after another. Their stagger is back as it was (50ms apart opening, 30ms closing). The links then followed in the same rhythm ("side by side", or "one wave" after Projects).
+
+Decision (2026-12-01): the page bookmarks keep sliding out one after another, and **LinkedIn and GitHub slide out together**, at the same time, starting with the first page bookmark. They go back in together too. The Motion control is gone.
+
+Reaction (2026-12-01): try **Frosted**, but in other colours than grey, subtle and pale. Faded and Paper are removed. Five frosted tints, with the cover's soft sheen and dark ink in the same hue: **Blush** (the Resume bookmark's pink), **Ice** (the Projects bookmark's blue), **Pear** (the envelope's olive), **Sage** (grey-green) and **Sand** (warm beige). Controls: Ink (tinted, grey, crimson), Strength (default 45%), Peek when closed, Size.
+
+Reaction (2026-12-01): **keep the grey**, and look at different shades of it. The tints and their sheen are removed. Five greys: **Frosted** (the grey the owner kept, unchanged), **Mist** (lighter, with a hairline edge), **Stone** (warm), **Slate** (cool, bluish) and **Smoke** (darkest). Controls: Ink (grey, black, crimson), Strength (30 to 38%), Peek when closed, Size.
+
+Decision (2026-12-01): **Frosted is the winner**, the grey at 30% strength with grey ink. The other greys are removed.
+
+Full version (2026-12-01): `/lab/links` now has every state on the real site in a frame: Live, Open, Hovered, Pressed, Focused, Page open, Phone, Reduced motion and Stress. Each link exists once; it moves with the bookmarks when a page opens and closes.
+
+Reactions while it was built:
+
+- **Alignment:** the links looked uneven, because a hovered one came out 6px further like the page bookmarks. They no longer come out further; hover darkens the link and underlines its name, like the footer links. Keyboard focus looks the same; on phones, where there's no name, a line appears under the icon.
+- **LinkedIn icon:** its letters sat lower than the word next to them. A solid square badge was tried; the owner preferred the first one, the letters "in". They now share the word's baseline.
+- **Icon gap:** a little more space between the name and the icon (5px, was 3px).
+
+What changed underneath: pressing darkens the tab. On phones with a page open, the links leave the tab order. On phones the scene is 320px wide (was 296px), so the tabs always have room with large text; the folder stays the same size from 320px up. Touch targets are at least 24px, also on phones held sideways. A very long name is cut with an ellipsis.
+
+On the real site (2026-12-01): the owner said to add it. The links are part of the folder (`src/components/folder/links.astro`), the footer is gone, and the exploration is removed. Without the footer, the folder is centred in the whole window, 22px lower than before.
+
 ### Swivel exploration (`/lab/swivel`, 2026-11-02)
 
 From the red vellum photo. A separate exploration, not a replacement for Sleeve. The owner chose **a fan of cards**: About, Resume and Projects are three cards on one brass screw, with a sheet of coloured vellum on top carrying "Taya Gorbunova." and "Senior Frontend Engineer". On hover (tap on a phone) the stack swivels open around the screw. Each card has real placeholder text from `resume.ts` and its postage stamp from Sleeve.

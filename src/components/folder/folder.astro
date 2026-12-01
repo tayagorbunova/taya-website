@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import BoardingPass from "./boarding-pass.astro";
 import Cv from "./cv.astro";
+import Links from "./links.astro";
 import polaroid from "./polaroid.png";
 import { PAGES, type PageId } from "@/data/pages";
 
@@ -45,6 +46,10 @@ const { current } = Astro.props;
         </div>
       </nav>
 
+      <div class="links">
+        <Links />
+      </div>
+
       <div class="sheet" aria-hidden="true">
         <Cv />
       </div>
@@ -86,9 +91,9 @@ const { current } = Astro.props;
 
 <style>
   .frame {
-    --scene-width: 18.5rem;
+    --scene-width: 20rem;
     --scene-height: 29.25rem;
-    --folder-start: 0.5rem;
+    --folder-start: 1.25rem;
     --folder-top: 4rem;
 
     display: grid;
@@ -109,8 +114,8 @@ const { current } = Astro.props;
   :global(html[data-page]) .scene {
     translate: 0px
       calc(
-        50dvh + var(--footer-height) / 2 + (var(--scene-height) / 2 - var(--folder-top)) *
-          var(--scale, 1) * var(--folder-zoom) - var(--folder-peek)
+        50dvh + (var(--scene-height) / 2 - var(--folder-top)) * var(--scale, 1) *
+          var(--folder-zoom) - var(--folder-peek)
       );
   }
 
@@ -648,6 +653,18 @@ const { current } = Astro.props;
     display: none;
   }
 
+  .links {
+    position: absolute;
+    z-index: 6;
+    inset-block-end: 0.5rem;
+    inset-inline-start: 100%;
+  }
+
+  :global(html[data-page]) .links {
+    visibility: hidden;
+    transition: visibility var(--move-time);
+  }
+
   @media (width > 64.5em),
     (width >= 55em) and (orientation: landscape),
     (width >= 55em) and (height < 53.125em) {
@@ -693,6 +710,16 @@ const { current } = Astro.props;
 
     :global(html:is([data-change="opening"], [data-change="closing"])) .tails {
       display: block;
+    }
+
+    .links {
+      z-index: 1;
+      inset-block-end: 0.75rem;
+      inset-inline: auto 0;
+    }
+
+    :global(html[data-page]) .links {
+      visibility: visible;
     }
 
     .tail {
