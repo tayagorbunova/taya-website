@@ -1,0 +1,113 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+type Props = {
+  entry: CollectionEntry<"resume">["data"]["education"][number];
+};
+
+const { entry } = Astro.props;
+---
+
+<div class="entry-heading">
+  <h4>
+    <span class="places">
+      {entry.places.map((place, index) => (
+        <>
+          {index > 0 && " and "}
+          {place.site ? (
+            <a href={place.site} target="_blank">
+              {place.name}
+            </a>
+          ) : (
+            place.name
+          )}
+        </>
+      ))}
+    </span>
+    <span class="separator">{" | "}</span>
+    <span class="role">{entry.role}</span>
+  </h4>
+  <p class="dates">{entry.dates}</p>
+  {entry.about && <p class="about">{entry.about}</p>}
+</div>
+
+<style>
+  .entry-heading {
+    --entry-size: 1.0625rem;
+    --quiet-size: 0.975rem;
+
+    font-size: var(--entry-size);
+    line-height: 1.4;
+  }
+
+  h4 {
+    font-weight: 400;
+  }
+
+  .places {
+    font-weight: 600;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-text-accent);
+    }
+  }
+
+  a:is(:focus-visible, :active) {
+    color: var(--color-text-accent);
+  }
+
+  a:focus-visible {
+    outline: var(--focus-ring-width) solid currentcolor;
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .separator {
+    display: none;
+    color: var(--color-text-muted);
+  }
+
+  .role {
+    display: block;
+  }
+
+  .dates,
+  .about {
+    color: var(--color-text-muted);
+    font-size: var(--quiet-size);
+  }
+
+  .dates {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @container (width >= 36rem) {
+    .entry-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--column-gap);
+      align-items: baseline;
+    }
+
+    .separator,
+    .role {
+      display: inline;
+    }
+
+    .dates {
+      white-space: nowrap;
+    }
+  }
+
+  @media print {
+    .entry-heading {
+      break-inside: avoid;
+      break-after: avoid;
+    }
+  }
+</style>

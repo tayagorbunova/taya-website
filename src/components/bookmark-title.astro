@@ -1,0 +1,47 @@
+---
+import type { Page } from "@/data/pages";
+
+type Props = {
+  page: Page;
+};
+
+const { page } = Astro.props;
+---
+
+<h2
+  class="bookmark-title"
+  style={`--fill: var(--color-surface-${page.id}); --ink: var(--color-text-${page.id})`}
+>
+  {page.label}
+</h2>
+
+<style>
+  .bookmark-title {
+    --bookmark-size: 0.8925rem;
+    --bookmark-padding: 0.75rem 0.875rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 7.5rem;
+    min-height: 2.975rem;
+    padding: var(--bookmark-padding);
+    border-radius: 0 0.2625rem 0.2625rem 0;
+    background-color: var(--fill);
+    color: var(--ink);
+    font-size: var(--bookmark-size);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    filter: drop-shadow(-1.5px 2px 2px oklch(0% 0 0 / 16%));
+  }
+
+  @media (forced-colors: active) {
+    .bookmark-title {
+      border: 1px solid;
+      border-inline-start: 0;
+    }
+  }
+</style>

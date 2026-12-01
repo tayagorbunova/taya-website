@@ -1,0 +1,92 @@
+---
+import { LOGOS, type Logo, type Technology } from "@/data/technology-logos";
+
+type Props = {
+  names: Technology[];
+};
+
+const { names } = Astro.props;
+
+const tags = names.map((name) => ({ name, logo: LOGOS[name] as Logo }));
+---
+
+<ul class="technologies" aria-label="Technologies">
+  {tags.map(({ name, logo }) => (
+    <li>
+      <svg class:list={["logo", logo.kind]} viewBox={logo.viewBox} aria-hidden="true">
+        <path d={logo.path} />
+        {logo.kind === "cutout" && <path class="hole" d={logo.cutout} />}
+      </svg>
+      {name}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .technologies {
+    --tag-gap: 0.375rem;
+    --tag-padding: 0.34375rem 0.6em;
+    --tag-logo-gap: 0.4em;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tag-gap);
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: 1.3;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--tag-logo-gap);
+    padding: var(--tag-padding);
+    border-radius: 0.375rem;
+    background-color: var(--color-surface-accent);
+  }
+
+  .logo {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    overflow: visible;
+    fill: var(--color-text-accent);
+  }
+
+  .lines {
+    stroke: var(--color-text-accent);
+    stroke-width: 0.9;
+  }
+
+  .hole {
+    fill: var(--color-surface-accent);
+    stroke: var(--color-surface-accent);
+    stroke-width: 0.9;
+  }
+
+  @media (forced-colors: active) {
+    li {
+      border: 1px solid;
+    }
+
+    .logo {
+      fill: CanvasText;
+    }
+
+    .lines {
+      stroke: CanvasText;
+    }
+
+    .hole {
+      fill: Canvas;
+      stroke: Canvas;
+    }
+  }
+
+  @media print {
+    li {
+      print-color-adjust: exact;
+    }
+  }
+</style>

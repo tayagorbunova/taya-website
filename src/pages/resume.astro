@@ -1,5 +1,19 @@
 ---
+import { getEntry } from "astro:content";
+import ContactIcons from "@/components/resume/contact-icons.astro";
+import Resume from "@/components/resume/resume.astro";
 import Site from "@/layouts/site.astro";
+
+const entry = await getEntry("resume", "resume");
+
+if (!entry) {
+  throw new Error("src/content/resume.yaml is missing.");
+}
+
+const resume = entry.data;
 ---
 
-<Site page="resume" description="Resume of Taya Gorbunova, product engineer." />
+<Site page="resume" description="Resume of Taya Gorbunova, product engineer.">
+  <ContactIcons slot="corner" email={resume.email} />
+  <Resume resume={resume} />
+</Site>

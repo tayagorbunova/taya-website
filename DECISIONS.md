@@ -66,3 +66,21 @@
 ## `package.json`
 
 - `@typescript-eslint/parser` isn't imported anywhere, but `eslint-plugin-astro` looks for it among the project's own packages to read TypeScript in `.astro` files. Without it, lint passes in the terminal and fails in editors. Source: [eslint-plugin-astro](https://github.com/ota-meshi/eslint-plugin-astro#installation).
+
+## `src/components/resume/burj-al-arab.astro`
+
+- A redraw of a Flaticon icon (`fi_15687390`). The owner has a licence for it, so the site shows no credit (2026-12-01).
+
+## `src/data/technology-logos.ts`
+
+- Thirteen logos: eleven are Simple Icons 16.39.0 (CC0). AngularJS is Devicon (MIT); its notice is served at `/licenses/devicon.txt`. React Aria is Adobe's own mark from react-aria.adobe.com.
+- Thin logos (`lines`, and the letters in a `cutout`) get an extra stroke of 0.9 units, 0.6px at the tags' size. Without it React and MobX are hard to see.
+
+## `src/styles/print.css`
+
+- Print uses fixed-weight copies of Afacad (400, 500 and 600), made from `afacad.woff2` with fontTools. Chrome turns a variable font into Type 3 shapes in a PDF, and macOS then reads the text as broken words, such as "gorbunov a t isi a".
+
+## `src/components/resume/*.astro`
+
+- In print, grids with gaps become blocks with margins. Chrome dropped a grid's gap after an item that broke across pages.
+- The space between inline elements is written as `{" "}` or inside the text, because the build removes whitespace between tags.

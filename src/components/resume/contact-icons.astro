@@ -1,0 +1,79 @@
+---
+import ContactIcon from "./contact-icon.astro";
+import { contactsOf } from "./contacts";
+
+type Props = {
+  email: string;
+};
+
+const DOWNLOAD_ICON = "M8 1.8v8.6M4.4 7 8 10.6 11.6 7M2.2 14.2h11.6";
+
+const { email } = Astro.props;
+---
+
+<ul class="contacts" aria-label="Contacts">
+  {contactsOf(email).map((contact) => (
+    <li>
+      <a
+        class="contact"
+        href={contact.href}
+        target={contact.target}
+        title={contact.label}
+        aria-label={contact.label}
+      >
+        <ContactIcon kind={contact.kind} path={contact.icon} viewBox={contact.viewBox} />
+      </a>
+    </li>
+  ))}
+  <li>
+    <a
+      class="contact"
+      href="/taya-gorbunova-resume.pdf"
+      download="Taya Gorbunova Resume.pdf"
+      title="Download resume (PDF)"
+      aria-label="Download resume (PDF)"
+    >
+      <ContactIcon kind="line" path={DOWNLOAD_ICON} viewBox="0 0 16 16" />
+    </a>
+  </li>
+</ul>
+
+<style>
+  .contacts {
+    --contact-gap: 0.875rem;
+
+    display: flex;
+    gap: var(--contact-gap);
+    list-style: none;
+  }
+
+  .contact {
+    --contact-size: 1.0625rem;
+
+    position: relative;
+    display: block;
+    width: var(--contact-size);
+    height: var(--contact-size);
+  }
+
+  .contact::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--contact-size) - 2.75rem) / 2) calc(var(--contact-gap) / -2);
+  }
+
+  @media (hover: hover) {
+    .contact:hover {
+      color: var(--color-text-accent);
+    }
+  }
+
+  .contact:is(:focus-visible, :active) {
+    color: var(--color-text-accent);
+  }
+
+  .contact:focus-visible {
+    outline: var(--focus-ring-width) solid currentcolor;
+    outline-offset: var(--focus-ring-offset);
+  }
+</style>

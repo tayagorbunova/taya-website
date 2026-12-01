@@ -1,0 +1,98 @@
+---
+import type { CollectionEntry } from "astro:content";
+import BurjAlArab from "./burj-al-arab.astro";
+import Prose from "./prose.astro";
+
+type Props = Pick<CollectionEntry<"resume">["data"], "name" | "role" | "location" | "availability">;
+
+const { name, role, location, availability } = Astro.props;
+---
+
+<div class="nameplate">
+  <p class="name">{name}</p>
+  <p class="role">{role}</p>
+  <p class="location">
+    <BurjAlArab />
+    <span>{location}</span>
+  </p>
+  <p class="availability">
+    <Prose text={availability} />
+  </p>
+</div>
+
+<style>
+  .nameplate {
+    --name-size: 1.625rem;
+    --name-gap: 0.375rem;
+    --location-gap: 0.5rem;
+    --location-space: 0.6875rem 0.2125rem;
+
+    display: grid;
+    gap: var(--name-gap);
+  }
+
+  .name {
+    color: var(--color-text);
+    font-size: var(--name-size);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .role,
+  .availability {
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: 1.3;
+  }
+
+  .location {
+    display: flex;
+    align-items: center;
+    gap: var(--location-gap);
+    margin-block: var(--location-space);
+    font-size: var(--text-body);
+    line-height: 1.4;
+  }
+
+  @container (width >= 42rem) {
+    .nameplate {
+      --name-gap: 0.425rem;
+      --location-space: -0.25rem -0.11rem;
+
+      grid-template:
+        "name location" auto
+        "role availability" auto / minmax(0, 1fr) fit-content(65%);
+      column-gap: var(--column-gap);
+      align-items: baseline;
+    }
+
+    .name {
+      grid-area: name;
+    }
+
+    .role {
+      grid-area: role;
+    }
+
+    .location {
+      grid-area: location;
+      align-self: center;
+      justify-self: end;
+    }
+
+    .availability {
+      grid-area: availability;
+      justify-self: end;
+      text-align: end;
+    }
+  }
+
+  @media print {
+    .nameplate {
+      --nameplate-padding: 0.3125rem;
+
+      padding-block-start: var(--nameplate-padding);
+    }
+  }
+</style>

@@ -1,0 +1,47 @@
+<span class="badge" aria-hidden="true">
+  <svg viewBox="22 6 56 88">
+    <path d="M34 6V91M22 91H78M22 42H59.2M34 54H63.8M34 66H65.8M34 78H65.7"></path>
+    <path d="M34 14.8L38.4 18C56 30.5 66 49.8 66 70.5C66 77.5 65.2 84.5 63.6 91"></path>
+  </svg>
+</span>
+
+<style>
+  .badge {
+    --badge-color: color-mix(in oklch, var(--rose-200) 45%, var(--white));
+
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 22%;
+    background-color: var(--badge-color);
+  }
+
+  svg {
+    width: auto;
+    height: 1.3125rem;
+    max-width: none;
+    overflow: visible;
+    translate: 0.04375rem -0.0375rem;
+    fill: none;
+    stroke: var(--color-text-accent);
+    stroke-width: 5.87;
+  }
+
+  @media (forced-colors: active) {
+    .badge {
+      border: 1px solid;
+    }
+
+    svg {
+      stroke: CanvasText;
+    }
+  }
+
+  @media print {
+    .badge {
+      print-color-adjust: exact;
+    }
+  }
+</style>

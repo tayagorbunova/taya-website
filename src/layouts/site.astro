@@ -5,6 +5,7 @@ import Folder from "@/components/folder/folder.astro";
 import PageSheet from "@/components/page-sheet.astro";
 import { PAGES, type PageId } from "@/data/pages";
 import "@/styles/global.css";
+import "@/styles/print.css";
 import "@/page-transition/page-transition.css";
 
 type Props = {
@@ -13,14 +14,14 @@ type Props = {
 };
 
 const { page, description } = Astro.props;
-const label = PAGES.find(({ id }) => id === page)?.label;
+const current = PAGES.find(({ id }) => id === page);
 ---
 
 <html lang="en" data-page={page}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{label ? `${label} | Taya Gorbunova` : "Taya Gorbunova"}</title>
+    <title>{current ? `${current.label} | Taya Gorbunova` : "Taya Gorbunova"}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -31,9 +32,10 @@ const label = PAGES.find(({ id }) => id === page)?.label;
   <body>
     <main>
       <Folder current={page} />
-      {label && (
+      {current && (
         <div class="page">
-          <PageSheet title={label}>
+          <PageSheet page={current}>
+            <slot name="corner" slot="corner" />
             <slot />
           </PageSheet>
         </div>
@@ -54,7 +56,6 @@ const label = PAGES.find(({ id }) => id === page)?.label;
     --folder-tab: 2.25rem;
     --folder-peek: 2rem;
     --page-margin: 0.75rem;
-    --page-padding: 1.75rem 1.5rem;
     --page-width: min(100vw - 2 * var(--page-margin), 40rem);
     --page-height: calc(
       100dvh - 2 * var(--page-margin) - var(--folder-peek) - var(--folder-tab) * var(--folder-zoom)
@@ -96,7 +97,6 @@ const label = PAGES.find(({ id }) => id === page)?.label;
       --folder-zoom: 1.6;
       --folder-peek: 3rem;
       --page-margin: 1.5rem;
-      --page-padding: 3.5rem;
     }
   }
 
@@ -107,7 +107,6 @@ const label = PAGES.find(({ id }) => id === page)?.label;
       --layout: beside;
       --bookmarks-width: 5.125rem;
       --page-margin: 1.5rem;
-      --page-padding: 12cqi;
       --page-height: calc(100dvh - 2 * var(--page-margin));
       --page-fit: min(
         56vw,
@@ -134,6 +133,25 @@ const label = PAGES.find(({ id }) => id === page)?.label;
 
     .page {
       inset-inline: auto var(--page-margin);
+    }
+  }
+
+  @media print {
+    html,
+    body {
+      height: auto;
+      overflow: visible;
+    }
+
+    body,
+    main {
+      display: block;
+    }
+
+    .page {
+      position: static;
+      width: auto;
+      height: auto;
     }
   }
 </style>
