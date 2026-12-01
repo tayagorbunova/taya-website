@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { resetValues, setValue } from "./lab-store";
 import type { Control, Controls, Values } from "./types";
+import { useDraggable } from "./use-draggable";
 
 type ControlsPanelProps = {
   explorationId: string;
@@ -26,7 +27,9 @@ export function ControlsPanel({
   onClose,
 }: ControlsPanelProps) {
   const [copy, setCopy] = useState<CopyResult | null>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const fallbackRef = useRef<HTMLTextAreaElement>(null);
+  const drag = useDraggable(panelRef);
   const entries = Object.entries(controls);
   const settings = entries
     .map(
@@ -54,7 +57,7 @@ export function ControlsPanel({
   }
 
   const header = (
-    <div className="lab-controls__header">
+    <div className="lab-controls__header" {...drag.handle}>
       <h2>{optionName}</h2>
       <button type="button" aria-label="Close controls" onClick={onClose}>
         ×
@@ -64,7 +67,13 @@ export function ControlsPanel({
 
   if (entries.length === 0) {
     return (
-      <section id="lab-controls" className="lab-controls" aria-label="Controls">
+      <section
+        ref={panelRef}
+        id="lab-controls"
+        className="lab-controls"
+        aria-label="Controls"
+        style={drag.style}
+      >
         {header}
         <p>No controls for this one.</p>
       </section>
@@ -72,7 +81,13 @@ export function ControlsPanel({
   }
 
   return (
-    <section id="lab-controls" className="lab-controls" aria-label="Controls">
+    <section
+      ref={panelRef}
+      id="lab-controls"
+      className="lab-controls"
+      aria-label="Controls"
+      style={drag.style}
+    >
       {header}
       {entries.map(([name, control]) => {
         const value = values[name] ?? control.default;

@@ -121,7 +121,7 @@
   outline-offset: 2px;
 }
 
-/* Docked to the right edge, clear of the bar at the bottom, so it doesn't cover the exploration */
+/* Starts docked to the right edge, clear of the bar at the bottom; drag it by its header */
 .lab-controls {
   position: fixed;
   inset-block-start: 12px;
@@ -140,6 +140,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin: -12px;
+  padding: 12px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.lab-controls__header:active {
+  cursor: grabbing;
 }
 
 .lab-controls__header h2 {
