@@ -17,6 +17,7 @@
 ## `src/components/folder/links.astro`
 
 - The LinkedIn icon's `viewBox` is shifted so its letters share the name's baseline. Centred, they read as a second, crooked word.
+- The tails appear when `data-page` changes, not when `data-change` is set, a frame earlier. The tabs are translucent, so until they're captured the tails would double their colour.
 - On narrow layouts the tabs sit above the cover, so their touch areas can reach 14px over the folder: at 320px only 19px of each tab shows.
 
 ## `src/assets/fonts/afacad.woff2`
