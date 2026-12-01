@@ -30,7 +30,11 @@
 
 ## `src/page-transition/path.ts`
 
-- The clip's far sides have a large negative inset (`OUTSET`). Chrome limits insets that add up to more than the box before it animates them, which moved the sheet's cut edge by up to 11px on phones.
+- The sheet, the bookmarks and the links ride with the folder: each gets the same `--path-ride` on the folder's own duration and curve. The sheet's cut edge is a fixed clip that rides along, and the sheet's slide subtracts the ride. Another layer that moves with the folder needs a pinned place too (`whenAside`).
+- The bookmarks' and links' places are pinned instead of left to the browser. WebKit moves the folder on the graphics side, but updates a captured element's place and animates `clip-path` on the main thread. On the owner's iPhone the bookmarks trailed the folder and the sheet slid over its front. The Mac's Safari engine (macOS 26.5.1) shows the same bug, up to 94px.
+- Rejected: animating the folder's `inset`. It kept everything together too, but took about 70% more processor time in Safari's engine and paused whenever the page was busy.
+- Rejected: animating the folder's `translate` through a registered custom property. WebKit stopped drawing the parts of the folder that end up off screen.
+- The pinned places start from `--path-origin`, read from where the browser puts the sheet. View transition layers are placed from the snapshot containing block, which can include a phone's address bar. Viewport positions don't. Source: [snapshot containing block](https://drafts.csswg.org/css-view-transitions-1/#the-snapshot-containing-block).
 
 ## `src/page-transition/swap.ts`
 

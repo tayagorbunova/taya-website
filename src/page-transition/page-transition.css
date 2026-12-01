@@ -29,7 +29,20 @@
 ::view-transition-group(bookmarks),
 ::view-transition-group(links) {
   z-index: 2;
+  transform-origin: 0 0;
   clip-path: var(--bookmarks-clip);
+}
+
+::view-transition-group(bookmarks) {
+  transform: translate(var(--path-origin, 0px)) var(--path-bookmarks);
+}
+
+::view-transition-group(links) {
+  transform: translate(var(--path-origin, 0px)) var(--path-links);
+}
+
+:root:is([data-change="opening"], [data-change="closing"])::view-transition-group(page) {
+  clip-path: var(--path-cut);
 }
 
 ::view-transition-old(bookmarks),
@@ -48,11 +61,18 @@
     --move-curve: cubic-bezier(0.455, 0.03, 0.515, 0.955);
   }
 
+  :root[data-change="opening"]::view-transition-group(*) {
+    animation: ride-out var(--move-time) var(--move-curve) both;
+  }
+
+  :root[data-change="closing"]::view-transition-group(*) {
+    animation: ride-in var(--move-time) var(--move-curve) both;
+  }
+
   :root[data-change="opening"]::view-transition-new(page) {
     transform-origin: 50% 0;
     animation:
       slide-out var(--move-time) var(--move-curve) both,
-      emerge var(--move-time) var(--move-curve) both,
       grow calc(var(--move-time) * (1 - var(--path-turn))) calc(var(--move-time) * var(--path-turn))
         var(--page-growth) both;
   }
@@ -61,7 +81,6 @@
     transform-origin: 50% 0;
     animation:
       slide-in var(--move-time) var(--move-curve) both,
-      hide var(--move-time) var(--move-curve) both,
       shrink calc(var(--move-time) * var(--path-turn)) cubic-bezier(0.445, 0.05, 0.55, 0.95) both;
   }
 
@@ -88,23 +107,15 @@
   }
 }
 
-@keyframes emerge {
+@keyframes ride-out {
   from {
-    clip-path: var(--path-hidden);
-  }
-
-  to {
-    clip-path: var(--path-shown);
+    translate: var(--path-ride);
   }
 }
 
-@keyframes hide {
-  from {
-    clip-path: var(--path-shown);
-  }
-
+@keyframes ride-in {
   to {
-    clip-path: var(--path-hidden);
+    translate: var(--path-ride);
   }
 }
 

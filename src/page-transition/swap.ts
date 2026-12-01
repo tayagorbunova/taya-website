@@ -1,7 +1,7 @@
 import { swapFunctions } from "astro:transitions/client";
 import { PAGES } from "@/data/pages";
 import { BOOKMARK, find, PAGE, pageOf, root, SCENE } from "./elements";
-import { pathOf } from "./path";
+import { originOf, pathOf } from "./path";
 
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -104,7 +104,16 @@ function move(change: Change, oldRect: DOMRect | undefined, transition: ViewTran
   latest = transition;
 
   if (change === "opening" || change === "closing") {
-    setPath(change, oldRect ?? find(PAGE).getBoundingClientRect());
+    const page = oldRect ?? find(PAGE).getBoundingClientRect();
+
+    setPath(change, page);
+
+    transition.ready.then(
+      () => {
+        root.style.setProperty("--path-origin", originOf(page));
+      },
+      () => undefined,
+    );
   }
 
   void transition.finished.finally(() => {
