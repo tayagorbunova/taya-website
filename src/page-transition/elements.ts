@@ -2,7 +2,6 @@ export const FOLDER = ".folder";
 export const SCENE = ".scene";
 export const CV = ".folder .sheet";
 export const BOOKMARK = ".bookmark";
-export const FOOTER = "footer";
 export const PAGE = ".page";
 
 export const root = document.documentElement;

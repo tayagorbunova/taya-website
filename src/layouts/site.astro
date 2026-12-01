@@ -2,7 +2,6 @@
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import Folder from "@/components/folder/folder.astro";
-import Footer from "@/components/footer.astro";
 import PageSheet from "@/components/page-sheet.astro";
 import { PAGES, type PageId } from "@/data/pages";
 import "@/styles/global.css";
@@ -40,7 +39,6 @@ const label = PAGES.find(({ id }) => id === page)?.label;
         </div>
       )}
     </main>
-    <Footer />
     <script>
       import "@/page-transition/swap";
       import "@/page-transition/clicks";
@@ -51,7 +49,6 @@ const label = PAGES.find(({ id }) => id === page)?.label;
 <style>
   html {
     --layout: pull-up;
-    --footer-height: 2.75rem;
     --folder-width: 17.5rem;
     --folder-zoom: 1;
     --folder-tab: 2.25rem;
@@ -71,15 +68,10 @@ const label = PAGES.find(({ id }) => id === page)?.label;
     overflow: clip;
   }
 
-  html[data-page] {
-    --footer-move: 0px 60dvh;
-    --footer-visibility: hidden;
-  }
-
   body {
     position: relative;
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
     height: 100dvh;
     overflow: clip;
   }
@@ -137,8 +129,6 @@ const label = PAGES.find(({ id }) => id === page)?.label;
 
     html[data-page] {
       --folder-aside: calc((var(--page-width) + var(--page-margin) + var(--bookmarks-width)) / -2);
-      --footer-move: var(--folder-aside) 0px;
-      --footer-visibility: visible;
     }
 
     .page {

@@ -1,6 +1,6 @@
 import { swapFunctions } from "astro:transitions/client";
 import { PAGES } from "@/data/pages";
-import { BOOKMARK, find, FOOTER, PAGE, pageOf, root, SCENE } from "./elements";
+import { BOOKMARK, find, PAGE, pageOf, root, SCENE } from "./elements";
 import { pathOf } from "./path";
 
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
@@ -38,10 +38,8 @@ function canMove() {
 }
 
 function finishMoves(options?: GetAnimationsOptions) {
-  for (const selector of [SCENE, FOOTER]) {
-    for (const move of find(selector).getAnimations(options)) {
-      move.finish();
-    }
+  for (const move of find(SCENE).getAnimations(options)) {
+    move.finish();
   }
 }
 

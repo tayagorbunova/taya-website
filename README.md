@@ -1,6 +1,6 @@
 # taya-website
 
-Taya Gorbunova's personal site, built with [Astro](https://astro.build). The home page is a frosted folder holding the CV, with bookmarks to About, Resume and Projects; new looks are explored in the lab first.
+Taya Gorbunova's personal site, built with [Astro](https://astro.build). The home page is a frosted folder holding the CV, with bookmarks to About, Resume and Projects and smaller tabs to LinkedIn and GitHub; new looks are explored in the lab first.
 
 Where the direction stands: [docs/direction.md](docs/direction.md).
 
@@ -35,7 +35,7 @@ The lab was copied from Scend's prototype lab. An exploration is a `definition.t
 ## Layout
 
 - `src/pages/`: the site's pages.
-- `src/layouts/site.astro`: the one layout, with the folder, the footer and the open page's sheet.
+- `src/layouts/site.astro`: the one layout, with the folder and the open page's sheet.
 - `src/components/`: the pieces pages are built from, such as the folder and the sheet.
 - `src/page-transition/`: opening, switching and closing a page with view transitions.
 - `src/data/pages.ts`: the list of pages, in bookmark order.
