@@ -364,6 +364,12 @@ Open: the folder says "Product Engineer", the CV says "Senior Frontend Engineer"
 
 Reactions: none yet.
 
+WB-Tech's city (2026-12-02): the owner worked there in St. Petersburg, so the first jobs now say "St. Petersburg and Yekaterinburg, Russia", in the order of the two companies, on the page and in the PDF.
+
+### About page (brainstorm, 2026-12-02)
+
+Reactions: a whimsical tone and the "translation to code" angle are out; the owner called the angle basic AI stuff. They want a short biography, an interactive map of where they lived, and a section on who they are as a colleague. The map's details and stops are in `docs/ideas.md`. Open: the wording of the last section, and whether to include Instagram and the cats.
+
 ### LinkedIn and GitHub as bookmarks (`/lab/links`, 2026-12-01)
 
 The owner asked to try removing LinkedIn and GitHub from the footer and adding them as bookmarks that look secondary to the page bookmarks (smaller, maybe), with icons on phones to save space. The lab shows the real site in a frame without its footer and adds the links to the real folder, so the motion and phone layout are real. No references.
