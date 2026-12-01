@@ -1,0 +1,77 @@
+name: "Taya Gorbunova"
+role: "Product Engineer"
+email: "gorbunovataisia@gmail.com"
+location: "Dubai, UAE"
+availability: "Open to remote roles worldwide, on-site in the UAE, or relocation"
+summary: "Product engineer with nine years of experience building web products. Focused on complex workflows, design systems and frontend platforms, and on helping teams adopt AI-assisted development with clear code standards. Currently open to new opportunities, while freelancing, building my own projects and deepening my knowledge of product, design and full-stack engineering."
+expertise:
+  - title: "Complex product workflows"
+    text: "Turning multi-step processes like compliance checks, payment disputes and customer support cases into tools people rely on all day."
+  - title: "Design systems"
+    text: "Accessible component libraries, and the documentation and support that get teams to adopt them."
+  - title: "Frontend platforms"
+    text: "Monorepos, large migrations, and the tooling and release flows that let many teams ship safely."
+  - title: "Engineering standards and AI"
+    text: "Setting technical direction and code standards, reviewing across teams, and helping engineers adopt AI-assisted development."
+jobs:
+  - places:
+      - name: "Self-employed"
+    role: "Product Engineer"
+    dates: "Sep 2026 – Present"
+    technologies: ["Next.js", "NestJS", "PostgreSQL", "Astro", "TypeScript"]
+    intro: "Building my own products end to end, from design through frontend and backend to deployment."
+    highlights:
+      - "Scend, a fragrance journal where each perfume becomes a stamp you design, with a log of what you wear (work in progress, link coming later)."
+      - "Freelance product and frontend work."
+  - places:
+      - name: "ANNA Money"
+        site: "https://anna.money/"
+    role: "Senior Frontend Engineer"
+    about: "Business banking fintech, UK and Australia"
+    dates: "May 2022 – Aug 2026"
+    technologies: ["React", "TypeScript", "MobX", "React Aria", "Storybook"]
+    intro: "Co-owned the frontend of the internal operations platform used by about 150 people across support, compliance and payments: a real-time chat app, 40+ operational widgets and shared UI tooling."
+    highlights:
+      - "Led frontend technical direction: identified platform risks, shaped the codebase roadmap, ran technical syncs, and reviewed 700+ pull requests across teams."
+      - "Built compliance and operations workflows: payment disputes, KYC/KYB due diligence, financial-crime investigations and customer support cases. Owned the frontend of a case view that brings chat, documents, receipts and compliance checks into one timeline, so any agent can see a customer's full history."
+      - "Initiated and led the merge of about 35 separately released repositories into one monorepo of 40+ widgets. Defined its structure and package boundaries, migrated about 25 widgets, and replaced manual version bumps done several times a day with an automated, reviewed workflow."
+      - "Introduced standards for AI-assisted development and code review. 22 engineers across 6+ teams adopted the reusable agent skills and guidance, and human review comments per pull request fell by 45%."
+      - "Modernised the shared design system on React Aria as its accessibility foundation, with new component APIs, interaction tests and Storybook docs, and led its adoption across 20+ codebases."
+      - "Led the migration from JavaScript and Redux-Saga to TypeScript and MobX across the host app and widgets, and migrated the real-time chat app on my own."
+  - places:
+      - name: "Citymobil"
+    role: "Frontend Engineer"
+    about: "Moscow, Russia"
+    dates: "Aug 2021 – May 2022"
+    technologies: ["React", "TypeScript", "MobX"]
+    highlights:
+      - "Led a major refactor of the corporate-client app: restructured business logic with React, TypeScript and MobX and expanded Jest coverage."
+  - places:
+      - name: "Polytechnic Museum"
+        site: "https://polymus.ru/"
+      - name: "Big Museum"
+    role: "Frontend Engineer"
+    about: "Moscow, Russia"
+    dates: "Oct 2018 – Jul 2021"
+    technologies: ["React", "TypeScript", "Redux", "Ant Design"]
+    highlights:
+      - "Built responsive React and TypeScript interfaces for a public educational platform and internal museum tools, with REST APIs and shared Ant Design components."
+      - "Built and maintained a digital media platform and a SaaS product for museums with React and Redux; refactored legacy code and expanded Jest and Enzyme tests."
+  - places:
+      - name: "WB-Tech"
+        site: "https://wbtech.pro/"
+      - name: "SKB Kontur"
+        site: "https://kontur.ru/"
+    role: "Junior Frontend Engineer"
+    about: "Yekaterinburg, Russia"
+    dates: "Oct 2017 – Sep 2018"
+    technologies: ["AngularJS", "React", "TypeScript", "Leaflet"]
+    highlights:
+      - "WB-Tech: AngularJS, Leaflet maps."
+      - "SKB Kontur: React and TypeScript apps, unit and end-to-end tests."
+education:
+  - places:
+      - name: "Far Eastern Federal University"
+    role: "B.A. in Translation & Interpreting"
+    about: "Vladivostok, Russia"
+    dates: "2013 – 2017"

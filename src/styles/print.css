@@ -1,0 +1,33 @@
+@font-face {
+  font-family: "Afacad Print";
+  src: url("../assets/fonts/afacad-400.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Afacad Print";
+  src: url("../assets/fonts/afacad-500.ttf") format("truetype");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Afacad Print";
+  src: url("../assets/fonts/afacad-600.ttf") format("truetype");
+  font-weight: 600;
+}
+
+@page {
+  size: A4;
+  /* stylelint-disable-next-line declaration-property-value-allowed-list -- @page can't read custom properties */
+  margin: 14mm 0;
+}
+
+@media print {
+  html:root {
+    --font-text: "Afacad Print", sans-serif;
+  }
+
+  body {
+    background-color: transparent;
+  }
+}

@@ -4,4 +4,6 @@ export const PAGES = [
   { id: "projects", label: "Projects" },
 ] as const;
 
-export type PageId = (typeof PAGES)[number]["id"];
+export type Page = (typeof PAGES)[number];
+
+export type PageId = Page["id"];

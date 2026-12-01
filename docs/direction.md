@@ -261,6 +261,109 @@ On the real site (2026-11-30): the owner asked for the real version. `/about`, `
 - **Frost:** the folder's edge was crisp while it faded in and then turned soft (the owner, 2026-12-01). Desktop Chrome showed it crisp all the time. The owner chose **Soft** in every browser, not Crisp; the fade stays.
 - **Text:** the pages have only their titles for now (the owner's request).
 
+### Resume page (2026-12-01)
+
+The owner asked to prototype their CV on the `/resume` page. The lab shows the real site in a frame and puts each version on the real Resume sheet, so the folder, motion and phone layout are real. The text is the CV's own; the phone number is left out, because the page is public.
+
+First round: **Quiet** (one calm column, dates in the margin), **Index** (one line per job that opens in place) and **Poster** (very large company names in crimson). Reaction: none of them, and the margins around the text are huge. All three are removed.
+
+Second round, starting small: no text, only the title. The title isn't a text heading any more but the bookmark that opened the page, in the Resume bookmark's colours, shape and lettering. The margins are 36px instead of about 96px (21px on phones). Three placements:
+
+1. **Slid in:** the bookmark comes in from the sheet's left edge, as if it continued from the folder.
+2. **Laid on:** the whole bookmark lies inside the margins.
+3. **Hung:** it hangs from the sheet's top edge, like the phone tabs turned over.
+
+Reaction: **Slid in** (the owner said "slid on"), but higher and smaller. Laid on and Hung are removed. It's now 1.2x the folder's bookmark (was 1.7x), 116px long (was 176px) and 16px from the top (was 36px, or 21px on phones). Controls: Size, Length, From top. The owner then set them: 1.4x, 120px long, 24px from the top; now the defaults.
+
+Decision: every page gets this bookmark in place of its text heading, with the page's own title and colours: About, Projects and the pages added later.
+
+Name and role (2026-12-01): the owner asked for "Taya Gorbunova, Product Engineer" at the top of the sheet, as on the folder's cover. Same type, sizes and colours as the cover. The bookmark's values are now fixed. Tried below the bookmark, beside it, right, and on a paper band like the cover's. The owner chose **below**; it's now fixed, 28px under the bookmark.
+
+Location (2026-12-01): the owner asked for a cute location icon after the name and role, with "Dubai, UAE · Open to remote roles worldwide, on-site in the UAE, or relocation". The pin is in the bookmark's pink and crimson. Pins drawn: heart, smile and dot. Then the owner asked for a Burj Khalifa instead: a small tower of rounded tubes of different heights with a spire, standing on the first line of text. Then the owner supplied their own line drawing of the Burj Khalifa (`building.svg`), which replaces all of these; its source and licence still need checking before it ships. Then the owner asked to try another drawing, of the Burj Al Arab (`fi_13158221`), in crimson, and then a simpler, bolder Burj Al Arab (`fi_15687390`), which replaces both. Its licence needs the same check. Then the owner sent the Palm Jumeirah (`fi_3850462`, same licence check), now shown by default, with the Burj Al Arab to compare. The owner likes that the palm resembles a location icon and still feels like Dubai, but its thin lines blur at 26px, so they asked for a redraw for small sizes. Two, drawn from scratch with three pairs of thick leaves: **crescent** (default, the island's open ring with the trunk coming out at the bottom) and **pin** (a location pin with the palm inside, its trunk running to the tip). Reaction: the pin is kind of fine, but it looks like a branch, not a palm; it should keep more of the original's feel. Both are removed, and so is the Burj Al Arab. Three new ones, with the original's drooping leaves, domed crown and thick, flared trunk: **island** (the ring and rounded leaves, closest to the original), **full island** (the ring with full, pointed leaves) and **pin** (default; a location pin with the full palm). Reaction: back to the simpler Burj Al Arab, but with slightly thinner lines. It is redrawn from strokes in the same shape, with 1.7px lines (2.4px before); the palms are removed. The owner then set the lines to 1.8px and asked to compare two alignments with the text. Then the owner asked for the original thick icon inside a container, which replaces the redraw. The container is centred on the first line of text. Reaction: try the square with an outline, and slightly thinner icon lines. It now uses the stroke redraw with 1.4px lines (1.8px before, at this size). The container is now fixed: a 32px square with a crimson outline. The text stays at 16px, 24px under the role.
+
+Summary (2026-12-01): the owner wrote a summary for below the location line. It's 17px, at most 560px wide, 28px below. Controls: Summary (text size), Width.
+
+Optical centring (2026-12-01): the owner said the icon doesn't look centred in its box. Its outline was, but its ink sits 0.7px left of the centre and 2.1px low, because the spire is thin and the base heavy. It now moves 0.7px right and 1px up; the full 2.1px crowds the spire. The 1.4px lines are fixed. Then the owner asked for a tiny bit smaller box: 30px, with the icon still 20px. Controls: Box size, Icon size, Icon right, Icon up, Summary (text size); the summary's width is fixed at 560px. The owner then set them: box 32px, icon 21px, 0.7px right, 0.6px up, summary 16px; now the defaults. The gap between the box and the text is 8px (was 10.4px).
+
+Links (2026-12-01): the owner asked for their email, LinkedIn, GitHub and a PDF download of the CV, between the location and the summary. The download does nothing yet. LinkedIn and GitHub use the folder's links and icons. The icon and summary values are now fixed. Tried text, icons with text, boxes like the location's and buttons, on a row of their own.
+
+Reaction: the links take too much space and should be more subtle; LinkedIn and GitHub become icons only. Four placements, all small and grey, turning crimson on hover:
+
+1. **Quiet line:** one small line under the location.
+2. **Role line:** on the same line as "Product Engineer".
+3. **Corner:** four icons in the sheet's top right corner, level with the bookmark.
+4. **Right side:** right-aligned next to the name, the email above and the rest below it; under the role on phones.
+
+Decision: **Corner**. The other three are removed. Controls: Colour (grey, crimson, black; default grey), Icon size (16px), Apart (16px). The owner then set them: black, 17px, 14px apart; now the defaults. They are now fixed.
+
+Icon box, again (2026-12-01): the owner asked to remove the outline and fill the box with pink instead. Tried the bookmark's pink and a paler one; the owner chose the **paler pink**.
+
+Location moved (2026-12-01): the owner asked to move it to the right of "Product Engineer", on two lines: "Dubai, UAE" with the icon, then "Open to remote roles worldwide, on-site in the UAE, or relocation". Two readings of that:
+
+1. **Right block:** both lines right-aligned at the sheet's margin, level with the name and the role.
+2. **Role line:** "Dubai, UAE" with the icon continues the "Product Engineer" line; the rest is on the next line.
+
+Decision: **Right block**; Role line is removed. In narrower windows and on phones the location is under "Product Engineer". Controls: Location (16px), Second line (grey, the default, or black).
+
+Work experience (2026-12-01): the owner asked to add it, starting with just the title. It reads "Work experience". Tried plain (near-black), **label** (small crimson capitals, like the lettering on the bookmark), ruled (a thin line to the right margin) and a smaller bookmark. The owner chose **label**; the others are removed. It's fixed at 14px, 44px below the summary.
+
+ANNA Money's heading (2026-12-01): the owner asked to place the company, role, dates and description from the CV, without the bullets yet. Four layouts:
+
+1. **Split:** company and role on the left, dates on the right, description below, as in the CV.
+2. **Stacked:** company, role, then the dates and description on one quiet line.
+3. **Margin:** dates in a column on the left.
+4. **Sentence:** "Senior Frontend Engineer at ANNA Money", with the rest on a quiet line below.
+
+Decision: **Split**; the others are removed. "ANNA Money" links to https://anna.money/. It isn't important information, so it looks like plain text and only turns crimson on hover, without an underline. The dates end at the sheet's margin, in line with the corner icons and the location (the owner's choice over the summary's edge). Controls: Text size (17px), Title gap (16px).
+
+Other jobs (2026-12-01): the owner asked to add the rest of the jobs from the CV, headings only. Citymobil, Polytechnic Museum and Big Museum have their place and dates; WB-Tech and SKB Kontur, which the CV puts together under "Earlier", are one heading; the owner added their place, Yekaterinburg. Then the owner asked to combine Polytechnic Museum and Big Museum the same way: one heading, Oct 2018 – Jul 2021 (the CV has Jun 2020 – Jul 2021 and Oct 2018 – May 2020). Company links, checked 2026-12-01: ANNA Money (anna.money), Polytechnic Museum (polymus.ru, Russian only), WB-Tech (wbtech.pro, confirmed by the owner) and SKB Kontur (kontur.ru). Not linked: Citymobil, whose city-mobil.ru answers "Forbidden", and Big Museum, whose old address bm.digital now belongs to an unrelated agency with a casino section. Control: Jobs apart (24px).
+
+ANNA Money's text (2026-12-01): the owner asked for the intro and the six bullets, word for word from the CV. They have the summary's size and width, with crimson bullet marks. The location, headings and their gaps are now fixed. Tried dots, dashes and none; the owner chose **dashes**. The other jobs then got their bullets from the CV. The CV has no bullets for WB-Tech and SKB Kontur, so the words in brackets there became one short bullet each. Controls: Text size (16px), Width (560px), Between (8px), Jobs apart (24px).
+
+Education (2026-12-01): the owner asked to add it. It has the same title style and heading as the jobs: Far Eastern Federal University, B.A. in Translation & Interpreting, Vladivostok, 2013 – 2017. Control: Sections (44px, the gap above each section).
+
+Separator (2026-12-01): the owner asked to replace the dot between company and role. Tried a gap (only the bold company sets them apart), a comma, a slash and a bar; the owner chose the **bar**, as in the CV. On phones the role goes on its own line, without the bar. The text width is fixed at 560px.
+
+Languages (2026-12-01): the owner asked to add them, with the CV's words: English (full professional proficiency), Russian (native), French (limited working proficiency). Three layouts were tried (a bar, the level on the right, one line). Then the owner asked to remove the section.
+
+Core expertise (2026-12-01): to go before Work experience, but with only the most important points, not the CV's table, displayed elegantly; the owner isn't sure how. Four ways, with skills from the CV (Sentence adds its own linking words):
+
+1. **Columns:** four short columns (Frontend, Design systems, Platforms, Tooling).
+2. **Sentence:** one grey sentence with the key words in black.
+3. **Chips:** eight pale pink tags, in the icon box's colour.
+4. **Headline:** the same eight in larger type, with crimson slashes.
+
+Left out: JavaScript, HTML, CSS, Redux, Webpack, Jest, Sentry, React Testing Library, and the Leadership row, which ANNA Money already covers. The job text is fixed at 16px, 8px between bullets, 24px between jobs and 44px above each section.
+
+Then the owner suggested icons where they fit, and tags for the rest: **Icons and tags**, now the first version. Icons: React, TypeScript, Next.js, MobX, Zustand and Astro (Zustand and Astro aren't in the CV). Tags: the other six. Five logos are Simple Icons 16.39.0 (CC0; the names and logos stay their owners' trademarks); Zustand's own logo is too detailed at this size, so its icon is a drawn bear head. Controls were Text size, Icon colour (black, crimson, brand), Names, Tags and Title.
+
+What I focus on (2026-12-01): the owner asked to remove Core expertise and try this instead, after the summary and before Work experience: four points with a title and one line each (Complex product workflows, Design systems, Frontend platforms, Engineering standards and AI), in the owner's words. Their note describes a 2 by 2 grid of short cards; they aren't sure about the layout. Four versions:
+
+1. **Grid:** 2 by 2, without boxes.
+2. **Cards:** 2 by 2, in boxes (Card: pink, outline, grey).
+3. **Rows:** the title on the left, the text on the right.
+4. **Text:** one list, each title running into its text.
+
+Then the owner asked to keep the title "Core expertise", and chose **Text**; the others are removed. The text is near-black, like the sheet's other paragraphs (the owner's choice over grey). It's fixed at 16px, 8px apart.
+
+Job tags (2026-12-01): instead of building the full version, the owner asked for tags with the technology used in every job. They come from the CV's text for that job only: ANNA Money (React, TypeScript, MobX, React Aria, Storybook), Citymobil (React, TypeScript, MobX, Jest), the museums (React, TypeScript, Redux, Ant Design, REST APIs, Jest, Enzyme), WB-Tech and SKB Kontur (AngularJS, Leaflet, React, TypeScript). The owner chose **under the heading** over after the bullets, and asked for icons too. Eight logos are Simple Icons 16.39.0 (CC0) and AngularJS is Devicon (MIT, so keep its notice if it ships); REST APIs and Enzyme have no logo and stay text only. The jobs are 32px apart (was 24px). The owner first asked for a crimson outline with brand icons, then changed their mind before review and chose the **subtle version: crimson icons on pale pink, no outline**, perhaps even paler than the location icon's box (45% rose). The other styles and the brand colours are gone. The owner kept **25% pink**, then found the tags too small and thin: text is 14px (first 15px) at weight 500, icons 16px (first 17px), and the thin logos (React, Redux, Jest, and MobX's cut-out letters) get 0.6px of extra line. The solid logos are unchanged. React Aria now has its own mark from react-aria.adobe.com (Adobe's trademark). Then they asked for more padding above and below, because the square icons looked squeezed: 5.5px (was about 3px). The gap above and below the tags is 14px (was 12px), later 16px above and 14px below (see Gaps). Then the owner cut the tags: no Jest for Citymobil; no REST APIs, Jest or Enzyme for the museums; Leaflet last for WB-Tech and SKB Kontur. Every remaining tag has a logo. Controls: Tag text, Padding, Icon size, Icon lines, Gap above.
+
+Gaps (2026-12-01): the owner asked to see every gap. Each kind repeats exactly; three spots looked uneven, measured from letters to letters, and were evened out: bookmark to name and role to summary (both about 35px to the eye; 28px and 22px set), above and below the tags (both about 21.5px; 16px and 14px set), and the summary's line height (1.5, was 1.55).
+
+Wording (2026-12-01): the owner had the text checked with the humanizer skill. Vague or inflated words are gone from Core expertise and ANNA Money. The summary stays as the owner wrote it: a suggested rewrite changed its meaning. Any edit there may only smooth the wording. A smoother last sentence was declined too.
+
+Independent work (2026-12-01): "Self-employed | Product Engineer" (first "Independent", which reads like a company name), Sep 2026 – Present, is the first entry in Work experience. Settled wording: own products end to end, from design through frontend and backend to deployment (the owner kept "deployment", knowing Scend has no host yet); Scend with the stamps and the wear log, marked "(work in progress, link coming later)"; freelance work as its own bullet without details. No "This website" bullet. The technology is only in the tags: Next.js, NestJS, PostgreSQL, Astro, TypeScript. The other wordings and the Wording and Icon lines controls are gone (icon lines stay 0.6px).
+
+Text width (2026-12-01): the owner asked why the text stops before the right margin (560px, about 80 characters a line; the full width is 730px at 1440px wide). After trying a slider, they chose **640px** (about 92 characters a line) for the summary, Core expertise and the job text. Hyphenated words stay whole when a line breaks; they keep normal hyphens, so copying and searching work.
+
+PDF (2026-12-01): the owner asked for a PDF of the sheet for the download icon, to see first. A4, two pages, from the same components and text as the sheet at 86% size, with the text as wide as the page. No bookmark (the owner said it isn't needed there): the page starts with the name, and the contacts are written out in one line under it (email, LinkedIn, GitHub; no phone number). It uses fixed-weight copies of Afacad (400, 500, 600), because Chrome turns the variable font into Type 3 shapes whose text can't be copied correctly. The owner approved it without the bookmark, and the download icon now saves it. The owner prints it again after a change to the resume.
+
+Real page (2026-12-01): the owner approved building it (`docs/plans/2026-12-01-resume-page.md`). The bookmark title and the smaller margins are on every page. The owner kept the current Burj Al Arab icon and has a licence for it. The folder's CV gets much less text in larger letters, so it's noticeable under the frost: the owner chose **Noticeable** (10.5px) over Hint (8px) and Strong (13px). Full lines run through the parts the photo and the pass leave visible. The owner approved the real page, and the lab pages (`/lab/resume`, `/lab/resume-pdf`, `/lab/folder-cv`) are removed.
+
+Open: the folder says "Product Engineer", the CV says "Senior Frontend Engineer".
+
+Reactions: none yet.
+
 ### LinkedIn and GitHub as bookmarks (`/lab/links`, 2026-12-01)
 
 The owner asked to try removing LinkedIn and GitHub from the footer and adding them as bookmarks that look secondary to the page bookmarks (smaller, maybe), with icons on phones to save space. The lab shows the real site in a frame without its footer and adds the links to the real folder, so the motion and phone layout are real. No references.

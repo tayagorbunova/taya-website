@@ -1,0 +1,56 @@
+---
+import ContactIcon from "./contact-icon.astro";
+import { contactsOf } from "./contacts";
+
+type Props = {
+  email: string;
+};
+
+const PREFIX = /^(mailto:|https:\/\/(www\.)?)/;
+
+const { email } = Astro.props;
+
+const contacts = contactsOf(email).map((contact) => ({
+  ...contact,
+  text: contact.href.replace(PREFIX, "").replace(/\/$/, ""),
+}));
+---
+
+<ul class="written-contacts">
+  {contacts.map((contact) => (
+    <li>
+      <a class="contact" href={contact.href}>
+        <span class="icon">
+          <ContactIcon kind={contact.kind} path={contact.icon} viewBox="0 0 16 16" />
+        </span>
+        {contact.text}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .written-contacts {
+    --contacts-gap: 0.4375rem 1.375rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--contacts-gap);
+    font-size: var(--text-small);
+    line-height: 1.6;
+    list-style: none;
+  }
+
+  .contact {
+    --contact-gap: 0.4375rem;
+
+    display: flex;
+    align-items: center;
+    gap: var(--contact-gap);
+    text-decoration: none;
+  }
+
+  .icon {
+    width: 0.9375rem;
+  }
+</style>

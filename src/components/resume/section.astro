@@ -1,0 +1,42 @@
+---
+type Props = {
+  title: string;
+};
+
+const { title } = Astro.props;
+---
+
+<section class="section">
+  <h3 class="title">{title}</h3>
+  <slot />
+</section>
+
+<style>
+  .section {
+    --section-gap: 1rem;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-gap);
+  }
+
+  .title {
+    color: var(--color-text-accent);
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media print {
+    .section {
+      display: block;
+    }
+
+    .title {
+      margin-block-end: var(--section-gap);
+      break-after: avoid;
+    }
+  }
+</style>

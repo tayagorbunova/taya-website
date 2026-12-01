@@ -1,0 +1,98 @@
+---
+import type { CollectionEntry } from "astro:content";
+import EntryHeading from "./entry-heading.astro";
+import Prose from "./prose.astro";
+import Technologies from "./technologies.astro";
+
+type Props = {
+  job: CollectionEntry<"resume">["data"]["jobs"][number];
+};
+
+const { job } = Astro.props;
+---
+
+<article class="job">
+  <EntryHeading entry={job} />
+  <div class="technologies">
+    <Technologies names={job.technologies} />
+  </div>
+  {job.intro && (
+    <p class="text intro">
+      <Prose text={job.intro} />
+    </p>
+  )}
+  <ul class="text highlights">
+    {job.highlights.map((highlight) => (
+      <li>
+        <Prose text={highlight} />
+      </li>
+    ))}
+  </ul>
+</article>
+
+<style>
+  .job {
+    --job-gap: 0.5rem;
+    --job-technologies-space: 0.5rem 0.375rem;
+    --job-indent: 1.05em;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--job-gap);
+  }
+
+  .technologies {
+    margin-block: var(--job-technologies-space);
+  }
+
+  .text {
+    max-width: var(--width-text);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .highlights {
+    display: grid;
+    gap: var(--job-gap);
+    padding-inline-start: var(--job-indent);
+    list-style: "–  ";
+  }
+
+  .highlights li::marker {
+    color: var(--color-text-accent);
+  }
+
+  @media print {
+    .job {
+      --job-technologies-space: 1rem 0.875rem;
+    }
+
+    .job,
+    .highlights {
+      display: block;
+    }
+
+    .technologies {
+      break-after: avoid;
+    }
+
+    .text {
+      max-width: none;
+    }
+
+    .intro,
+    .highlights li {
+      break-inside: avoid;
+    }
+
+    .intro {
+      break-after: avoid;
+    }
+
+    .intro + .highlights,
+    .highlights li + li {
+      margin-block-start: var(--job-gap);
+    }
+  }
+</style>

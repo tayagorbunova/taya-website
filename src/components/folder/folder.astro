@@ -28,7 +28,9 @@ const { current } = Astro.props;
       <nav aria-label="Sections">
         <ul class="bookmarks">
           {PAGES.map((page) => (
-            <li>
+            <li
+              style={`--fill: var(--color-surface-${page.id}); --ink: var(--color-text-${page.id})`}
+            >
               <a
                 class="bookmark"
                 href={`/${page.id}`}
@@ -40,8 +42,8 @@ const { current } = Astro.props;
           ))}
         </ul>
         <div class="tails" aria-hidden="true">
-          {PAGES.map(() => (
-            <span class="tail" />
+          {PAGES.map((page) => (
+            <span class="tail" style={`--fill: var(--color-surface-${page.id})`} />
           ))}
         </div>
       </nav>
@@ -144,8 +146,6 @@ const { current } = Astro.props;
     --folder-muted: var(--neutral-600);
     --folder-note: oklch(91.67% 0.1548 98);
     --folder-note-ink: oklch(34.33% 0.0982 271.27);
-    --folder-cream: oklch(95.73% 0.047 103.33);
-    --folder-arctic: oklch(85.29% 0.0402 245.95);
     --folder-back: oklch(100% 0 0 / 22%);
     --folder-frost: oklch(96.02% 0.0034 247.86 / 42%);
     --folder-text-name: 1.625rem;
@@ -586,20 +586,14 @@ const { current } = Astro.props;
   :is(.bookmarks, .tails) > :nth-child(1) {
     --n: 0;
     --layer: 3;
-    --fill: var(--crimson-700);
-    --ink: var(--folder-cream);
   }
 
   :is(.bookmarks, .tails) > :nth-child(2) {
     --n: 1;
-    --fill: var(--rose-200);
-    --ink: var(--crimson-700);
   }
 
   :is(.bookmarks, .tails) > :nth-child(3) {
     --n: 2;
-    --fill: var(--folder-arctic);
-    --ink: var(--crimson-700);
   }
 
   .bookmark {
@@ -814,6 +808,12 @@ const { current } = Astro.props;
   @media (forced-colors: active) {
     .bookmark {
       border: 1px solid;
+    }
+  }
+
+  @media print {
+    :global(html[data-page]) .frame {
+      display: none;
     }
   }
 </style>

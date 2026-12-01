@@ -1,18 +1,26 @@
 ---
+import BookmarkTitle from "@/components/bookmark-title.astro";
+import type { Page } from "@/data/pages";
+
 type Props = {
-  title: string;
+  page: Page;
 };
 
-const { title } = Astro.props;
+const { page } = Astro.props;
 ---
 
 <article class="page-sheet">
   <a class="back" href="/">
     Back to the folder
   </a>
-  <div class="text" role="region" aria-label={title} tabindex="0">
+  <div class="text" role="region" aria-label={page.label} tabindex="0">
     <div class="content">
-      <h2 class="title">{title}</h2>
+      <div class="bar">
+        <div class="bookmark">
+          <BookmarkTitle page={page} />
+        </div>
+        <slot name="corner" />
+      </div>
       <slot />
     </div>
   </div>
@@ -34,11 +42,14 @@ const { title } = Astro.props;
 
   .text {
     --text-size: 1.125rem;
+    --edge: min(2.25rem, 6cqi);
+    --text-padding: 1.5rem var(--edge) var(--edge);
 
     height: 100%;
-    padding: var(--page-padding);
+    padding: var(--text-padding);
     overflow-y: auto;
     overscroll-behavior: contain;
+    scroll-padding-block: 64px;
     scrollbar-width: none;
     font-size: var(--text-size);
     line-height: 1.6;
@@ -103,18 +114,20 @@ const { title } = Astro.props;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--content-gap);
-    max-width: 60ch;
   }
 
-  .title {
-    --title-size: 2.25rem;
-    --title-space: calc(clamp(1rem, 5cqi, 2rem) - var(--content-gap));
+  .bar {
+    --bar-gap: 0.75rem 1.5rem;
 
-    margin-block-end: var(--title-space);
-    font-size: var(--title-size);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bar-gap);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bookmark {
+    margin-inline-start: calc(-1 * var(--edge));
   }
 
   .back {
@@ -127,7 +140,7 @@ const { title } = Astro.props;
     inset-inline-end: 0;
     display: inline-flex;
     align-items: center;
-    min-height: 2.75rem;
+    min-height: 1.5rem;
     padding: var(--back-padding);
     background-color: var(--color-surface);
     font-size: var(--back-size);
@@ -148,6 +161,28 @@ const { title } = Astro.props;
   @media (forced-colors: active) {
     .page-sheet {
       border: 1px solid;
+    }
+  }
+
+  @media print {
+    .page-sheet {
+      height: auto;
+      overflow: visible;
+      box-shadow: none;
+    }
+
+    .text {
+      --text-padding: 0 3.225rem;
+
+      height: auto;
+      overflow: visible;
+      mask: none;
+      animation: none;
+    }
+
+    .back,
+    :global(html[data-page="resume"]) .bar {
+      display: none;
     }
   }
 </style>

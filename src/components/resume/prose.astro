@@ -1,0 +1,19 @@
+---
+type Props = {
+  text: string;
+};
+
+const HYPHENATED_WORD = /(\S*\w-\w\S*)/;
+
+const { text } = Astro.props;
+---
+
+{text
+  .split(HYPHENATED_WORD)
+  .map((part) => (HYPHENATED_WORD.test(part) ? <span class="whole">{part}</span> : part))}
+
+<style>
+  .whole {
+    display: inline-block;
+  }
+</style>

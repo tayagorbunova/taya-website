@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Prose from "./prose.astro";
+
+type Props = {
+  points: CollectionEntry<"resume">["data"]["expertise"];
+};
+
+const { points } = Astro.props;
+---
+
+<dl class="expertise">
+  {points.map((point) => (
+    <div class="point">
+      <dt>{`${point.title}. `}</dt>
+      <dd>
+        <Prose text={point.text} />
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .expertise {
+    --expertise-gap: 0.5rem;
+
+    display: grid;
+    gap: var(--expertise-gap);
+    max-width: var(--width-text);
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+
+  .point {
+    text-wrap: pretty;
+  }
+
+  dt,
+  dd {
+    display: inline;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  @media print {
+    .expertise {
+      display: block;
+      max-width: none;
+    }
+
+    .point {
+      break-inside: avoid;
+    }
+
+    .point + .point {
+      margin-block-start: var(--expertise-gap);
+    }
+  }
+</style>

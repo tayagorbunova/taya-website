@@ -28,7 +28,7 @@ Vercel builds every push. Production gets the static site only. Preview deployme
 
 ## The lab
 
-The lab runs in the dev server and on Vercel previews, never in production. It shows one exploration at a time. The bar at the bottom switches between versions: ← and → or 1–9 switch, R replays, H hides the bar. **Controls** tweaks the current version's key values live, and **Copy** copies them as one line to paste into a chat.
+The lab runs in the dev server and on Vercel previews, never in production. It shows one exploration at a time. The bar at the bottom switches between versions: ← and → or 1–9 switch, R replays, H hides the bar. **Controls** tweaks the current version's key values live; drag its panel by the header to move it. **Copy** copies them as one line to paste into a chat.
 
 The lab was copied from Scend's prototype lab. An exploration is a `definition.ts` (its versions and their controls) plus a `page.tsx`, registered in `src/lab/registry.ts`. The lab is a React app; the site itself uses Astro, plain CSS and small TypeScript scripts.
 
@@ -39,6 +39,8 @@ The lab was copied from Scend's prototype lab. An exploration is a `definition.t
 - `src/components/`: the pieces pages are built from, such as the folder and the sheet.
 - `src/page-transition/`: opening, switching and closing a page with view transitions.
 - `src/data/pages.ts`: the list of pages, in bookmark order.
+- `src/content/resume.yaml`: the resume's text, checked against `src/content.config.ts`.
+- `public/taya-gorbunova-resume.pdf`: the PDF behind the Resume page's download icon. After changing the resume, open the page in Chrome, print it with Destination set to Save as PDF and Headers and footers off, and save it over this file.
 - `src/assets/fonts/`: self-hosted fonts, loaded through Astro's Fonts API (see `astro.config.ts`).
 - `src/styles/global.css`: the reset and the design tokens.
 - `src/lab/`: the lab itself, plus one folder per exploration. `lab-integration.ts` adds it to dev and preview builds.
