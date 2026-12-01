@@ -1,8 +1,10 @@
 import { swapFunctions } from "astro:transitions/client";
 import { PAGES } from "@/data/pages";
 import { BOOKMARK, find, PAGE, pageOf, root, SCENE } from "./elements";
-import { pathOf } from "./path";
+import { pathOf, pinsOf } from "./path";
+import { preloadedPage, preloadPages } from "./preload";
 
+const RIDERS = ["bookmarks", "links"];
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 
 type Change = "opening" | "closing" | "forward" | "back";
@@ -89,8 +91,8 @@ function swapPage(newDocument: Document) {
   find("main").append(...newDocument.querySelectorAll(PAGE));
 }
 
-function setPath(change: "opening" | "closing", page: DOMRect) {
-  for (const [name, value] of Object.entries(pathOf(change, page))) {
+function setPath(path: Record<string, string>) {
+  for (const [name, value] of Object.entries(path)) {
     root.style.setProperty(name, value);
   }
 }
@@ -104,7 +106,14 @@ function move(change: Change, oldRect: DOMRect | undefined, transition: ViewTran
   latest = transition;
 
   if (change === "opening" || change === "closing") {
-    setPath(change, oldRect ?? find(PAGE).getBoundingClientRect());
+    setPath(pathOf(change, oldRect ?? find(PAGE).getBoundingClientRect()));
+
+    transition.ready.then(
+      () => {
+        setPath(pinsOf(RIDERS));
+      },
+      () => undefined,
+    );
   }
 
   void transition.finished.finally(() => {
@@ -114,11 +123,21 @@ function move(change: Change, oldRect: DOMRect | undefined, transition: ViewTran
   });
 }
 
+if (import.meta.env.PROD) {
+  preloadPages();
+}
+
 document.addEventListener("astro:before-preparation", (event) => {
   const load = event.loader;
 
   event.loader = async () => {
-    await load();
+    const page = preloadedPage(event.to.pathname);
+
+    if (page === undefined) {
+      await load();
+    } else {
+      event.newDocument = page;
+    }
 
     if (!event.signal.aborted && !event.defaultPrevented) {
       prepare(event.newDocument);

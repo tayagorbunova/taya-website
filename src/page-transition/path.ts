@@ -1,6 +1,6 @@
-import { CV, find, FOLDER, isPullUp, SCENE } from "./elements";
+import { CV, find, FOLDER, isPullUp, root, SCENE } from "./elements";
 
-const OUTSET = -240;
+const SHADOW_ROOM = "-48px";
 const STEPS = 50;
 
 function followFolder() {
@@ -36,6 +36,16 @@ function followFolder() {
   return { start, end, whenMoved, rewind: () => at(0) };
 }
 
+export function pinsOf(layers: string[]) {
+  return Object.fromEntries(
+    layers.map((layer) => {
+      const { transform } = getComputedStyle(root, `::view-transition-group(${layer})`);
+
+      return [`--path-${layer}`, `translate(var(--path-ahead)) ${transform}`];
+    }),
+  );
+}
+
 export function pathOf(change: "opening" | "closing", page: DOMRect) {
   const folder = followFolder();
   const [home, aside] =
@@ -56,15 +66,15 @@ export function pathOf(change: "opening" | "closing", page: DOMRect) {
   const depth = (isUp ? cv.y - home.y : home.right - cv.right) / small;
   const length = isUp ? page.height : page.width;
   const hidden = length + depth;
-  const travel = (isUp ? aside.y - home.y + down : home.x - aside.x - across) / small;
+  const ride = { x: home.x - aside.x, y: home.y - aside.y };
+  const slide = { x: (isUp ? 0 : across) - ride.x, y: (isUp ? down : 0) - ride.y };
+  const travel = (isUp ? slide.y : -slide.x) / small;
   const out = hidden / travel;
   const turn = change === "opening" ? folder.whenMoved(out) : folder.whenMoved(1 - out) - 1 / STEPS;
 
-  function inset(side: number) {
-    return isUp
-      ? `inset(${OUTSET}px ${OUTSET}px ${side}px)`
-      : `inset(${OUTSET}px ${OUTSET}px ${OUTSET}px ${side}px)`;
-  }
+  const cut = isUp
+    ? `${SHADOW_ROOM} ${SHADOW_ROOM} ${page.bottom - aside.y}px`
+    : `${SHADOW_ROOM} ${SHADOW_ROOM} ${SHADOW_ROOM} ${aside.right - page.x}px`;
 
   function insideFolder(distance: number) {
     return (distance * small * find(FOLDER).offsetWidth) / now.width;
@@ -75,11 +85,12 @@ export function pathOf(change: "opening" | "closing", page: DOMRect) {
   folder.rewind();
 
   return {
-    "--path-slide": isUp ? `0px ${down}px` : `${across}px 0px`,
+    "--path-ride": `${ride.x}px ${ride.y}px`,
+    "--path-cut": `inset(${cut})`,
+    "--path-ahead": change === "opening" ? `${-ride.x}px, ${-ride.y}px` : "0px, 0px",
+    "--path-slide": `${slide.x}px ${slide.y}px`,
     "--path-nudge": isUp ? `${across}px, 0px` : `0px, ${down}px`,
     "--path-small": String(small),
-    "--path-hidden": inset(hidden),
-    "--path-shown": inset(hidden - travel),
     "--path-turn": String(turn),
     "--path-length": `${insideFolder(length)}px`,
     "--path-inside": isUp ? `0px ${-inside}px` : `${inside}px 0px`,

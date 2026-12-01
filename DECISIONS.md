@@ -12,6 +12,8 @@
 
 - The wide-layout media query is repeated here, in `links.astro` and in `src/layouts/site.astro`, because CSS can't share a media query. Change all three together.
 - The narrow scene is 20rem wide, 1.25rem more than the folder on each side, so the LinkedIn and GitHub tabs fit next to the folder with large text too. At 320px with normal text the folder isn't scaled.
+- During the motion the bookmarks are a copy on top of the cover, so the copy is cut at the folder's edge and `.tails` draws the hidden ends under the cover. Without this the folder's edge jumps by 5px on phones when a page opens and closes. There the tails reach 2px past the edge, under the copy, so rounding can't open a gap. A longer reach covers the bookmarks' labels for a frame in Safari's engine.
+- The folder fades in under a page-coloured veil (`.scene::after`), not with its own `opacity`. An element with an `opacity` animation limits what `backdrop-filter` blurs inside it. The folder's edge was crisp while it faded in and then turned soft in Safari's engine, and stayed crisp for good in desktop Chrome. Source: [backdrop root](https://drafts.fxtf.org/filter-effects-2/#BackdropRoot).
 - The white paper and the bookmark tail start their animations when `data-page` changes, not when `data-change` is set. `data-change` is set a frame earlier, so they would run ahead of the sheet.
 
 ## `src/components/folder/links.astro`
@@ -30,7 +32,19 @@
 
 ## `src/page-transition/path.ts`
 
-- The clip's far sides have a large negative inset (`OUTSET`). Chrome limits insets that add up to more than the box before it animates them, which moved the sheet's cut edge by up to 11px on phones.
+- The sheet, the bookmarks and the links ride with the folder: each gets the same `--path-ride` on the folder's own duration and curve. The sheet's cut edge is a fixed clip that rides along, and the sheet's slide subtracts the ride. Another layer that moves with the folder belongs in `RIDERS`, with a `--path-` rule in `page-transition.css`.
+- The bookmarks' and links' places are pinned instead of left to the browser. WebKit moves the folder on the graphics side, but updates a captured element's place and animates `clip-path` on the main thread. On the owner's iPhone the bookmarks trailed the folder and the sheet slid over its front. The Mac's Safari engine (macOS 26.5.1) shows the same bug, up to 94px.
+- Rejected: animating the folder's `inset`. It kept everything together too, but took about 70% more processor time in Safari's engine and paused whenever the page was busy.
+- Rejected: animating the folder's `translate` through a registered custom property. WebKit stopped drawing the parts of the folder that end up off screen.
+- A pin is the place the browser itself gave the layer, read when the transition is ready, just before the first frame. It includes whole-pixel rounding, the zoom and a phone's address bar. Places worked out from `getBoundingClientRect` miss them, and were half a pixel off. Source: [snapshot containing block](https://drafts.csswg.org/css-view-transitions-1/#the-snapshot-containing-block).
+
+## `src/page-transition/preload.ts`
+
+- All pages are downloaded when the site opens and kept in memory. Without this, every tap on a phone waits for a download before the folder moves: about 200ms when the server takes 150ms. Astro's own prefetching doesn't help, even with `defaultStrategy: "load"`: the same wait was measured in Chrome and in Safari's engine, with the `max-age=0` that Vercel sends for pages.
+- A page that isn't ready yet, or failed, goes through Astro's own loader, which also handles the errors. A stalled download must not block its page.
+- Astro's loader waits for a new page's stylesheets, and this one doesn't. It relies on every page having the same stylesheet.
+- Preloading is off in `pnpm dev`. There, the preloaded page would bring back the styles from before an edit.
+- A visitor who keeps the site open sees a new version of a preloaded page only after a reload.
 
 ## `src/page-transition/swap.ts`
 
