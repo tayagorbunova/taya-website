@@ -404,6 +404,8 @@ What changed underneath: pressing darkens the tab. On phones with a page open, t
 
 On the real site (2026-12-01): the owner said to add it. The links are part of the folder (`src/components/folder/links.astro`), the footer is gone, and the exploration is removed. Without the footer, the folder is centred in the whole window, 22px lower than before.
 
+Reaction (2026-12-01): the owner doesn't like LinkedIn and GitHub staying out while a page is open. Now they tuck back in with only their icons showing, and the page bookmarks still stay out. First both slid out when the pointer was on either one. Reaction (2026-12-02): they should open one by one, like the page bookmarks. Now each slides out only under the pointer or with keyboard focus.
+
 ### Swivel exploration (`/lab/swivel`, 2026-11-02)
 
 From the red vellum photo. A separate exploration, not a replacement for Sleeve. The owner chose **a fan of cards**: About, Resume and Projects are three cards on one brass screw, with a sheet of coloured vellum on top carrying "Taya Gorbunova." and "Senior Frontend Engineer". On hover (tap on a phone) the stack swivels open around the screw. Each card has real placeholder text from `resume.ts` and its postage stamp from Sleeve.
