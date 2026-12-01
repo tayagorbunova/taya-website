@@ -164,8 +164,8 @@ import { PROFILES } from "@/data/profiles";
       translate: calc(var(--open) * 100% + (1 - var(--open)) * var(--link-peek)) 0;
     }
 
-    :global(html[data-page]) .link {
-      translate: calc(100% + 0.75rem) 0;
+    :global(html[data-page]) .link:focus-visible {
+      --open: 1;
     }
 
     .link::before {
@@ -196,15 +196,15 @@ import { PROFILES } from "@/data/profiles";
       text-underline-offset: 0.2em;
     }
 
-    :global(html[data-page]) .name {
-      opacity: 1;
-    }
-
     .link:focus-visible .name {
       text-decoration: underline;
     }
 
     @media (hover: hover) {
+      :global(html[data-page]) .link:hover {
+        --open: 1;
+      }
+
       .link:hover .name {
         text-decoration: underline;
       }
@@ -240,7 +240,7 @@ import { PROFILES } from "@/data/profiles";
         transition: opacity 160ms ease-out;
       }
 
-      :global(html:not([data-page])) .link {
+      .link {
         transition: translate var(--folder-speed) var(--folder-ease-spring);
       }
 
