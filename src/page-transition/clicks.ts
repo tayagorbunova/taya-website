@@ -1,13 +1,9 @@
 import { navigate } from "astro:transitions/client";
 import { PAGES } from "@/data/pages";
 import { FOLDER, isPullUp, PAGE, pageOf, root } from "./elements";
+import { HOME, trim } from "./paths";
 
-const HOME = "/";
 const FIRST_PAGE = `/${PAGES[0].id}`;
-
-function trim(path: string) {
-  return path.replace(/\/$/, "");
-}
 
 let destination = trim(location.pathname);
 let heldOutside = false;

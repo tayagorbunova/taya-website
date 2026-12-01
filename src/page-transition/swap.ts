@@ -2,6 +2,7 @@ import { swapFunctions } from "astro:transitions/client";
 import { PAGES } from "@/data/pages";
 import { BOOKMARK, find, PAGE, pageOf, root, SCENE } from "./elements";
 import { pathOf, pinsOf } from "./path";
+import { preloadedPage, preloadPages } from "./preload";
 
 const RIDERS = ["bookmarks", "links"];
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
@@ -122,11 +123,21 @@ function move(change: Change, oldRect: DOMRect | undefined, transition: ViewTran
   });
 }
 
+if (import.meta.env.PROD) {
+  preloadPages();
+}
+
 document.addEventListener("astro:before-preparation", (event) => {
   const load = event.loader;
 
   event.loader = async () => {
-    await load();
+    const page = preloadedPage(event.to.pathname);
+
+    if (page === undefined) {
+      await load();
+    } else {
+      event.newDocument = page;
+    }
 
     if (!event.signal.aborted && !event.defaultPrevented) {
       prepare(event.newDocument);
