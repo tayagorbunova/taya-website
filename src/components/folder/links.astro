@@ -233,7 +233,8 @@ const LINKS = [
       }
     }
 
-    :global(html:is([data-change="opening"], [data-change="closing"])) .tails {
+    :global(html:is([data-change="opening"][data-page], [data-change="closing"]:not([data-page])))
+      .tails {
       display: grid;
     }
 

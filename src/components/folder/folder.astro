@@ -234,6 +234,13 @@ const { current } = Astro.props;
       inset: 1.5rem -6rem auto 0;
       height: 9.5rem;
     }
+
+    :global(html[data-page]) .folder::after {
+      content: "";
+      position: absolute;
+      inset: auto -6rem 0.25rem 100%;
+      height: 4.75rem;
+    }
   }
 
   .shadow {
