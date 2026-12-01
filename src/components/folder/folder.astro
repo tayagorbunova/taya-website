@@ -104,6 +104,9 @@ const { current } = Astro.props;
   }
 
   .scene {
+    --folder-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --folder-in-time: 700ms;
+
     position: relative;
     width: var(--scene-width);
     height: var(--scene-height);
@@ -151,7 +154,6 @@ const { current } = Astro.props;
     --folder-text-label: 0.825rem;
     --folder-flap-width: 6.25rem;
     --folder-speed: 520ms;
-    --folder-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --folder-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
     --cv-top: 2.75rem;
@@ -188,7 +190,17 @@ const { current } = Astro.props;
       --cover-time: var(--folder-speed);
       --cover-curve: var(--folder-ease-out);
 
-      animation: folder-in 700ms var(--folder-ease-out) both;
+      animation: folder-in var(--folder-in-time) var(--folder-ease-out) both;
+    }
+
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: -4rem;
+      background-color: var(--color-background);
+      opacity: 0;
+      pointer-events: none;
+      animation: veil-out var(--folder-in-time) var(--folder-ease-out) both;
     }
 
     :global(html[data-page]) .folder {
@@ -207,8 +219,13 @@ const { current } = Astro.props;
 
   @keyframes folder-in {
     from {
-      opacity: 0;
       translate: 0 1.125rem;
+    }
+  }
+
+  @keyframes veil-out {
+    from {
+      opacity: 1;
     }
   }
 

@@ -258,6 +258,7 @@ On the real site (2026-11-30): the owner asked for the real version. `/about`, `
 - **Inside the folder:** on the site the owner noticed that the sheet seemed to go behind the folder, because the strip next to the CV stayed yellow in front of it. Now a plain white paper inside the folder, under the CV, moves with the sheet and is cut at the folder's edge, so the sheet visibly passes under the frost. It shows only while the sheet passes. On phones the sheet now starts level with the CV, 44px lower than before. The owner confirmed closing looks right.
 - **Phones' top edge:** the folder's top edge jumped when a page opened and closed (the owner, 2026-12-01). The bookmarks' ends now stay behind the cover during the motion, as on desktop.
 - **Safari:** on the owner's iPhone the bookmarks and the sheet also came apart from the folder while it moved (seen in the recording, 2026-12-01). The owner compared a main-thread fix with a graphics-side one and chose **graphics-side**: the sheet, bookmarks and links ride with the folder on one shared move. The look and timings are the same, and it still uses view transitions. Not yet confirmed on the iPhone.
+- **Frost:** the folder's edge was crisp while it faded in and then turned soft (the owner, 2026-12-01). Desktop Chrome showed it crisp all the time. The owner chose **Soft** in every browser, not Crisp; the fade stays.
 - **Text:** the pages have only their titles for now (the owner's request).
 
 ### LinkedIn and GitHub as bookmarks (`/lab/links`, 2026-12-01)
