@@ -12,6 +12,7 @@
 
 - The wide-layout media query is repeated here, in `links.astro` and in `src/layouts/site.astro`, because CSS can't share a media query. Change all three together.
 - The narrow scene is 20rem wide, 1.25rem more than the folder on each side, so the LinkedIn and GitHub tabs fit next to the folder with large text too. At 320px with normal text the folder isn't scaled.
+- During the motion the bookmarks are a copy on top of the cover, so the copy is cut at the folder's edge and `.tails` draws the hidden ends under the cover. Without this the folder's edge jumps by 5px when a page opens and closes. On phones the tails reach 2px past the edge, under the copy, so rounding can't open a gap.
 - The white paper and the bookmark tail start their animations when `data-page` changes, not when `data-change` is set. `data-change` is set a frame earlier, so they would run ahead of the sheet.
 
 ## `src/components/folder/links.astro`
@@ -30,11 +31,11 @@
 
 ## `src/page-transition/path.ts`
 
-- The sheet, the bookmarks and the links ride with the folder: each gets the same `--path-ride` on the folder's own duration and curve. The sheet's cut edge is a fixed clip that rides along, and the sheet's slide subtracts the ride. Another layer that moves with the folder needs a pinned place too (`whenAside`).
+- The sheet, the bookmarks and the links ride with the folder: each gets the same `--path-ride` on the folder's own duration and curve. The sheet's cut edge is a fixed clip that rides along, and the sheet's slide subtracts the ride. Another layer that moves with the folder belongs in `RIDERS`, with a `--path-` rule in `page-transition.css`.
 - The bookmarks' and links' places are pinned instead of left to the browser. WebKit moves the folder on the graphics side, but updates a captured element's place and animates `clip-path` on the main thread. On the owner's iPhone the bookmarks trailed the folder and the sheet slid over its front. The Mac's Safari engine (macOS 26.5.1) shows the same bug, up to 94px.
 - Rejected: animating the folder's `inset`. It kept everything together too, but took about 70% more processor time in Safari's engine and paused whenever the page was busy.
 - Rejected: animating the folder's `translate` through a registered custom property. WebKit stopped drawing the parts of the folder that end up off screen.
-- The pinned places start from `--path-origin`, read from where the browser puts the sheet. View transition layers are placed from the snapshot containing block, which can include a phone's address bar. Viewport positions don't. Source: [snapshot containing block](https://drafts.csswg.org/css-view-transitions-1/#the-snapshot-containing-block).
+- A pin is the place the browser itself gave the layer, read when the transition is ready, just before the first frame. It includes whole-pixel rounding, the zoom and a phone's address bar. Places worked out from `getBoundingClientRect` miss them, and were half a pixel off. Source: [snapshot containing block](https://drafts.csswg.org/css-view-transitions-1/#the-snapshot-containing-block).
 
 ## `src/page-transition/swap.ts`
 

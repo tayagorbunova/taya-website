@@ -1,8 +1,9 @@
 import { swapFunctions } from "astro:transitions/client";
 import { PAGES } from "@/data/pages";
 import { BOOKMARK, find, PAGE, pageOf, root, SCENE } from "./elements";
-import { originOf, pathOf } from "./path";
+import { pathOf, pinsOf } from "./path";
 
+const RIDERS = ["bookmarks", "links"];
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
 
 type Change = "opening" | "closing" | "forward" | "back";
@@ -89,8 +90,8 @@ function swapPage(newDocument: Document) {
   find("main").append(...newDocument.querySelectorAll(PAGE));
 }
 
-function setPath(change: "opening" | "closing", page: DOMRect) {
-  for (const [name, value] of Object.entries(pathOf(change, page))) {
+function setPath(path: Record<string, string>) {
+  for (const [name, value] of Object.entries(path)) {
     root.style.setProperty(name, value);
   }
 }
@@ -104,13 +105,11 @@ function move(change: Change, oldRect: DOMRect | undefined, transition: ViewTran
   latest = transition;
 
   if (change === "opening" || change === "closing") {
-    const page = oldRect ?? find(PAGE).getBoundingClientRect();
-
-    setPath(change, page);
+    setPath(pathOf(change, oldRect ?? find(PAGE).getBoundingClientRect()));
 
     transition.ready.then(
       () => {
-        root.style.setProperty("--path-origin", originOf(page));
+        setPath(pinsOf(RIDERS));
       },
       () => undefined,
     );

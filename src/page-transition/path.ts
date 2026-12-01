@@ -1,4 +1,4 @@
-import { BOOKMARKS, CV, find, FOLDER, isPullUp, LINKS, root, SCENE } from "./elements";
+import { CV, find, FOLDER, isPullUp, root, SCENE } from "./elements";
 
 const SHADOW_ROOM = "-48px";
 const STEPS = 50;
@@ -36,11 +36,14 @@ function followFolder() {
   return { start, end, whenMoved, rewind: () => at(0) };
 }
 
-export function originOf(page: DOMRect) {
-  const { transform } = getComputedStyle(root, "::view-transition-group(page)");
-  const place = new DOMMatrix(transform);
+export function pinsOf(layers: string[]) {
+  return Object.fromEntries(
+    layers.map((layer) => {
+      const { transform } = getComputedStyle(root, `::view-transition-group(${layer})`);
 
-  return `${place.e - page.x}px, ${place.f - page.y}px`;
+      return [`--path-${layer}`, `translate(var(--path-ahead)) ${transform}`];
+    }),
+  );
 }
 
 export function pathOf(change: "opening" | "closing", page: DOMRect) {
@@ -81,20 +84,10 @@ export function pathOf(change: "opening" | "closing", page: DOMRect) {
 
   folder.rewind();
 
-  function whenAside(selector: string) {
-    const element = find(selector);
-    const place = element.getBoundingClientRect();
-    const x = place.x + aside.x - folder.start.x;
-    const y = place.y + aside.y - folder.start.y;
-
-    return `translate(${x}px, ${y}px) scale(${place.width / element.offsetWidth})`;
-  }
-
   return {
     "--path-ride": `${ride.x}px ${ride.y}px`,
     "--path-cut": `inset(${cut})`,
-    "--path-bookmarks": whenAside(BOOKMARKS),
-    "--path-links": whenAside(LINKS),
+    "--path-ahead": change === "opening" ? `${-ride.x}px, ${-ride.y}px` : "0px, 0px",
     "--path-slide": `${slide.x}px ${slide.y}px`,
     "--path-nudge": isUp ? `${across}px, 0px` : `0px, ${down}px`,
     "--path-small": String(small),

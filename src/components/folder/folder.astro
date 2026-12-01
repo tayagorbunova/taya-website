@@ -556,7 +556,7 @@ const { current } = Astro.props;
   .bookmarks {
     position: absolute;
     inset: -4.5rem -1rem auto;
-    height: calc(4.5rem + 0.3125rem);
+    height: calc(4.5rem + var(--bookmarks-tuck));
     overflow: clip;
     list-style: none;
     pointer-events: none;
@@ -657,7 +657,25 @@ const { current } = Astro.props;
   }
 
   .tails {
+    position: absolute;
+    inset: -0.125rem -1rem auto;
     display: none;
+    height: calc(0.125rem + var(--bookmarks-tuck));
+    overflow: clip;
+  }
+
+  :global(html:is([data-change="opening"], [data-change="closing"])) .tails {
+    display: block;
+  }
+
+  .tail {
+    position: absolute;
+    z-index: var(--layer, 1);
+    inset-block: -0.75rem;
+    inset-inline-start: calc(1.75rem + var(--n) * 5.4375rem);
+    width: 5.125rem;
+    background-color: var(--fill);
+    filter: drop-shadow(-1.5px 2px 2px oklch(0% 0 0 / 16%));
   }
 
   .links {
@@ -715,8 +733,10 @@ const { current } = Astro.props;
       }
     }
 
-    :global(html:is([data-change="opening"], [data-change="closing"])) .tails {
-      display: block;
+    .tails {
+      inset: 0;
+      height: auto;
+      overflow: visible;
     }
 
     .links {
@@ -730,13 +750,10 @@ const { current } = Astro.props;
     }
 
     .tail {
-      position: absolute;
-      z-index: var(--layer, 1);
-      inset-block-start: calc(2.5rem + var(--n) * 2.5rem);
-      inset-inline-end: 0;
+      inset: calc(2.5rem + var(--n) * 2.5rem) 0 auto auto;
       width: 6rem;
       height: 2.125rem;
-      background-color: var(--fill);
+      filter: none;
     }
   }
 

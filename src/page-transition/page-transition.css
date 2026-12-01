@@ -29,16 +29,15 @@
 ::view-transition-group(bookmarks),
 ::view-transition-group(links) {
   z-index: 2;
-  transform-origin: 0 0;
   clip-path: var(--bookmarks-clip);
 }
 
 ::view-transition-group(bookmarks) {
-  transform: translate(var(--path-origin, 0px)) var(--path-bookmarks);
+  transform: var(--path-bookmarks, revert);
 }
 
 ::view-transition-group(links) {
-  transform: translate(var(--path-origin, 0px)) var(--path-links);
+  transform: var(--path-links, revert);
 }
 
 :root:is([data-change="opening"], [data-change="closing"])::view-transition-group(page) {

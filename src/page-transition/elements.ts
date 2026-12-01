@@ -1,9 +1,7 @@
 export const FOLDER = ".folder";
 export const SCENE = ".scene";
 export const CV = ".folder .sheet";
-export const BOOKMARKS = ".bookmarks";
 export const BOOKMARK = ".bookmark";
-export const LINKS = ".links .tabs";
 export const PAGE = ".page";
 
 export const root = document.documentElement;
