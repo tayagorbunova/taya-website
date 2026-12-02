@@ -221,6 +221,11 @@ import { PROFILES } from "@/data/profiles";
     }
 
     :global(html:is([data-change="opening"][data-page], [data-change="closing"]:not([data-page])))
+      .tabs {
+      clip-path: var(--folder-edge-cut);
+    }
+
+    :global(html:is([data-change="opening"][data-page], [data-change="closing"]:not([data-page])))
       .tails {
       display: grid;
     }

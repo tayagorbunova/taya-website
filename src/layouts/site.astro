@@ -144,7 +144,8 @@ const preview = new URL(PREVIEW.path, Astro.site);
       --page-growth: cubic-bezier(0.25, 0.1, 0.25, 1);
       --opening-time: 400ms;
       --closing-time: 300ms;
-      --bookmarks-clip: inset(-2.5rem -10rem -2.5rem 100%);
+      --bookmarks-clip: none;
+      --folder-edge-cut: inset(-2.5rem -10rem -2.5rem 100%);
     }
 
     @supports (width: round(down, 1px, 1px)) {
