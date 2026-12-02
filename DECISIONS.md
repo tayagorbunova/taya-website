@@ -15,7 +15,7 @@
 
 ## `src/components/folder/folder.astro`
 
-- The wide-layout media query is repeated here, in `links.astro` and in `src/layouts/site.astro`, because CSS can't share a media query. Change all three together.
+- The wide-layout media query is repeated here, in `links.astro`, `src/layouts/site.astro`, `src/components/page-sheet.astro` and `src/components/resume/nameplate.astro`, because CSS can't share a media query. Change all five together.
 - The narrow scene is 20rem wide, 1.25rem more than the folder on each side, so the LinkedIn and GitHub tabs fit next to the folder with large text too. At 320px with normal text the folder isn't scaled.
 - During the motion the bookmarks are a copy on top of the cover, so the copy is cut at the folder's edge and `.tails` draws the hidden ends under the cover. Without this the folder's edge jumps by 5px on phones when a page opens and closes. There the tails reach 2px past the edge, under the copy, so rounding can't open a gap. A longer reach covers the bookmarks' labels for a frame in Safari's engine.
 - The folder fades in under a page-coloured veil (`.scene::after`), not with its own `opacity`. An element with an `opacity` animation limits what `backdrop-filter` blurs inside it. The folder's edge was crisp while it faded in and then turned soft in Safari's engine, and stayed crisp for good in desktop Chrome. Source: [backdrop root](https://drafts.fxtf.org/filter-effects-2/#BackdropRoot).
@@ -77,6 +77,8 @@
 ## `src/components/page-sheet.astro`
 
 - The scroll fades have a duration of `1s`, which a scroll timeline ignores. Without one, the production build writes `animation-duration: 0s`, and both fades stay on.
+- On phones the sheet's corner is cut with a `mask`, which also cuts its `box-shadow`, so the shadow comes from `.shadow`, a layer behind the sheet cut to the same shape. A shadow `filter` on `.page`, the element the view transition captures, made the sheet vanish halfway through closing (seen at 10 times slower in the lab, 2026-12-02).
+- Print uses the phone layout, because an A4 page is narrower than the wide layout's breakpoint. The print rules switch off the fold, the mask and the shadow layer.
 
 ## `src/page-transition/path.ts`
 
@@ -132,3 +134,7 @@
 
 - In print, grids with gaps become blocks with margins. Chrome dropped a grid's gap after an item that broke across pages.
 - The space between inline elements is written as `{" "}` or inside the text, because the build removes whitespace between tags.
+
+## `src/components/resume/nameplate.astro`
+
+- The contact icons by the name show only in the phone layout, where the sheet's fold takes the top bar's corner. Print hides them and keeps the 1.625rem name, because print uses the phone layout too.

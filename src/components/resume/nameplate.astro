@@ -10,6 +10,9 @@ const { name, role, location, availability } = Astro.props;
 
 <div class="nameplate">
   <p class="name">{name}</p>
+  <div class="contacts">
+    <slot name="contacts" />
+  </div>
   <p class="role">{role}</p>
   <p class="location">
     <BurjAlArab />
@@ -22,21 +25,37 @@ const { name, role, location, availability } = Astro.props;
 
 <style>
   .nameplate {
-    --name-size: 1.625rem;
+    --name-size: 1.375rem;
     --name-gap: 0.375rem;
+    --contacts-gap: 0.75rem;
     --location-gap: 0.5rem;
     --location-space: 0.6875rem 0.2125rem;
 
-    display: grid;
-    gap: var(--name-gap);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--name-gap) var(--contacts-gap);
+    align-items: center;
   }
 
   .name {
+    flex: 1 1 auto;
+    min-width: 0;
     color: var(--color-text);
     font-size: var(--name-size);
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.01em;
+  }
+
+  .contacts {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+  }
+
+  .role,
+  .location,
+  .availability {
+    flex-basis: 100%;
   }
 
   .role,
@@ -60,6 +79,7 @@ const { name, role, location, availability } = Astro.props;
       --name-gap: 0.425rem;
       --location-space: -0.25rem -0.11rem;
 
+      display: grid;
       grid-template:
         "name location" auto
         "role availability" auto / minmax(0, 1fr) fit-content(65%);
@@ -88,11 +108,28 @@ const { name, role, location, availability } = Astro.props;
     }
   }
 
+  @media (width > 64.5em),
+    (width >= 55em) and (orientation: landscape),
+    (width >= 55em) and (height < 53.125em) {
+    .nameplate {
+      --name-size: 1.625rem;
+    }
+
+    .contacts {
+      display: none;
+    }
+  }
+
   @media print {
     .nameplate {
+      --name-size: 1.625rem;
       --nameplate-padding: 0.3125rem;
 
       padding-block-start: var(--nameplate-padding);
+    }
+
+    .contacts {
+      display: none;
     }
   }
 </style>

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import Prose from "@/components/prose.astro";
+import ContactIcons from "./contact-icons.astro";
 import EntryHeading from "./entry-heading.astro";
 import Expertise from "./expertise.astro";
 import Job from "./job.astro";
@@ -22,7 +23,9 @@ const { resume } = Astro.props;
       role={resume.role}
       location={resume.location}
       availability={resume.availability}
-    />
+    >
+      <ContactIcons slot="contacts" email={resume.email} spacing="tight" />
+    </Nameplate>
     <div class="contacts">
       <WrittenContacts email={resume.email} />
     </div>

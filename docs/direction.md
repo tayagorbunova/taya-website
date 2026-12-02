@@ -453,6 +453,48 @@ Full version in the lab (2026-12-02): `/lab/about-links` has Rest, Hover, Keyboa
 
 On the real page (2026-12-02): the owner approved it, so Hairline is now About's link style, and `/lab/about-links` is removed.
 
+### Closing a page on phones (`/lab/close`, 2026-12-02)
+
+The owner's request: on phones the only way to close an open page is to tap the strip of folder at the bottom, which isn't obvious. A close button is needed. More phone changes will follow.
+
+Prototype: the lab shows the real site in a frame, with the close control added to it, so it opens, switches and closes with the real motion. It appears only in the phone layout (Pull up). Three versions:
+
+- **Corner:** a round cross in the sheet's top right, level with the title (like the close button on Apple Maps and App Store cards). It stays put while the text scrolls. On Resume the contact icons move left to make room. Controls: circle size, cross size, circle style (tint, outline, none) and place (title row, the very corner, or on the edge: a white circle sitting on the sheet's corner, half over the paper).
+- **Handle:** a short grey bar at the top centre of the sheet, like the grabber on iOS sheets, or a down chevron. It says "put the page back down". Tap only for now; dragging down isn't built. Controls: shape, width, thickness and distance from the top.
+- **Tab:** a third tab next to About and Resume on the folder's edge, with a cross or "Close", in the bookmarks' shape. It's where the thumb already is. Controls: label, colour (paper, cream, ink), width and place (after Resume or far right).
+
+Reaction: try more versions based on Corner, closer to the corner itself. Added "on the edge" to Corner's places, and two new versions:
+
+- **Dog-ear:** the sheet's top-right corner is folded down like a page corner, with a small cross on the fold. Tapping the fold closes the page. Reaction: the owner likes it and asked for it subtler: a lighter grey (4% ink, was 7%), a softer shadow on the fold (8%, was 18%, and tighter) and a bigger cross (12px, was 10px). The back stays grey and the cross stays, so those choices are gone. Reaction: the cross closer to the flap's edges, so a "Cross inset" control (centre to the flap's left and bottom edges) replaced the flap's middle (16px). The owner's tuned values are now the defaults: **48px fold, 4% grey, 14% shadow, 14px cross, 14px inset**. Controls: fold size, grey, shadow, cross size and cross inset.
+- **Notch:** a quarter circle is cut out of the sheet's corner, echoing the folder's half-circle thumb cut, and the cross sits in it on the background. Controls: notch radius, cross size and weight, and an optional thin rim.
+
+The owner's idea: on phones, Resume's contact icons (email, LinkedIn, GitHub, download) move from the top bar onto the name's line, aligned to the right edge, so the top right is left to the close control. At 26px the name wrapped onto two lines at 320px wide. The owner asked for tighter icon spacing and a smaller name: now **22px** (from 26px) with **11px** between the icons (from 14px; the owner's tuned value), so the name stays on one line at 320px with about 7px to spare. Every version has "Resume name size" and "Resume icon gap" controls.
+
+**Dog-ear is the winner** (2026-12-02), with the icons on the name's line on Resume. Corner, Notch, Handle and Tab are removed from the lab.
+
+Full version in the lab (2026-12-02): `/lab/close` has every state: About, Resume, Hover, Pressed, Keyboard focus, Scrolled, Very large text and Stress (320px, 150% text, a long name). New since the prototype:
+
+- **Sizes in rem**, so the fold, cross and Resume name grow with the reader's text size.
+- **Hover** (mouse only) darkens the fold by 3% and **pressed** by 6%, with half the shadow, as if the fold is pushed flat.
+- **Keyboard focus** turns the fold dark with a white cross (16.8:1 against the page). The fold is the first stop in the sheet, after the bookmarks, and its name is "Back to the folder", like the desktop's keyboard-only link, which it replaces on phones.
+- **Windows high contrast:** the fold becomes a solid triangle in the text colour with the cross cut out, and focus shows as a ring.
+- **Resume icons:** when the name doesn't fit beside them (very large text, a long name), the icons move to their own line, right-aligned, instead of the name breaking mid-word.
+- **Tap areas:** the fold takes taps over its whole 48px corner. The Resume icons take taps over 28 × 44px, above the 24px minimum.
+- **Scrolling:** text that scrolls under the fold is hidden by it, like a real folded page.
+- Desktop is unchanged: no fold, and the icons stay in the top bar.
+
+- **Motion:** opening, closing and switching were checked at 10× slower. The fold rides with the sheet in all three. With Enter on the fold, the page closes and focus returns to its bookmark with the cover open.
+
+To build in: the sheet's shadow must follow the cut corner, so it moves from the sheet to a layer behind it, cut to the same shape. A shadow `filter` on `.page` itself, the element the view transition captures, made the sheet vanish halfway through closing.
+
+Not checked: Windows high contrast and Reduce motion can't be switched on from the page, and a real phone. Only a word longer than the line (the stress name at 150% text) still breaks mid-word.
+
+On the real site (2026-12-02): the owner asked for the real version. The exploration is removed from the lab.
+
+- **Fold:** the sheet's "Back to the folder" link is the fold on phones and stays a keyboard-only link on the wide layout, so both layouts have one close link in the same place in the tab order.
+- **Resume icons:** on phones they are part of the name's line; the copy in the top bar shows only on the wide layout.
+- **Desktop and print** are unchanged: the printed Resume is identical, pixel for pixel, on its first page.
+
 ### LinkedIn and GitHub as bookmarks (`/lab/links`, 2026-12-01)
 
 The owner asked to try removing LinkedIn and GitHub from the footer and adding them as bookmarks that look secondary to the page bookmarks (smaller, maybe), with icons on phones to save space. The lab shows the real site in a frame without its footer and adds the links to the real folder, so the motion and phone layout are real. No references.

@@ -9,34 +9,76 @@ type Props = {
 const { page } = Astro.props;
 ---
 
-<article class="page-sheet">
-  <a class="back" href="/">
-    Back to the folder
-  </a>
-  <div class="text" role="region" aria-label={page.label} tabindex="0">
-    <div class="content">
-      <div class="bar">
-        <div class="bookmark">
-          <BookmarkTitle page={page} />
+<div class="sheet">
+  <div class="shadow" aria-hidden="true"></div>
+  <article class="page-sheet">
+    <a class="back" href="/" aria-label="Back to the folder">
+      <span class="back-label">Back to the folder</span>
+      <span class="fold" aria-hidden="true"></span>
+      <svg
+        class="cross"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentcolor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M5 5l14 14M19 5L5 19" vector-effect="non-scaling-stroke"></path>
+      </svg>
+    </a>
+    <div class="text" role="region" aria-label={page.label} tabindex="0">
+      <div class="content">
+        <div class="bar">
+          <div class="bookmark">
+            <BookmarkTitle page={page} />
+          </div>
+          <div class="corner">
+            <slot name="corner" />
+          </div>
         </div>
-        <slot name="corner" />
+        <slot />
       </div>
-      <slot />
     </div>
-  </div>
-</article>
+  </article>
+</div>
 
 <style>
+  .sheet {
+    --fold-size: 3rem;
+
+    position: relative;
+    height: 100%;
+  }
+
+  .shadow {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 0 0.5px oklch(0% 0 0 / 14%)) drop-shadow(0 1px 3px oklch(0% 0 0 / 8%))
+      drop-shadow(-6px 10px 30px oklch(0% 0 0 / 5%));
+  }
+
+  .shadow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-surface);
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--fold-size)) 0,
+      100% var(--fold-size),
+      100% 100%,
+      0 100%
+    );
+  }
+
   .page-sheet {
     position: relative;
     container-type: inline-size;
     height: 100%;
     overflow: hidden;
     background-color: var(--color-surface);
-    box-shadow:
-      0 0 0 1px oklch(0% 0 0 / 5%),
-      0 1px 3px oklch(0% 0 0 / 8%),
-      -6px 10px 30px oklch(0% 0 0 / 5%);
+    mask: linear-gradient(225deg, transparent calc(var(--fold-size) / sqrt(2)), black 0);
     font-family: var(--font-text);
   }
 
@@ -131,45 +173,170 @@ const { page } = Astro.props;
     margin-inline-start: calc(-1 * var(--edge));
   }
 
+  .corner {
+    display: none;
+  }
+
   .back {
-    --back-padding: 0 1rem;
-    --back-size: 0.9rem;
+    --fold-ink: 4%;
+    --fold-shadow: 14%;
+    --fold-back: color-mix(in oklch, var(--color-text) var(--fold-ink), var(--color-surface));
+    --cross-size: 0.875rem;
+    --cross-inset: 0.875rem;
 
     position: absolute;
     z-index: 1;
     inset-block-start: 0;
     inset-inline-end: 0;
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.5rem;
-    padding: var(--back-padding);
-    background-color: var(--color-surface);
-    font-size: var(--back-size);
-    font-weight: 500;
-    text-decoration: none;
+    width: var(--fold-size);
+    height: var(--fold-size);
+    color: var(--color-text);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: hover) {
+    .back:hover {
+      --fold-ink: 7%;
+    }
+  }
+
+  .back:active {
+    --fold-ink: 10%;
+    --fold-shadow: 7%;
   }
 
   .back:focus-visible {
-    outline: var(--focus-ring-width) solid var(--color-text);
+    --fold-back: var(--color-text);
+
+    outline: var(--focus-ring-width) solid transparent;
     outline-offset: calc(-1 * var(--focus-ring-width));
+    color: var(--color-surface);
   }
 
-  .back:not(:focus-visible) {
-    clip-path: inset(50%);
-    pointer-events: none;
+  .back-label {
+    display: none;
+  }
+
+  .fold {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(-0.5px 1px 1.5px oklch(0% 0 0 / var(--fold-shadow)));
+  }
+
+  .fold::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-end-start-radius: 0.25rem;
+    background-color: var(--fold-back);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+  }
+
+  .cross {
+    position: absolute;
+    inset-block-end: calc(var(--cross-inset) - var(--cross-size) / 2);
+    inset-inline-start: calc(var(--cross-inset) - var(--cross-size) / 2);
+    width: var(--cross-size);
+    height: var(--cross-size);
+    overflow: visible;
+  }
+
+  @media (width > 64.5em),
+    (width >= 55em) and (orientation: landscape),
+    (width >= 55em) and (height < 53.125em) {
+    .shadow {
+      display: none;
+    }
+
+    .page-sheet {
+      box-shadow:
+        0 0 0 1px oklch(0% 0 0 / 5%),
+        0 1px 3px oklch(0% 0 0 / 8%),
+        -6px 10px 30px oklch(0% 0 0 / 5%);
+      mask: none;
+    }
+
+    .corner {
+      display: contents;
+    }
+
+    .back {
+      --back-padding: 0 1rem;
+      --back-size: 0.9rem;
+
+      display: inline-flex;
+      align-items: center;
+      width: auto;
+      height: auto;
+      min-height: 1.5rem;
+      padding: var(--back-padding);
+      background-color: var(--color-surface);
+      font-size: var(--back-size);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .back:focus-visible {
+      outline-color: var(--color-text);
+      color: var(--color-text);
+    }
+
+    .back:not(:focus-visible) {
+      clip-path: inset(50%);
+      pointer-events: none;
+    }
+
+    .back-label {
+      display: inline;
+    }
+
+    .fold,
+    .cross {
+      display: none;
+    }
   }
 
   @media (forced-colors: active) {
     .page-sheet {
       border: 1px solid;
     }
+
+    .fold::before,
+    .cross {
+      forced-color-adjust: none;
+    }
+
+    .fold::before {
+      background-color: Canvas;
+    }
+
+    .cross {
+      color: CanvasText;
+    }
+
+    .back:focus-visible .fold::before {
+      background-color: CanvasText;
+    }
+
+    .back:focus-visible .cross {
+      color: Canvas;
+    }
   }
 
   @media print {
+    .sheet,
     .page-sheet {
       height: auto;
+    }
+
+    .shadow {
+      display: none;
+    }
+
+    .page-sheet {
       overflow: visible;
       box-shadow: none;
+      mask: none;
     }
 
     .text {
