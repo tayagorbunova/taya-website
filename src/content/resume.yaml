@@ -63,7 +63,7 @@ jobs:
       - name: "SKB Kontur"
         site: "https://kontur.ru/"
     role: "Junior Frontend Engineer"
-    about: "Yekaterinburg, Russia"
+    about: "St. Petersburg and Yekaterinburg, Russia"
     dates: "Oct 2017 – Sep 2018"
     technologies: ["AngularJS", "React", "TypeScript", "Leaflet"]
     highlights:
