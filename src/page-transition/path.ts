@@ -1,6 +1,7 @@
 import { CV, find, FOLDER, isPullUp, root, SCENE } from "./elements";
 
-const SHADOW_ROOM = "-48px";
+const SHADOW_ROOM = 48;
+const OFF_SCREEN = "100vw";
 const STEPS = 50;
 
 function followFolder() {
@@ -34,6 +35,20 @@ function followFolder() {
   }
 
   return { start, end, whenMoved, rewind: () => at(0) };
+}
+
+function notchAround(folder: DOMRect, page: DOMRect) {
+  const outside = `-${OFF_SCREEN}`;
+  const far = `calc(100% + ${OFF_SCREEN})`;
+  const left = `${folder.left - page.left}px`;
+  const right = `${folder.right - page.left}px`;
+  const top = `${folder.top - page.top}px`;
+
+  return `polygon(${outside} ${outside}, ${far} ${outside}, ${far} ${far}, ${right} ${far}, ${right} ${top}, ${left} ${top}, ${left} ${far}, ${outside} ${far})`;
+}
+
+export function stackPathOf(page: DOMRect) {
+  return { "--path-cut": notchAround(find(FOLDER).getBoundingClientRect(), page) };
 }
 
 export function pinsOf(layers: string[]) {
@@ -73,8 +88,8 @@ export function pathOf(change: "opening" | "closing", page: DOMRect) {
   const turn = change === "opening" ? folder.whenMoved(out) : folder.whenMoved(1 - out) - 1 / STEPS;
 
   const cut = isUp
-    ? `${SHADOW_ROOM} ${SHADOW_ROOM} ${page.bottom - aside.y}px`
-    : `${SHADOW_ROOM} ${SHADOW_ROOM} ${SHADOW_ROOM} ${aside.right - page.x}px`;
+    ? notchAround(aside, page)
+    : `inset(${-SHADOW_ROOM}px ${-SHADOW_ROOM}px ${-SHADOW_ROOM}px ${aside.right - page.x}px)`;
 
   function insideFolder(distance: number) {
     return (distance * small * find(FOLDER).offsetWidth) / now.width;
@@ -86,7 +101,7 @@ export function pathOf(change: "opening" | "closing", page: DOMRect) {
 
   return {
     "--path-ride": `${ride.x}px ${ride.y}px`,
-    "--path-cut": `inset(${cut})`,
+    "--path-cut": cut,
     "--path-ahead": change === "opening" ? `${-ride.x}px, ${-ride.y}px` : "0px, 0px",
     "--path-slide": `${slide.x}px ${slide.y}px`,
     "--path-nudge": isUp ? `${across}px, 0px` : `0px, ${down}px`,

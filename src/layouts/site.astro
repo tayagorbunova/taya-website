@@ -55,11 +55,13 @@ const current = PAGES.find(({ id }) => id === page);
     --folder-width: 17.5rem;
     --folder-zoom: 1;
     --folder-tab: 2.25rem;
-    --folder-peek: 2rem;
-    --page-margin: 0.75rem;
+    --folder-peek: 1.5rem;
+    --page-margin: 0.875rem;
+    --page-tuck: 0.75rem;
+    --page-covered: calc((var(--folder-tab) + var(--page-tuck)) * var(--folder-zoom));
     --page-width: min(100vw - 2 * var(--page-margin), 40rem);
     --page-height: calc(
-      100dvh - 2 * var(--page-margin) - var(--folder-peek) - var(--folder-tab) * var(--folder-zoom)
+      100dvh - var(--page-margin) - var(--folder-peek) + var(--page-tuck) * var(--folder-zoom)
     );
     --page-away: calc(50vw + 50% + 48px);
     --page-growth: cubic-bezier(0.35, 0.05, 0.4, 1);
@@ -109,6 +111,7 @@ const current = PAGES.find(({ id }) => id === page);
       --bookmarks-width: 5.125rem;
       --page-margin: 1.5rem;
       --page-height: calc(100dvh - 2 * var(--page-margin));
+      --page-covered: 0px;
       --page-fit: min(
         56vw,
         var(--page-height) / 1.06,
@@ -138,6 +141,10 @@ const current = PAGES.find(({ id }) => id === page);
   }
 
   @media print {
+    html {
+      --page-covered: 0px;
+    }
+
     html,
     body {
       height: auto;
