@@ -1,7 +1,7 @@
 import { swapFunctions } from "astro:transitions/client";
 import { PAGES } from "@/data/pages";
-import { BOOKMARK, find, PAGE, pageOf, root, SCENE } from "./elements";
-import { pathOf, pinsOf } from "./path";
+import { BOOKMARK, find, isPullUp, PAGE, pageOf, root, SCENE } from "./elements";
+import { pathOf, pinsOf, stackPathOf } from "./path";
 import { preloadedPage, preloadPages } from "./preload";
 import { SETTLED } from "./settled";
 
@@ -98,12 +98,18 @@ function setPath(path: Record<string, string>) {
   }
 }
 
-function clear() {
-  markChange(null);
+function clearPath() {
   root.removeAttribute("style");
 }
 
+function clear() {
+  markChange(null);
+  clearPath();
+}
+
 function move(change: Change, oldRect: DOMRect | undefined, transition: ViewTransition) {
+  clearPath();
+
   if (change === "opening" || change === "closing") {
     setPath(pathOf(change, oldRect ?? find(PAGE).getBoundingClientRect()));
 
@@ -113,6 +119,8 @@ function move(change: Change, oldRect: DOMRect | undefined, transition: ViewTran
       },
       () => undefined,
     );
+  } else if (isPullUp()) {
+    setPath(stackPathOf(find(PAGE).getBoundingClientRect()));
   }
 }
 

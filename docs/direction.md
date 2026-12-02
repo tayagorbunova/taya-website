@@ -560,6 +560,31 @@ The owner arranged **Tidy** larger, filling the note, and pasted its Copy line; 
 
 On the real site (2026-12-02): the owner said to put it on. The sticky note on the home page now carries the three Tidy drawings at the owner's sizes and positions, in the blue ink, instead of the stand-in font and "Hi there! Pick a stamp to look around. T." They're sized in `rem`, so they grow with the reader's text size like the rest of the folder. The exploration is removed, including the lab's drag-to-place control, which nothing else used.
 
+### Sheet's bottom edge on phones (`/lab/sheet-edge`, 2026-12-02)
+
+On phones the owner finds the bottom of an open page awkward, as if cropped: the sheet ends, then a gap, then the tabs, then a strip of blurred frost with half the thumb cut. Three widths are stacked (sheet, folder, tabs) and nothing overlaps. The owner's idea: move the sheet further down so the tabs cover it.
+
+The lab shows the real site in a phone-sized frame (390×844, or the full window on a phone) and restyles only the bottom edge. The sheet lies behind the folder, so the tabs sit in front of it, and the text stops and fades at the tabs' top edge. Three versions were tried:
+
+1. **Tucked:** the owner's idea. The sheet runs down behind the tabs and the folder's strip.
+2. **Tab bar:** the folder sinks out of sight and only the tabs show, flush with the bottom of the screen, like an app's tab bar.
+3. **Pulled:** the folder grows to nearly the screen's width, and the sheet is as wide as the CV inside it, as if pulled out of the folder, with white paper continuing under the frost.
+
+The owner wanted the sheet even lower than the tabs' bottom edge, so Tucked's sheet can also slide behind the folder's strip, with its edges showing on both sides of the folder.
+
+**Decision (2026-12-02): Tucked**, with the owner's values: folder peek 24px (was 32px), sheet 48px behind the tabs (so 12px behind the strip), side margin 14px (was 12px). Tab bar and Pulled are removed from the lab.
+
+Switching pages: the owner noticed the slide between pages broke. While the pages slide, the sheets are drawn above the live folder, so they covered the tabs and the strip and then dropped behind them at the end. In the lab the tabs now ride above the sheets during the slide, as they already do when a page opens or closes.
+
+Opening: the owner saw the bottom of the sheet jump lower and under the folder at the end of opening. Two causes, both fixed in the lab:
+
+- While moving, the sheet was cut in a straight line at the folder's top edge, across its whole width. At rest it lies behind the folder, so on both sides of the folder its edge shows 12px lower, and those strips dropped at the end. Now, during every move (opening, closing, switching), only the folder's own shape is cut out of the sheet, so the sides are already where they rest.
+- The page change replaced the page's `<head>` and dropped the lab's styles for a moment, so the opening was planned for the default folder peek (32px) instead of 24px. The lab's styles now stay through every page change.
+
+The owner confirmed the opening looks fine now (2026-12-02).
+
+On the real site (2026-12-02): the owner said to build it. On phones and upright iPads (the Pull up layout) the folder now lies over the sheet: folder peek 24px (was 32px), side and top margins 14px (were 12px), and the sheet runs 12px under the folder's top edge (19px on iPads, at 1.6×). The page's text stops and fades at the tabs' top edge; the strip under the tabs is plain paper. Only the folder takes taps, so the sheet beside the tabs stays readable and tappable. While a page opens, closes or switches, the tabs stay in front and only the folder's own shape is cut out of the moving sheet, so nothing jumps at the end. On the first load of a page, the folder's fade-in now starts at the folder's top edge, so it no longer washes over the sheet, and the tabs fade in on their own with the same timing. Only the two 12px strips of sheet beside the folder fade in with it, because the folder's shadow lies over them. Desktop and iPads held sideways are unchanged. The exploration is removed from the lab.
+
 ### Swivel exploration (`/lab/swivel`, 2026-11-02)
 
 From the red vellum photo. A separate exploration, not a replacement for Sleeve. The owner chose **a fan of cards**: About, Resume and Projects are three cards on one brass screw, with a sheet of coloured vellum on top carrying "Taya Gorbunova." and "Senior Frontend Engineer". On hover (tap on a phone) the stack swivels open around the screw. Each card has real placeholder text from `resume.ts` and its postage stamp from Sleeve.

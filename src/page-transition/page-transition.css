@@ -40,8 +40,8 @@
   transform: var(--path-links, revert);
 }
 
-:root:is([data-change="opening"], [data-change="closing"])::view-transition-group(page) {
-  clip-path: var(--path-cut);
+:root[data-change]::view-transition-group(page) {
+  clip-path: var(--path-cut, none);
 }
 
 ::view-transition-old(bookmarks),

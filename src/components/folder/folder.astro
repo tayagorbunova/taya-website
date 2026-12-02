@@ -96,12 +96,15 @@ const { current } = Astro.props;
     --scene-height: 29.25rem;
     --folder-start: 1.25rem;
     --folder-top: 4rem;
+    --veil-top: var(--folder-top);
 
+    z-index: 1;
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     width: 100%;
     height: 100%;
+    pointer-events: none;
   }
 
   .scene {
@@ -131,6 +134,9 @@ const { current } = Astro.props;
       --scene-height: 33.75rem;
       --folder-start: 7.5rem;
       --folder-top: 5rem;
+      --veil-top: -4rem;
+
+      z-index: auto;
     }
 
     :global(html[data-page]) .scene {
@@ -166,6 +172,7 @@ const { current } = Astro.props;
     width: var(--folder-width);
     height: 23.75rem;
     perspective: 87.5rem;
+    pointer-events: auto;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -194,11 +201,15 @@ const { current } = Astro.props;
     .scene::after {
       content: "";
       position: absolute;
-      inset: -4rem;
+      inset: var(--veil-top) -4rem -4rem;
       background-color: var(--color-background);
       opacity: 0;
       pointer-events: none;
       animation: veil-out var(--folder-in-time) var(--folder-ease-out) both;
+    }
+
+    .bookmarks {
+      animation: tabs-in var(--folder-in-time) var(--folder-ease-out) both;
     }
 
     :global(html[data-page]) .folder {
@@ -224,6 +235,12 @@ const { current } = Astro.props;
   @keyframes veil-out {
     from {
       opacity: 1;
+    }
+  }
+
+  @keyframes tabs-in {
+    from {
+      opacity: 0;
     }
   }
 
@@ -593,7 +610,7 @@ const { current } = Astro.props;
     pointer-events: none;
   }
 
-  :global(html:is([data-change="opening"], [data-change="closing"])) .bookmarks {
+  :global(html[data-change]) .bookmarks {
     view-transition-name: bookmarks;
   }
 
@@ -685,7 +702,7 @@ const { current } = Astro.props;
     overflow: clip;
   }
 
-  :global(html:is([data-change="opening"], [data-change="closing"])) .tails {
+  :global(html[data-change]) .tails {
     display: block;
   }
 
@@ -718,6 +735,7 @@ const { current } = Astro.props;
       inset: 0;
       height: auto;
       overflow: visible;
+      animation: none;
     }
 
     .bookmark {
@@ -758,6 +776,14 @@ const { current } = Astro.props;
       inset: 0;
       height: auto;
       overflow: visible;
+    }
+
+    :global(html:is([data-change="forward"], [data-change="back"])) .bookmarks {
+      view-transition-name: none;
+    }
+
+    :global(html:is([data-change="forward"], [data-change="back"])) .tails {
+      display: none;
     }
 
     .links {
