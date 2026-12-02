@@ -29,6 +29,11 @@ export default [
   },
 
   {
+    files: ["src/pages/404.astro"],
+    rules: { "check-file/filename-naming-convention": "off" },
+  },
+
+  {
     ...reactHooks.configs.flat.recommended,
     files: ["src/lab/**/*.{ts,tsx}"],
   },

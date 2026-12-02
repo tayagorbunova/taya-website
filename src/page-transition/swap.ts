@@ -1,5 +1,5 @@
 import { swapFunctions } from "astro:transitions/client";
-import { PAGES } from "@/data/pages";
+import { isBookmarked, SHEETS, type PageId } from "@/data/pages";
 import { BOOKMARK, find, isPullUp, PAGE, pageOf, root, SCENE } from "./elements";
 import { pathOf, pinsOf, stackPathOf } from "./path";
 import { preloadedPage, preloadPages } from "./preload";
@@ -13,7 +13,7 @@ type Change = "opening" | "closing" | "forward" | "back";
 let latest: ViewTransition | null = null;
 
 function placeInStack(page: string) {
-  return PAGES.findIndex(({ id }) => id === page);
+  return SHEETS.findIndex(({ id }) => id === page);
 }
 
 function changeBetween(from: string | undefined, to: string | undefined): Change | null {
@@ -63,8 +63,12 @@ function prepare(newDocument: Document) {
   }
 }
 
-function bookmarkOf(page: string) {
+function bookmarkOf(page: PageId) {
   return find(`${BOOKMARK}[href="/${page}"]`);
+}
+
+function returnFocusFrom(page: string) {
+  return isBookmarked(page) ? bookmarkOf(page) : find(BOOKMARK);
 }
 
 function swapRoot(newDocument: Document) {
@@ -84,7 +88,7 @@ function swapPage(newDocument: Document) {
     bookmark.removeAttribute("aria-current");
   }
 
-  if (page !== undefined) {
+  if (isBookmarked(page)) {
     bookmarkOf(page).setAttribute("aria-current", "page");
   }
 
@@ -191,7 +195,7 @@ document.addEventListener("astro:before-swap", (event) => {
     const toFocus = pageOf(root) ?? from;
 
     if (isReading && toFocus !== undefined) {
-      bookmarkOf(toFocus).focus();
+      returnFocusFrom(toFocus).focus();
     }
   };
 });

@@ -18,6 +18,8 @@
   --color-text-about: var(--crimson-700);
   --color-surface-resume: var(--crimson-700);
   --color-text-resume: var(--cream-100);
+  --color-surface-not-found: var(--olive-400);
+  --color-text-not-found: var(--crimson-700);
   --text-body: 1rem;
   --text-small: 0.9rem;
   --text-label: 0.875rem;

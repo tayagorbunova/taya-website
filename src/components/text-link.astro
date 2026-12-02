@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a"> & {
+  decoration?: "underline" | "none";
+};
+
+const { decoration = "underline", ...attributes } = Astro.props;
+---
+
+<a {...attributes} class:list={{ plain: decoration === "none" }}>
+  <slot />
+</a>
+
+<style>
+  a {
+    --underline-color: color-mix(in oklch, currentcolor 50%, transparent);
+    --underline-thickness: 1px;
+    --underline-gap: 0.225em;
+
+    text-decoration-color: var(--underline-color);
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-gap);
+  }
+
+  .plain {
+    text-decoration: none;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      --underline-color: currentcolor;
+
+      color: var(--color-text-accent);
+    }
+  }
+
+  a:is(:focus-visible, :active) {
+    --underline-color: currentcolor;
+
+    color: var(--color-text-accent);
+  }
+
+  a:focus-visible {
+    outline: var(--focus-ring-width) solid currentcolor;
+    outline-offset: var(--focus-ring-offset);
+  }
+</style>

@@ -139,3 +139,15 @@
 ## `src/components/resume/nameplate.astro`
 
 - The contact icons by the name show only in the phone layout, where the sheet's fold takes the top bar's corner. Print hides them and keeps the 1.625rem name, because print uses the phone layout too.
+
+## `public/link-preview.png`
+
+- The link preview for every page, 1200 × 630, the size LinkedIn, Telegram and Slack show without cropping. It's a PNG because LinkedIn and Telegram don't show SVG previews. It was captured from the lab's Band exploration (2026-12-02), which showed the home page's paper band alone over the cover's frost, zoomed 370% on the olive background, with the favicon before the name. Chrome captured it headless at device scale 1: `--headless=new --window-size=1200,630 --force-device-scale-factor=1 --virtual-time-budget=8000 --screenshot`. Source: [Open Graph protocol](https://ogp.me/).
+
+## `eslint.config.js`
+
+- The kebab-case file-name rule is off for `src/pages/404.astro`, because Astro builds the not-found page only from that name. A disable comment can't help: the rule reports at line 1, before the frontmatter where a comment could go. Source: [Astro custom 404 page](https://docs.astro.build/en/basics/astro-pages/#custom-404-error-page).
+
+## `src/page-transition/swap.ts`
+
+- Leaving a sheet while reading it puts focus on that sheet's bookmark. The 404 sheet has no bookmark, so leaving it puts focus on the folder's first bookmark, the folder's first stop in the tab order.
