@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Globe from "@/components/globe/globe.astro";
+import Prose from "@/components/prose.astro";
+import { LINKEDIN } from "@/data/profiles";
+
+type Props = {
+  about: CollectionEntry<"about">["data"];
+  email: CollectionEntry<"resume">["data"]["email"];
+};
+
+const { about, email } = Astro.props;
+---
+
+<div class="about">
+  <div class="summary">
+    {about.summary.map((paragraph) => (
+      <p>
+        <Prose text={paragraph} />
+      </p>
+    ))}
+    <p>
+      To learn more about my experience, take a look at <a href="/resume">my resume</a>. Feel free
+      to reach out on{" "}
+      <a href={LINKEDIN.href} target="_blank">
+        LinkedIn
+      </a>{" "}
+      or by <a href={`mailto:${email}`}>email</a>.
+    </p>
+  </div>
+  <div class="map">
+    <Globe title={about.globeTitle} towns={about.towns} route={about.route} />
+  </div>
+</div>
+
+<style>
+  .about {
+    --about-gap: 1.5rem;
+
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto minmax(0, 6fr) / minmax(0, 1fr);
+  }
+
+  .summary {
+    --summary-gap: 0.5em;
+
+    display: grid;
+    gap: var(--summary-gap);
+    max-width: var(--width-text);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  a {
+    --underline-color: color-mix(in oklch, currentcolor 50%, transparent);
+    --underline-thickness: 1px;
+    --underline-gap: 0.225em;
+
+    text-decoration-color: var(--underline-color);
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-gap);
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      --underline-color: currentcolor;
+
+      color: var(--color-text-accent);
+    }
+  }
+
+  a:is(:focus-visible, :active) {
+    --underline-color: currentcolor;
+
+    color: var(--color-text-accent);
+  }
+
+  a:focus-visible {
+    outline: var(--focus-ring-width) solid currentcolor;
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .map {
+    display: grid;
+    grid-row: 3;
+    justify-items: center;
+    padding-block-start: var(--about-gap);
+  }
+</style>

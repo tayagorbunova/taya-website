@@ -6,6 +6,7 @@
   --crimson-700: oklch(41.54% 0.15 18);
   --rose-200: oklch(83.88% 0.0781 16.88);
   --cream-100: oklch(95.73% 0.047 103.33);
+  --olive-400: oklch(76.79% 0.1399 101.76);
   --blue-200: oklch(85.29% 0.0402 245.95);
   --color-background: var(--neutral-50);
   --color-surface: var(--white);
@@ -13,12 +14,10 @@
   --color-text-muted: var(--neutral-600);
   --color-text-accent: var(--crimson-700);
   --color-surface-accent: color-mix(in oklch, var(--rose-200) 25%, var(--white));
-  --color-surface-about: var(--crimson-700);
-  --color-text-about: var(--cream-100);
-  --color-surface-resume: var(--rose-200);
-  --color-text-resume: var(--crimson-700);
-  --color-surface-projects: var(--blue-200);
-  --color-text-projects: var(--crimson-700);
+  --color-surface-about: var(--blue-200);
+  --color-text-about: var(--crimson-700);
+  --color-surface-resume: var(--crimson-700);
+  --color-text-resume: var(--cream-100);
   --text-body: 1rem;
   --text-small: 0.9rem;
   --text-label: 0.875rem;

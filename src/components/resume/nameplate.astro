@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import Prose from "@/components/prose.astro";
 import BurjAlArab from "./burj-al-arab.astro";
-import Prose from "./prose.astro";
 
 type Props = Pick<CollectionEntry<"resume">["data"], "name" | "role" | "location" | "availability">;
 

@@ -1,6 +1,6 @@
 # taya-website
 
-Taya Gorbunova's personal site, built with [Astro](https://astro.build). The home page is a frosted folder holding the CV, with bookmarks to About, Resume and Projects and smaller tabs to LinkedIn and GitHub; new looks are explored in the lab first.
+Taya Gorbunova's personal site, built with [Astro](https://astro.build). The home page is a frosted folder holding the CV, with bookmarks to About and Resume and smaller tabs to LinkedIn and GitHub; new looks are explored in the lab first.
 
 Where the direction stands: [docs/direction.md](docs/direction.md).
 
@@ -39,7 +39,7 @@ The lab was copied from Scend's prototype lab. An exploration is a `definition.t
 - `src/components/`: the pieces pages are built from, such as the folder and the sheet.
 - `src/page-transition/`: opening, switching and closing a page with view transitions.
 - `src/data/pages.ts`: the list of pages, in bookmark order.
-- `src/content/resume.yaml`: the resume's text, checked against `src/content.config.ts`.
+- `src/content/`: the resume's text (`resume.yaml`) and About's summary, globe title, towns and route (`about.yaml`), checked against `src/content.config.ts`.
 - `public/taya-gorbunova-resume.pdf`: the PDF behind the Resume page's download icon. After changing the resume, open the page in Chrome, print it with Destination set to Save as PDF and Headers and footers off, and save it over this file.
 - `src/assets/fonts/`: self-hosted fonts, loaded through Astro's Fonts API (see `astro.config.ts`).
 - `src/styles/global.css`: the reset and the design tokens.

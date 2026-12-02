@@ -1,0 +1,377 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { gridFrom } from "./grid";
+import { landFrom, type Point } from "./land";
+import { poseAt } from "./pose";
+import { vectorOf, viewFrom } from "./sphere";
+import Title from "./title.astro";
+
+type Props = Pick<CollectionEntry<"about">["data"], "towns" | "route"> & { title: string };
+
+const RADIUS = 150;
+const SMALLEST_GAP = 2;
+
+const { title, towns, route } = Astro.props;
+const stops = route.map((stop) => ({ ...stop, town: towns.find(({ id }) => id === stop.town)! }));
+const first = stops[0]!.town;
+const pose = poseAt(first.place);
+const view = viewFrom(pose);
+
+function thinned(line: Point[]) {
+  return line.reduce<Point[]>((kept, point) => {
+    const last = kept.at(-1);
+    const gap = last ? Math.hypot(point[0] - last[0], point[1] - last[1]) : Infinity;
+
+    return gap * RADIUS >= SMALLEST_GAP ? [...kept, point] : kept;
+  }, []);
+}
+
+function pathOf(lines: Point[][], end: "" | "Z") {
+  return lines
+    .map(thinned)
+    .map((line) => line.map((point) => point.map((n) => (n * RADIUS).toFixed(1)).join(" ")))
+    .map((points) => `M${points.join("L")}${end}`)
+    .join("");
+}
+
+const dots = towns.map((town) => {
+  const { x, y, z } = view(vectorOf(town.place));
+
+  return { ...town, style: `--x: ${x}; --y: ${-y}`, isBehind: z < 0 };
+});
+
+function areaOf({ region, country }: (typeof towns)[number]) {
+  return region ? `${region}, ${country}` : country;
+}
+---
+
+<div class="globe" data-globe data-route={route.map(({ town }) => town).join(" ")}>
+  <div class="ball" role="group" aria-label="Globe">
+    <svg
+      class="still"
+      viewBox={`${-RADIUS} ${-RADIUS} ${2 * RADIUS} ${2 * RADIUS}`}
+      aria-hidden="true"
+    >
+      <path class="land" d={pathOf(landFrom(pose), "Z")} />
+      <path class="line" d={pathOf(gridFrom(pose), "")} />
+    </svg>
+    <canvas></canvas>
+    <Title text={title} radius={RADIUS} />
+    {dots.map((dot) => (
+      <button
+        type="button"
+        class="dot"
+        style={dot.style}
+        data-behind={dot.isBehind ? "" : undefined}
+        data-town={dot.id}
+        data-lon={dot.place[0]}
+        data-lat={dot.place[1]}
+        aria-label={`${dot.name}, ${areaOf(dot)}`}
+        aria-pressed={dot.id === first.id ? "true" : "false"}
+      />
+    ))}
+  </div>
+  <div class="side">
+    <button type="button" class="play" data-state="playing" aria-label="Pause the globe">
+      <svg viewBox="0 0 10 10" fill="currentcolor" aria-hidden="true">
+        <path class="pause-icon" d="M2 1h2v8H2zM6 1h2v8H6z" />
+        <path class="play-icon" d="M2.5 1 9 5 2.5 9z" />
+      </svg>
+    </button>
+    <ul class="stops" role="list">
+      {stops.map((stop, index) => (
+        <li class="stop" data-selected={index === 0 ? "" : undefined}>
+          <p class="area">{areaOf(stop.town)}</p>
+          <p class="name">{stop.town.name}</p>
+          <p class="note">{stop.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .globe {
+    --globe-land: var(--olive-400);
+    --globe-sea: var(--blue-200);
+    --globe-line: oklch(100% 0 0 / 15%);
+    --globe-dot: var(--crimson-700);
+    --globe-size: min(18.75rem, 100cqi - 4.5rem);
+    --globe-gap: 0.75rem;
+    --title-room: 1.25rem;
+    --town-width: 11.875rem;
+    --town-name: 1.875rem;
+    --town-area: 0.8125rem;
+    --town-note: 0.9375rem;
+    --note-gap: 0.375rem;
+    --town-space: 1rem;
+
+    display: grid;
+    grid-template-columns: minmax(0, auto);
+    justify-items: center;
+    gap: var(--globe-gap);
+    max-width: 100%;
+    padding-block-start: var(--title-room);
+  }
+
+  .ball {
+    position: relative;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    width: var(--globe-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--globe-sea);
+  }
+
+  .still,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .land {
+    fill: var(--globe-land);
+    fill-rule: evenodd;
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--globe-line);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  @media screen {
+    .globe[data-state="running"] .still {
+      visibility: hidden;
+    }
+  }
+
+  canvas {
+    border-radius: 50%;
+  }
+
+  .ball:active {
+    cursor: grabbing;
+  }
+
+  .dot {
+    position: absolute;
+    inset-block-start: calc(50% + var(--y) * 50%);
+    inset-inline-start: calc(50% + var(--x) * 50%);
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    background: none;
+    translate: -50% -50%;
+    cursor: pointer;
+  }
+
+  .dot::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 0.25rem);
+    border-radius: 50%;
+    background-color: var(--globe-dot);
+    opacity: 0.45;
+    scale: 0.625;
+  }
+
+  .dot[data-behind] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dot[aria-pressed="true"] {
+    z-index: 1;
+  }
+
+  .dot[aria-pressed="true"]::before {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .dot:focus-visible {
+    border-radius: 50%;
+    outline: var(--focus-ring-width) solid var(--color-text);
+  }
+
+  .side {
+    --play-gap: 0.5rem;
+
+    position: relative;
+    display: grid;
+    gap: var(--play-gap);
+    width: var(--town-width);
+    max-width: 100%;
+  }
+
+  .play {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--color-text);
+    translate: -0.625rem 0;
+    cursor: pointer;
+  }
+
+  .play::after {
+    content: "";
+    position: absolute;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .play svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  @media (hover: hover) {
+    .play:hover {
+      color: var(--color-text-accent);
+    }
+  }
+
+  .play:focus-visible {
+    outline: var(--focus-ring-width) solid currentcolor;
+  }
+
+  .play[data-state="playing"] .play-icon,
+  .play[data-state="paused"] .pause-icon {
+    display: none;
+  }
+
+  .stops {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+  }
+
+  .stop {
+    grid-area: 1 / 1;
+    opacity: 0;
+    text-wrap: balance;
+    user-select: none;
+  }
+
+  .stop[data-selected] {
+    z-index: 1;
+    opacity: 1;
+    user-select: auto;
+  }
+
+  .area {
+    color: var(--color-text-accent);
+    font-size: var(--town-area);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .name {
+    font-size: var(--town-name);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .note {
+    margin-block-start: var(--note-gap);
+    font-size: var(--town-note);
+    line-height: 1.4;
+  }
+
+  @container (width >= 36.75rem) {
+    .globe {
+      --globe-gap: 1.5rem;
+
+      grid-template-columns: auto auto;
+      align-items: center;
+    }
+
+    .play {
+      position: absolute;
+      inset-block-end: calc(100% + var(--play-gap));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dot::before {
+      transition:
+        opacity 240ms ease-out,
+        scale 240ms ease-out;
+    }
+
+    .stop[data-selected] {
+      transition: opacity 240ms ease-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .play {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ball {
+      border: 1px solid;
+    }
+
+    .dot::before {
+      background-color: CanvasText;
+      opacity: 1;
+      forced-color-adjust: none;
+    }
+
+    .dot[aria-pressed="true"]::before {
+      background-color: Highlight;
+    }
+  }
+
+  @media (scripting: none), print {
+    .play,
+    .dot {
+      display: none;
+    }
+
+    .globe {
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+    }
+
+    .side {
+      width: 100%;
+    }
+
+    .stops {
+      grid-template-columns: repeat(auto-fill, minmax(min(var(--town-width), 100%), 1fr));
+      gap: var(--town-space);
+    }
+
+    .stop {
+      grid-area: auto;
+      opacity: 1;
+      break-inside: avoid;
+    }
+  }
+
+  @media print {
+    .ball {
+      print-color-adjust: exact;
+    }
+
+    canvas {
+      visibility: hidden;
+    }
+  }
+</style>

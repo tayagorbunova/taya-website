@@ -3,6 +3,7 @@ import { PAGES } from "@/data/pages";
 import { BOOKMARK, find, PAGE, pageOf, root, SCENE } from "./elements";
 import { pathOf, pinsOf } from "./path";
 import { preloadedPage, preloadPages } from "./preload";
+import { SETTLED } from "./settled";
 
 const RIDERS = ["bookmarks", "links"];
 const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)");
@@ -103,8 +104,6 @@ function clear() {
 }
 
 function move(change: Change, oldRect: DOMRect | undefined, transition: ViewTransition) {
-  latest = transition;
-
   if (change === "opening" || change === "closing") {
     setPath(pathOf(change, oldRect ?? find(PAGE).getBoundingClientRect()));
 
@@ -115,10 +114,15 @@ function move(change: Change, oldRect: DOMRect | undefined, transition: ViewTran
       () => undefined,
     );
   }
+}
+
+function settleAfter(transition: ViewTransition) {
+  latest = transition;
 
   void transition.finished.finally(() => {
     if (latest === transition) {
       clear();
+      document.dispatchEvent(new Event(SETTLED));
     }
   });
 }
@@ -148,6 +152,8 @@ document.addEventListener("astro:before-preparation", (event) => {
 document.addEventListener("astro:before-swap", (event) => {
   const { newDocument, viewTransition } = event;
   const change = changeTo(newDocument);
+
+  settleAfter(viewTransition);
 
   event.swap = () => {
     const from = pageOf(root);

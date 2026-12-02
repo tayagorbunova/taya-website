@@ -370,6 +370,89 @@ WB-Tech's city (2026-12-02): the owner worked there in St. Petersburg, so the fi
 
 Reactions: a whimsical tone and the "translation to code" angle are out; the owner called the angle basic AI stuff. They want a short biography, an interactive map of where they lived, and a section on who they are as a colleague. The map's details and stops are in `docs/ideas.md`. Open: the wording of the last section, and whether to include Instagram and the cats.
 
+Two bookmarks (2026-12-02): the first version has no Projects page, so its bookmark is removed, and About takes its blue. Resume takes the crimson and cream About had, on the folder and at the top of its page; the icons and tags inside the page keep their crimson and pale rose.
+
+First prototypes (`/lab/about`, 2026-12-02): the real About page in a frame, with a short biography, a full-width detailed map and "How I work" (placeholder text). **Dots** (dotted land), **Cutout** (olive land, blue sea, location pins) and **Route** (outline with a line joining the stops).
+
+Reaction: the owner didn't like any of these maps. The map should be **much smaller and schematic**. All three were removed.
+
+Schematic maps (2026-12-02): each pin opens a small pop-up with years, role and workplace; on phones it sits under the map.
+
+1. **Island:** Eurasia as one simple rounded shape, with small crimson dots. From Natural Earth's 50m land (public domain), heavily simplified, without borders; Batumi and Tbilisi are moved slightly apart. Controls: map width, shape, rounding, filled or outline, colour, pin size.
+2. **Metro:** no land, only the cities on straight and diagonal lines in the order of the moves, coloured by role. Controls: map width, line width, stop size, colours, city names.
+3. **Tiles:** the land as a grid of small squares, with each city a crimson square. Controls: map width, columns, gap, rounding, colour.
+
+4. **Globe** (the owner asked to try an animated globe): small, simplified land drawn on a canvas, no library. The owner's idea for the motion: a loop that starts at Amursk, where they were born, and goes stop by stop to Dubai, then again. It pauses under the pointer and can be dragged; hovering a pin shows its pop-up, a click turns to it. With reduced motion it stays at Dubai.
+
+Amursk is a stop on all four.
+
+Reaction to the first Globe (2026-12-02): not quite. It should have the lines globes have (meridians and parallels), so it reads as a ball. The title "Where I've lived" goes, and the globe is centred on the sheet.
+
+Lit 3D globe (2026-12-02): "clearly 3D" was misread as real 3D, with shading, raised land and a leaning axis. Reaction: too much. The owner liked the flat, schematic globe and only wanted the lines as a hint of its shape. The 3D look was removed, and the flat globe now has thin white lines. The owner then asked for very pale lines (strength 20%, was 60%).
+
+Tilt (2026-12-02): the globe tipped towards each city, which showed the pole. Reaction: too tilted. It now keeps one tilt (20°) and only turns sideways, so the cities sit above the middle. The pop-up is always beside the globe.
+
+Globe defaults, kept for now (2026-12-02): size 300px, tilt 32°, white lines every 20° at 15% strength and 1px, turn time 0.6s, time at a stop 1.5s, olive land, blue sea, pin size 9px.
+
+**Decision (2026-12-02): the Globe is the one to keep.** Island, Metro and Tiles were removed from the lab.
+
+Pop-up (2026-12-02): the owner asked to remove everything but the town name for now, and to include the region (Far East, Siberia and so on) and the country. The years, roles and workplaces are gone; the timeline is in `docs/ideas.md`. Moscow, Tbilisi and Dubai have no region.
+
+Pins (2026-12-02): the owner doesn't like how the pins look, and wants the pop-up on the globe, right beside its pin: subtle but interesting. First round: **Callout** (a tiny dot and a thin line that draws out to the name), **Frost** (the dot opens into a frosted pill) and **Flag** (a pole with a flag in the bookmarks' style).
+
+Reaction: the owner likes that Flag looks like the bookmarks, but not a flag growing out on a pole. Flag was removed. Second round, the bookmark attached in other ways: **Tuck** (slides out from behind the dot), **Loose** (lies next to the dot, slightly tilted) and **Point** (its near end is cut to a point aimed at the dot). Callout and Frost stay for comparison. The globe's own controls are fixed at the kept defaults; the controls are now the pins' (dot size, gap, tilt, point length, bookmark colour, text size, region and country).
+
+Reaction: none of these. The dots should be small plain red dots without the white outline, with a simple bookmark close next to the dot. All five were removed; the one version now is **Bookmark**: a 5px crimson dot and a small crimson bookmark beside it that fades in. Controls: dot size, gap, bookmark colour, text size, region and country.
+
+Selected dot (2026-12-02): the owner asked to put the pop-up back on the right of the globe, with the globe and the pop-up centred together as one element, and to show which dot is selected. The pop-up's box keeps one size, as wide as the longest town, so the pair doesn't shift; on narrow sheets it goes under the globe. The next dot is selected as the globe starts to turn to it. Three versions: **Ring** (a thin ring closes in round the dot), **Ripple** (soft rings spread from it) and **Thread** (a fine line ties the dot to the pop-up). Controls: dot and selected dot size, ring, ripple or line values, how pale the other dots are, and the pop-up plain or like a bookmark.
+
+Reaction: try Ring, but its animation was too much. The ring no longer shrinks into place; it fades in and out over 200ms, and the dot changes size at once. The owner also asked for paler dots when not selected, so the overlap of Batumi and Tbilisi looks better: they are at 45%.
+
+Then (2026-12-02): no ring. The selected dot just goes from pale (45%) to full colour and gets bigger (5px to 8px, the owner's value, 240ms). Ring, Ripple and Thread were removed. Controls: dot and selected dot size, how pale the other dots are, grow time, pop-up plain or like a bookmark.
+
+Pause (2026-12-02): the owner asked for a control to stop the animation. A small pause and play button sits above the pop-up, black and crimson on hover (first in the corner beside the globe; the owner moved it). Pausing lets the current turn finish; play goes on to the next stop. A clicked dot sets where the loop goes on from. Hidden with reduced motion, where the globe doesn't loop.
+
+Pop-up (2026-12-02): the owner finds the plain box boring, and some towns will have a line of text; sample text for now (Amursk: Born and raised; Vladivostok: Translation student, French and English; Yekaterinburg, Batumi and Dubai: the role). First round: **Caption** (no box, a large town name), **Index card** (ruled, with the region on a tab) and **Note** (the folder's sticky note).
+
+Reaction: no sticky notes for sure; it should be something simple. Note was removed, and Index card lost its ruled lines. Now: **Caption**, **Edge** (text beside one thin crimson line) and **Tab** (the region on a bookmark tab, on a plain card). The globe's dots are fixed at the owner's values (5px and 8px, 45%, 240ms).
+
+Reaction: try Edge without its line. It became **Plain**: the town in bold, the region in grey and the text under it. Then the owner asked to combine it with Caption: **Label** has the crimson region in small capitals and the large town name from Caption, and the plain dark text without a line from Plain.
+
+**Decision (2026-12-02): Label is the pop-up to keep.** Caption, Plain and Tab were removed. The owner also removed the short biography and "How I work" from the page: About holds only the globe, centred on the sheet.
+
+Real page (2026-12-02): the owner approved building it (`docs/plans/2026-12-02-about-globe.md`). The globe is now a plain Astro component with a small script, and it starts once the sheet has opened. The owner tried the preview on their iPhone and approved it, so the `/lab/about` exploration is removed.
+
+Summary (2026-12-02): the owner asked to add their own summary above the globe, in three short paragraphs. It uses the Resume's text size, and the globe sits in the space below it, well above the middle (first in the middle; the owner asked twice to move it up a little, then a tiny bit down, then up a bit again with tighter gaps between paragraphs). The summary ends with a sentence that links to the Resume page, followed in the same paragraph by "Feel free to reach out on LinkedIn or by email", both linked. The owner wasn't sure about adding Instagram, so it's left out for now.
+
+Globe title (`/lab/globe-title`, 2026-12-02): the owner wants a small title for the globe, something like "I've moved quite a lot", but isn't sure where it wouldn't look awkward. The lab shows the real About page with the title in four places, with controls for the wording and the look:
+
+1. **Section:** small crimson capitals above the globe, in line with the text, like the Resume's section titles.
+2. **Arc:** curved along the top of the globe.
+3. **Lead-in:** a quiet line at the top of the town's column, so it leads into the towns.
+4. **Caption:** a quiet line centred under the globe.
+
+Reaction: work on Arc, and make it more subtle. Two quieter arcs replace it: **Whisper** (14px regular grey, closer to the globe; it was 18px, medium and dark) and **Fine capitals** (11px grey capitals, widely spaced). The other three stayed for comparison.
+
+Then (2026-12-02): the owner asked to try the arc at the bottom too. **Cradle** is Whisper and **Capitals hem** is Fine capitals, both curved along the bottom of the globe and read from left to right. Section, Lead-in and Caption were removed.
+
+**Decision (2026-12-02): Whisper**, with "I've moved around quite a bit", now on the real About page. The exploration is removed from the lab.
+
+Town text (2026-12-02): the owner wrote a line for each stop, and the second visit to Vladivostok has its own line. The lines are the owner's, with the English smoothed.
+
+Summary links (`/lab/about-links`, 2026-12-02): the full underlines on "my resume", "LinkedIn" and "email" feel noisy. The lab shows the real About page with three quieter looks:
+
+1. **Hairline:** keeps the underline, but thin and faint (25% of the text colour); it turns solid on hover. Controls: underline strength, thickness and gap.
+2. **Ink:** no underline; the links are crimson, and the underline only shows on hover. Controls: colour, weight, and whether hover underlines.
+3. **Marker:** no underline; a soft Dusty Rose band sits behind the lower third of each link and fills the whole word on hover. Controls: colour, band height and strength.
+
+Reaction: the owner tuned Hairline to 50% strength, 1px thick and a 0.225em gap, now its defaults.
+
+**Decision (2026-12-02): Hairline.** Ink and Marker are removed from the lab.
+
+Full version in the lab (2026-12-02): `/lab/about-links` has Rest, Hover, Keyboard focus, Pressed and Stress (a long wrapping link, one letter, emoji, Cyrillic, descenders, an address with no spaces and five links in a row, at 320px). Nothing broke at 320px, 200% zoom, larger text, in forced colours or in print.
+
+On the real page (2026-12-02): the owner approved it, so Hairline is now About's link style, and `/lab/about-links` is removed.
+
 ### LinkedIn and GitHub as bookmarks (`/lab/links`, 2026-12-01)
 
 The owner asked to try removing LinkedIn and GitHub from the footer and adding them as bookmarks that look secondary to the page bookmarks (smaller, maybe), with icons on phones to save space. The lab shows the real site in a frame without its footer and adds the links to the real folder, so the motion and phone layout are real. No references.
