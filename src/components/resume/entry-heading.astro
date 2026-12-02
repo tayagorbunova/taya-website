@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import TextLink from "@/components/text-link.astro";
 
 type Props = {
   entry: CollectionEntry<"resume">["data"]["education"][number];
@@ -15,9 +16,9 @@ const { entry } = Astro.props;
         <>
           {index > 0 && " and "}
           {place.site ? (
-            <a href={place.site} target="_blank">
+            <TextLink href={place.site} target="_blank" decoration="none">
               {place.name}
-            </a>
+            </TextLink>
           ) : (
             place.name
           )}
@@ -46,25 +47,6 @@ const { entry } = Astro.props;
 
   .places {
     font-weight: 600;
-  }
-
-  a {
-    text-decoration: none;
-  }
-
-  @media (hover: hover) {
-    a:hover {
-      color: var(--color-text-accent);
-    }
-  }
-
-  a:is(:focus-visible, :active) {
-    color: var(--color-text-accent);
-  }
-
-  a:focus-visible {
-    outline: var(--focus-ring-width) solid currentcolor;
-    outline-offset: var(--focus-ring-offset);
   }
 
   .separator {

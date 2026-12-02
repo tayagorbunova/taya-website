@@ -2,6 +2,8 @@ import { defineConfig, fontProviders } from "astro/config";
 import { lab } from "./src/lab/lab-integration";
 
 export default defineConfig({
+  site: "https://taya.works",
+  trailingSlash: "never",
   integrations: [lab()],
   fonts: [
     {

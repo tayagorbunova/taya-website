@@ -3,6 +3,18 @@ export const PAGES = [
   { id: "resume", label: "Resume" },
 ] as const;
 
+export const NOT_FOUND = { id: "not-found", label: "404" } as const;
+
+export const SHEETS = [...PAGES, NOT_FOUND] as const;
+
 export type Page = (typeof PAGES)[number];
 
 export type PageId = Page["id"];
+
+export type Sheet = (typeof SHEETS)[number];
+
+export type SheetId = Sheet["id"];
+
+export function isBookmarked(id: string | undefined): id is PageId {
+  return PAGES.some((page) => page.id === id);
+}

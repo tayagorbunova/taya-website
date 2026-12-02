@@ -3,26 +3,48 @@ import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import Folder from "@/components/folder/folder.astro";
 import PageSheet from "@/components/page-sheet.astro";
-import { PAGES, type PageId } from "@/data/pages";
+import { isBookmarked, NOT_FOUND, SHEETS, type SheetId } from "@/data/pages";
 import "@/styles/global.css";
 import "@/styles/print.css";
 import "@/page-transition/page-transition.css";
 
 type Props = {
-  page?: PageId;
-  description: string;
+  page?: SheetId;
 };
 
-const { page, description } = Astro.props;
-const current = PAGES.find(({ id }) => id === page);
+const NAME = "Taya Gorbunova";
+const DESCRIPTION = "My resume and a bit about me";
+const PREVIEW = {
+  path: "/link-preview.png",
+  width: 1200,
+  height: 630,
+  alt: "Taya Gorbunova, Product Engineer, on a paper band beside the t. logo",
+};
+
+const { page } = Astro.props;
+const current = SHEETS.find(({ id }) => id === page);
+const title = current ? `${current.label} | ${NAME}` : NAME;
+const canonical = page === NOT_FOUND.id ? undefined : new URL(Astro.url.pathname, Astro.site);
+const preview = new URL(PREVIEW.path, Astro.site);
 ---
 
 <html lang="en" data-page={page}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{current ? `${current.label} | Taya Gorbunova` : "Taya Gorbunova"}</title>
-    <meta name="description" content={description} />
+    <title>{title}</title>
+    <meta name="description" content={DESCRIPTION} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={DESCRIPTION} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:width" content={String(PREVIEW.width)} />
+    <meta property="og:image:height" content={String(PREVIEW.height)} />
+    <meta property="og:image:alt" content={PREVIEW.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -31,7 +53,7 @@ const current = PAGES.find(({ id }) => id === page);
   </head>
   <body>
     <main>
-      <Folder current={page} />
+      <Folder current={isBookmarked(page) ? page : undefined} />
       {current && (
         <div class="page">
           <PageSheet page={current}>

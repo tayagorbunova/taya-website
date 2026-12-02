@@ -585,6 +585,40 @@ The owner confirmed the opening looks fine now (2026-12-02).
 
 On the real site (2026-12-02): the owner said to build it. On phones and upright iPads (the Pull up layout) the folder now lies over the sheet: folder peek 24px (was 32px), side and top margins 14px (were 12px), and the sheet runs 12px under the folder's top edge (19px on iPads, at 1.6×). The page's text stops and fades at the tabs' top edge; the strip under the tabs is plain paper. Only the folder takes taps, so the sheet beside the tabs stays readable and tappable. While a page opens, closes or switches, the tabs stay in front and only the folder's own shape is cut out of the moving sheet, so nothing jumps at the end. On the first load of a page, the folder's fade-in now starts at the folder's top edge, so it no longer washes over the sheet, and the tabs fade in on their own with the same timing. Only the two 12px strips of sheet beside the folder fade in with it, because the folder's shadow lies over them. Desktop and iPads held sideways are unchanged. The exploration is removed from the lab.
 
+### Link preview (`/lab/link-preview`, 2026-12-02)
+
+For the launch: the card LinkedIn, Telegram and Slack show when the site is shared. The owner chose one image (1200 × 630) for every page, with each page's own title and description, and asked for description drafts. The lab shows the image large and inside mock LinkedIn, Telegram and Slack cards.
+
+- **Folder:** the closed folder from the home page, centred. Controls: size, tilt, background.
+- **Close-up:** zoomed into the cover, so the name band fills the image. Controls: zoom, focus height, tilt, background.
+- **Band:** the owner's idea. The folder's paper band on its own, without the frosted folder behind it, with the favicon on it. Controls: zoom, across, favicon size, gap and place (before the name, end of the band, on the corner), band shadow, background (now also Crimson and Blush). The owner asked for a bigger favicon with the two lines closer: before the name, the name's capital tops and the role's baseline now line up with the favicon's top and bottom edges (42px favicon, 14px gap). Then the owner asked for the cover's frost behind the band, with nothing under it: a Frost control (Full: the frost over the whole image; Cover: the cover's sheet with its edges; Off). Then the owner asked for the two lines even closer. The owner then chose three independent controls with no edge alignment: Favicon size (40px), Text size (120%) and Line gap (9px, between the name's baseline and the role's capital tops). The favicon is centred on the two lines, and the band widens to fit. The owner's tuned values are now Band's defaults: **zoom 370%, favicon 44px, text 105%, line gap 12px, favicon gap 12px, before the name, Full frost, no band shadow, Olive background**. Band shadow had too little range to see; it now goes up to 50%. The owner couldn't see the band's paper texture: it's there, but faint (10% and 20% noise, as on the site), and the zoom enlarges the grain into soft blotches. New controls: Paper texture (strength, 100% = the site) and Grain (Zoomed, or Fine to keep it the site's size).
+
+**Decision (2026-12-02): Band** is the link preview. Folder, Close-up, Open and Note are removed from the lab. The text: each page keeps its title ("Taya Gorbunova", "About | Taya Gorbunova", "Resume | Taya Gorbunova"), and the description is open again: "Product engineer" repeats the image, and where the owner lives doesn't matter. The owner wants one line for every page, generic. **Decision: "My resume and a bit about me"** on every page, with no full stop. On the real site (2026-12-02): `public/link-preview.png`, captured from the lab, and the share tags in `src/layouts/site.astro`. The exploration is removed from the lab.
+
+- **Open:** the wide layout with About or Resume open beside the folder. Controls: page, window width.
+- **Note:** the handwritten sticky note large, with the name on a paper band. Controls: note size, tilt, background.
+
+Every version has Text (four description drafts: Today, Hello, Story, Short) and Cards show (Home, About or Resume).
+
+### 404 page (`/lab/not-found`, 2026-12-02)
+
+For the launch: a wrong address gets a page in the site's style. The owner asked to explore both shapes: a sheet over the folder, and the closed folder with a note. Each has a Desktop or Phone frame.
+
+- **Sheet:** a sheet over the folder like About and Resume, with no bookmark marked current. Controls: text, tab (none, "404", "Not found"), full or short sheet, heading size.
+- **Slip:** the closed folder with a paper slip saying the page isn't here. Controls: text, place, tilt, width.
+- **Band:** the closed folder, with the band's "Product Engineer" line replaced. Controls: line, ink.
+
+Reaction (2026-12-02): the owner picked the sheet and asked for it to be more interesting: text in the centre, sticky notes or bookmarks. Slip and Band are removed. Four sheet versions, each with Frame, Text and Ways out (text links to About and Resume, bookmark-style tabs in their colours, or none):
+
+- **Plain:** the first Sheet, text at the top.
+- **Centred:** a large heading in the middle of the sheet, with About and Resume as bookmark tabs under it.
+- **Sticky note:** the owner's handwritten "Hey there! What are you doing here?" on a sticky note stuck to the sheet, with the line under it. Controls: note size, tilt, place.
+- **Bookmark:** the sheet's own tab looks missing: a dashed outline (or grey, or crimson) labelled "404", "Not found", "Missing" or blank. Controls: style, label, heading size, text place.
+
+Reaction (2026-12-02): the owner likes Bookmark with the tab in olive (the folder's envelope colour, crimson ink like the favicon), and wants to compare it with Sticky note. Plain and Centred are removed.
+
+**Decision (2026-12-02): Bookmark**, with the olive tab. Sticky note is removed from the lab. On the real site (2026-12-02): `src/pages/404.astro` is a sheet over the folder like About and Resume, with an olive "404" tab in crimson ink, "Nothing here" and "This page doesn't exist. Try About or Resume." No bookmark is marked current, and it has no canonical link. The exploration is removed from the lab.
+
 ### Swivel exploration (`/lab/swivel`, 2026-11-02)
 
 From the red vellum photo. A separate exploration, not a replacement for Sleeve. The owner chose **a fan of cards**: About, Resume and Projects are three cards on one brass screw, with a sheet of coloured vellum on top carrying "Taya Gorbunova." and "Senior Frontend Engineer". On hover (tap on a phone) the stack swivels open around the screw. Each card has real placeholder text from `resume.ts` and its postage stamp from Sleeve.

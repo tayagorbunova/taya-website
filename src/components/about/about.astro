@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import Globe from "@/components/globe/globe.astro";
 import Prose from "@/components/prose.astro";
+import TextLink from "@/components/text-link.astro";
 import { LINKEDIN } from "@/data/profiles";
 
 type Props = {
@@ -20,12 +21,12 @@ const { about, email } = Astro.props;
       </p>
     ))}
     <p>
-      To learn more about my experience, take a look at <a href="/resume">my resume</a>. Feel free
-      to reach out on{" "}
-      <a href={LINKEDIN.href} target="_blank">
-        LinkedIn
-      </a>{" "}
-      or by <a href={`mailto:${email}`}>email</a>.
+      To learn more about my experience, take a look at{" "}
+      <TextLink href="/resume">my resume</TextLink>. Feel free to reach out on{" "}
+      <TextLink href={LINKEDIN.href} target="_blank">
+        {LINKEDIN.label}
+      </TextLink>{" "}
+      or by <TextLink href={`mailto:${email}`}>email</TextLink>.
     </p>
   </div>
   <div class="map">
@@ -50,35 +51,6 @@ const { about, email } = Astro.props;
     font-size: var(--text-body);
     line-height: 1.5;
     text-wrap: pretty;
-  }
-
-  a {
-    --underline-color: color-mix(in oklch, currentcolor 50%, transparent);
-    --underline-thickness: 1px;
-    --underline-gap: 0.225em;
-
-    text-decoration-color: var(--underline-color);
-    text-decoration-thickness: var(--underline-thickness);
-    text-underline-offset: var(--underline-gap);
-  }
-
-  @media (hover: hover) {
-    a:hover {
-      --underline-color: currentcolor;
-
-      color: var(--color-text-accent);
-    }
-  }
-
-  a:is(:focus-visible, :active) {
-    --underline-color: currentcolor;
-
-    color: var(--color-text-accent);
-  }
-
-  a:focus-visible {
-    outline: var(--focus-ring-width) solid currentcolor;
-    outline-offset: var(--focus-ring-offset);
   }
 
   .map {
