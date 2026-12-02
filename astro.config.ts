@@ -1,10 +1,11 @@
+import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 import { lab } from "./src/lab/lab-integration";
 
 export default defineConfig({
   site: "https://taya.works",
   trailingSlash: "never",
-  integrations: [lab()],
+  integrations: [sitemap(), lab()],
   fonts: [
     {
       provider: fontProviders.local(),

@@ -8,6 +8,7 @@
 
 - `inlineStylesheets` is `"always"`, so a preloaded page includes its styles. With separate files, Resume opened unstyled until its stylesheet arrived, for about 150ms when the server took 150ms. Source: [inlineStylesheets](https://docs.astro.build/en/reference/configuration-reference/#buildinlinestylesheets).
 - Rejected: one shared stylesheet through Vite's `cssCodeSplit: false`. It puts the lab's styles on every page of Vercel preview builds.
+- `trailingSlash` is `"never"`, so `Astro.url`, the canonical links and the sitemap say `/about`, like the folder's links. With the default, built pages report `/about/`. Astro doesn't redirect prerendered pages itself, so `vercel.json` sends `/about/` to `/about`. Sources: [trailingSlash](https://docs.astro.build/en/reference/configuration-reference/#trailingslash), [Vercel trailingSlash](https://vercel.com/docs/project-configuration/vercel-json#trailingslash).
 
 ## `stylelint.config.js`
 
