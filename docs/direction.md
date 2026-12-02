@@ -495,6 +495,29 @@ On the real site (2026-12-01): the owner said to add it. The links are part of t
 
 Reaction (2026-12-01): the owner doesn't like LinkedIn and GitHub staying out while a page is open. Now they tuck back in with only their icons showing, and the page bookmarks still stay out. First both slid out when the pointer was on either one. Reaction (2026-12-02): they should open one by one, like the page bookmarks. Now each slides out only under the pointer or with keyboard focus.
 
+### Handwritten sticky note (`/lab/handwriting`, 2026-12-02)
+
+The owner wants their own handwriting on the sticky note instead of the stand-in font. They wrote "Hey there! What are you doing here?" twice with a black marker on paper and sent a photo. Each version was cut out of the photo, the lighting evened out, the paper texture dropped, and the ink traced into a vector drawing with potrace, so it stays sharp and its colour is set in CSS. The lab shows the real home page in a frame and puts the drawing on the note in place of the text. The "T." signature is gone, since the sample has none.
+
+1. **Bouncy:** the top version, larger and livelier, with the lines rising to the right.
+2. **Tidy:** the bottom version, steadier and more evenly spaced.
+
+Controls: Writing width (76px), Ink weight (extra stroke to thicken thin lines, 0px), Ink (the note's current blue, or black like the marker). If the owner doesn't like either, the fallback is to write it again in Procreate with an Apple Pencil and export a transparent PNG.
+
+Then the owner asked to remove the frost, to see the writing plainly. The lab now hides the frosted front of the cover; the paper band stays. The home page keeps its frost.
+
+Then the owner asked to split the writing, to move and size its parts separately. Each version is now two drawings cut from the same tracing: **Greeting** ("Hey there!") and **Question** ("What are you doing here?", on its two lines). By default they sit where the single drawing was. Controls: Size, Across and Down for each part, and Ink. Writing width and Ink weight are gone.
+
+Then the owner asked to split the question too, and to drag the parts on the note instead of using sliders. Each version is now three parts: **Hey there!**, **What are you** and **doing here?** Drag a part to move it; drag the small square at its bottom-right corner to resize it. A dashed outline shows the part under the pointer. The Controls panel keeps only Ink; Copy still lists every part's size and position, and Reset puts them back. For this, the lab has a new kind of control, set by dragging on the page: it's saved and copied like the others but has no slider.
+
+Then the owner asked that clicks in this lab stop opening the About page. Clicks in the lab's frame now do nothing, so the home page stays put. Blocking only links wasn't enough: on the site, a click anywhere on the folder opens the first page (About), and that included clicking the writing. The real site is unchanged.
+
+The owner arranged **Tidy** larger, filling the note, and pasted its Copy line; these are now Tidy's defaults: Hey there! 67px wide at 12px across and 14px down; What are you 78px at 5px across and 35px down; doing here? 61px at 20px across and 45px down; blue ink.
+
+**Decision (2026-12-02): Tidy** is the handwriting to keep. Bouncy is removed from the lab.
+
+On the real site (2026-12-02): the owner said to put it on. The sticky note on the home page now carries the three Tidy drawings at the owner's sizes and positions, in the blue ink, instead of the stand-in font and "Hi there! Pick a stamp to look around. T." They're sized in `rem`, so they grow with the reader's text size like the rest of the folder. The exploration is removed, including the lab's drag-to-place control, which nothing else used.
+
 ### Swivel exploration (`/lab/swivel`, 2026-11-02)
 
 From the red vellum photo. A separate exploration, not a replacement for Sleeve. The owner chose **a fan of cards**: About, Resume and Projects are three cards on one brass screw, with a sheet of coloured vellum on top carrying "Taya Gorbunova." and "Senior Frontend Engineer". On hover (tap on a phone) the stack swivels open around the screw. Each card has real placeholder text from `resume.ts` and its postage stamp from Sleeve.
