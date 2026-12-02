@@ -21,6 +21,10 @@
 - The folder fades in under a page-coloured veil (`.scene::after`), not with its own `opacity`. An element with an `opacity` animation limits what `backdrop-filter` blurs inside it. The folder's edge was crisp while it faded in and then turned soft in Safari's engine, and stayed crisp for good in desktop Chrome. Source: [backdrop root](https://drafts.fxtf.org/filter-effects-2/#BackdropRoot).
 - The white paper and the bookmark tail start their animations when `data-page` changes, not when `data-change` is set. `data-change` is set a frame earlier, so they would run ahead of the sheet.
 
+## `src/components/folder/handwriting-first.svg`, `handwriting-second.svg`, `handwriting-third.svg`
+
+- The owner's handwriting, traced from a phone photo of black marker on watercolour paper (2026-12-02). With ImageMagick, each line was cropped, divided by a 25px blur of itself to even out the light, blurred by 1.2px and cut at 70% to drop the paper's texture. Then `potrace -s -t 20 -a 1 -O 0.4` traced it, and the shapes were split into the three lines by position. The paths use `currentColor`, so the note's ink colour sets them. Sources: [potrace](https://potrace.sourceforge.net/potrace.1.html), [ImageMagick](https://imagemagick.org/script/command-line-options.php).
+
 ## `src/components/folder/links.astro`
 
 - The LinkedIn icon's `viewBox` is shifted so its letters share the name's baseline. Centred, they read as a second, crooked word.
