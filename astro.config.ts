@@ -16,6 +16,9 @@ export default defineConfig({
       },
     },
   ],
+  build: {
+    inlineStylesheets: "always",
+  },
   server: {
     port: 3200,
   },

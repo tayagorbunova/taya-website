@@ -4,6 +4,11 @@
 
 - The lab is included in dev and in Vercel preview builds. Vercel sets `VERCEL_ENV` for every build, so `VERCEL_ENV === "preview"` tells a preview from production. Source: [Vercel system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables).
 
+## `astro.config.ts`
+
+- `inlineStylesheets` is `"always"`, so a preloaded page includes its styles. With separate files, Resume opened unstyled until its stylesheet arrived, for about 150ms when the server took 150ms. Source: [inlineStylesheets](https://docs.astro.build/en/reference/configuration-reference/#buildinlinestylesheets).
+- Rejected: one shared stylesheet through Vite's `cssCodeSplit: false`. It puts the lab's styles on every page of Vercel preview builds.
+
 ## `stylelint.config.js`
 
 - Stylelint ignores `src/lab/**`. Explorations skip accessibility and polish, so the lab isn't held to the site's rules. A piece meets them when it moves into the site.
@@ -26,6 +31,45 @@
 
 - Google Fonts' basic Latin subset of Afacad: one variable file with weights 400 to 700, unchanged. Other characters, such as Cyrillic or ł, fall back to Arial at 89% size, which Astro adds to match Afacad while it loads, and then to the system font. Source: [Afacad on Google Fonts](https://fonts.google.com/specimen/Afacad).
 
+## `src/components/globe/world.ts`
+
+- The coastlines are [Natural Earth's 50m land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/) (public domain), simplified to about 1.1 degrees, without rings smaller than 9 square degrees and without borders. The owner chose this simple look.
+
+## `src/components/globe/land.ts`
+
+- The land is drawn as shapes in every frame: about 0.5ms, measured in Node on a Mac. The prototype looked every pixel up in a drawn map of the world instead, which took 68ms to prepare (366ms slowed down 6 times) and had softer edges.
+- Points behind the globe are pushed out to its rim, so a coastline stays one closed shape. Hidden parts follow the rim in small steps; a straight line between two of them cuts across the globe when a coastline passes exactly behind it.
+- A coastline that goes round the point exactly behind the globe turns land and sea inside out. The landmark nearest the viewer, far from any coast, tells whether that happened, and the rim is then added as one more shape, which turns it back.
+
+## `src/components/globe/tour.ts`
+
+- Vladivostok is on the route twice. Choosing a town keeps the current stop when it's that town, and otherwise takes its next visit, so the loop doesn't jump back to the first one.
+
+## `src/components/globe/start.ts`
+
+- The globe starts when the latest view transition has finished, which `swap.ts` announces. An interrupted one would start it inside the next transition. Started during the opening, the prototype delayed the motion from 17ms to 94ms after the click (75ms to 454ms slowed down 6 times). Until then the page shows the still picture from the build.
+
+## `src/components/globe/globe.astro`
+
+- Print shows the still picture instead of the canvas. Printed from headless Chromium and Chrome, the canvas was often blank: 7 of 10 prints had no land (2026-12-02).
+
+## `src/components/globe/title.astro`
+
+- The title's `px` sizes are units of the SVG, which grows and shrinks with the globe. On a full-size globe 14 of them are 0.875rem, and they follow the reader's text size because the globe does. Smaller globes get larger values, so the text stays around 12px or more.
+
+## `src/components/globe/press.ts`
+
+- Presses are tracked on the whole globe, dots included, and a press only becomes a drag after it has moved 4px. Tracked on the canvas alone, a press on a dot couldn't drag, and a drag kept later clicks on dots from working.
+- A tap picks the town nearest to where the press started, not where it ended.
+- Dragging follows the pointer's position instead of `movementX`, which stays 0 in Playwright's WebKit.
+
+## `src/components/globe/globe.ts`
+
+- Hovering picks the nearest dot only when the pointer itself moved and the globe isn't turning. A dot that slides under a still pointer would otherwise replace the town that was just clicked.
+- Clicks and taps go to the nearest dot within 22px, because Batumi and Tbilisi are about 8px apart and can't both be full-size targets.
+- A turn of the loop always finishes, even under the pointer: frozen halfway, the label already showed the next town.
+- Pixel density is compared in every frame. A `resolution` media query didn't fire in Chromium's device emulation.
+
 ## `src/components/page-sheet.astro`
 
 - The scroll fades have a duration of `1s`, which a scroll timeline ignores. Without one, the production build writes `animation-duration: 0s`, and both fades stay on.
@@ -42,7 +86,7 @@
 
 - All pages are downloaded when the site opens and kept in memory. Without this, every tap on a phone waits for a download before the folder moves: about 200ms when the server takes 150ms. Astro's own prefetching doesn't help, even with `defaultStrategy: "load"`: the same wait was measured in Chrome and in Safari's engine, with the `max-age=0` that Vercel sends for pages.
 - A page that isn't ready yet, or failed, goes through Astro's own loader, which also handles the errors. A stalled download must not block its page.
-- Astro's loader waits for a new page's stylesheets, and this one doesn't. It relies on every page having the same stylesheet.
+- Astro's loader waits for a new page's stylesheets, and this one doesn't. It relies on every page carrying its styles in its own HTML, which `inlineStylesheets` in `astro.config.ts` does.
 - Preloading is off in `pnpm dev`. There, the preloaded page would bring back the styles from before an edit.
 - A visitor who keeps the site open sees a new version of a preloaded page only after a reload.
 

@@ -140,7 +140,7 @@ const { current } = Astro.props;
   }
 
   .folder {
-    --folder-envelope: oklch(76.79% 0.1399 101.76);
+    --folder-envelope: var(--olive-400);
     --folder-sheet: oklch(98.73% 0.004 106.47);
     --folder-band: oklch(96.43% 0.007 88.64);
     --folder-muted: var(--neutral-600);
@@ -249,7 +249,7 @@ const { current } = Astro.props;
 
     :global(html[data-page]) .folder::before {
       inset: 1.5rem -6rem auto 0;
-      height: 9.5rem;
+      height: 7rem;
     }
 
     :global(html[data-page]) .folder::after {
@@ -592,10 +592,6 @@ const { current } = Astro.props;
     --n: 1;
   }
 
-  :is(.bookmarks, .tails) > :nth-child(3) {
-    --n: 2;
-  }
-
   .bookmark {
     --lift: 0rem;
     --hover-lift: 0.1875rem;
@@ -779,7 +775,7 @@ const { current } = Astro.props;
       :global(html:not([data-page])) .bookmark {
         transition: translate var(--folder-speed) var(--folder-ease-spring);
         transition-delay: calc(
-          var(--open) * var(--n) * 50ms + (1 - var(--open)) * (2 - var(--n)) * 30ms
+          var(--open) * var(--n) * 50ms + (1 - var(--open)) * (1 - var(--n)) * 30ms
         );
       }
 

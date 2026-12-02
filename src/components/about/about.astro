@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Globe from "@/components/globe/globe.astro";
+import Prose from "@/components/prose.astro";
+
+type Props = {
+  about: CollectionEntry<"about">["data"];
+};
+
+const { about } = Astro.props;
+---
+
+<div class="about">
+  <div class="summary">
+    {about.summary.map((paragraph) => (
+      <p>
+        <Prose text={paragraph} />
+      </p>
+    ))}
+    <p>
+      To learn more about my experience, take a look at <a href="/resume">my resume</a>.
+    </p>
+  </div>
+  <div class="map">
+    <Globe title={about.globeTitle} towns={about.towns} route={about.route} />
+  </div>
+</div>
+
+<style>
+  .about {
+    --about-gap: 1.5rem;
+
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto minmax(0, 4fr) / minmax(0, 1fr);
+  }
+
+  .summary {
+    --summary-gap: 0.75em;
+
+    display: grid;
+    gap: var(--summary-gap);
+    max-width: var(--width-text);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-text-accent);
+    }
+  }
+
+  a:is(:focus-visible, :active) {
+    color: var(--color-text-accent);
+  }
+
+  a:focus-visible {
+    outline: var(--focus-ring-width) solid currentcolor;
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .map {
+    display: grid;
+    grid-row: 3;
+    justify-items: center;
+    padding-block-start: var(--about-gap);
+  }
+</style>

@@ -1,0 +1,64 @@
+summary:
+  - "Hey, I'm Taya, a product engineer based in Dubai."
+  - "I grew up in a small town in the Russian Far East, got a degree in translation and interpreting (French and English), and later taught myself to code. Since then, I've spent almost a decade building web products as a frontend engineer."
+  - "These days I'm looking for my next role, and making the most of all the opportunities we have now to learn, be productive and build stuff. I'm going deeper into full-stack, design and product, and working on my own projects end to end."
+globeTitle: "I've moved around quite a bit"
+towns:
+  - id: "amursk"
+    name: "Amursk"
+    region: "Far East"
+    country: "Russia"
+    text: "Born and raised"
+    place: [136.9, 50.2]
+  - id: "vladivostok"
+    name: "Vladivostok"
+    region: "Far East"
+    country: "Russia"
+    text: "Translation student, French and English"
+    place: [131.9, 43.1]
+  - id: "yekaterinburg"
+    name: "Yekaterinburg"
+    region: "Urals"
+    country: "Russia"
+    text: "Junior frontend engineer"
+    place: [60.6, 56.8]
+  - id: "petersburg"
+    name: "St. Petersburg"
+    region: "Northwest"
+    country: "Russia"
+    place: [30.3, 59.9]
+  - id: "krasnoyarsk"
+    name: "Krasnoyarsk"
+    region: "Siberia"
+    country: "Russia"
+    place: [92.9, 56]
+  - id: "moscow"
+    name: "Moscow"
+    country: "Russia"
+    place: [37.6, 55.8]
+  - id: "batumi"
+    name: "Batumi"
+    region: "Adjara"
+    country: "Georgia"
+    text: "Senior frontend engineer"
+    place: [41.6, 41.6]
+  - id: "tbilisi"
+    name: "Tbilisi"
+    country: "Georgia"
+    place: [44.8, 41.7]
+  - id: "dubai"
+    name: "Dubai"
+    country: "UAE"
+    text: "Product engineer"
+    place: [55.3, 25.2]
+route:
+  - "amursk"
+  - "vladivostok"
+  - "yekaterinburg"
+  - "petersburg"
+  - "krasnoyarsk"
+  - "vladivostok"
+  - "moscow"
+  - "batumi"
+  - "tbilisi"
+  - "dubai"

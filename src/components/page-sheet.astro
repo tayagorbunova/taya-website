@@ -112,8 +112,9 @@ const { page } = Astro.props;
     --content-gap: 1.75rem;
 
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
     gap: var(--content-gap);
+    min-height: 100%;
   }
 
   .bar {
