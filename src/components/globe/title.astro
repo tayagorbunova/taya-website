@@ -8,13 +8,14 @@ const DISTANCE = 9;
 
 const { text, radius } = Astro.props;
 const arc = radius + DISTANCE;
+const arcPath = `M${-arc} 0A${arc} ${arc} 0 0 1 ${arc} 0`;
 ---
 
 <h3 class="title">
   <svg viewBox={`${-radius} ${-radius} ${2 * radius} ${2 * radius}`} role="img" aria-label={text}>
-    <path id="globe-title-arc" fill="none" d={`M${-arc} 0A${arc} ${arc} 0 0 1 ${arc} 0`}></path>
+    <path id="globe-title-arc" fill="none" d={arcPath}></path>
     <text fill="currentcolor">
-      <textPath href="#globe-title-arc" startOffset="50%">
+      <textPath href="#globe-title-arc" path={arcPath} startOffset="50%">
         {text}
       </textPath>
     </text>

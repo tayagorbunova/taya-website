@@ -29,10 +29,10 @@
 ::view-transition-group(bookmarks),
 ::view-transition-group(links) {
   z-index: 2;
-  clip-path: var(--bookmarks-clip);
 }
 
 ::view-transition-group(bookmarks) {
+  clip-path: var(--bookmarks-clip);
   transform: var(--path-bookmarks, revert);
 }
 

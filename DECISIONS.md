@@ -19,7 +19,9 @@
 - The wide-layout media query is repeated here, in `links.astro`, `src/layouts/site.astro`, `src/components/page-sheet.astro` and `src/components/resume/nameplate.astro`, because CSS can't share a media query. Change all five together.
 - The narrow scene is 20rem wide, 1.25rem more than the folder on each side, so the LinkedIn and GitHub tabs fit next to the folder with large text too. At 320px with normal text the folder isn't scaled.
 - During the motion the bookmarks are a copy on top of the cover, so the copy is cut at the folder's edge and `.tails` draws the hidden ends under the cover. Without this the folder's edge jumps by 5px on phones when a page opens and closes. There the tails reach 2px past the edge, under the copy, so rounding can't open a gap. A longer reach covers the bookmarks' labels for a frame in Safari's engine.
+- On wide layouts the bookmarks are cut by their own `clip-path` while they ride, not by their view transition group's. Firefox (159 and 161) draws nothing of a group whose `clip-path` lies wholly outside the group's box, and there the visible part is all past the box's right edge. Phones keep the cut on the group: cut on the element, its edge is drawn 1px soft during the motion in Chrome.
 - The folder fades in under a page-coloured veil (`.scene::after`), not with its own `opacity`. An element with an `opacity` animation limits what `backdrop-filter` blurs inside it. The folder's edge was crisp while it faded in and then turned soft in Safari's engine, and stayed crisp for good in desktop Chrome. Source: [backdrop root](https://drafts.csswg.org/filter-effects-2/#BackdropRoot).
+- In Firefox the cover opens flat, by 15° instead of 22°, which the owner chose (2026-12-03). Firefox (159 and 161) blurs what's behind a cover turned in 3D as if it were turned too. So the photo and the note slid with the cover. A flat turn blurs them in place. It's a `scaleX` by the cosine of the angle, not a `rotateY`, so the folder keeps its `perspective` and the flap stays turned in 3D. `@supports (-moz-appearance: none)` picks out Firefox, because the bug is in Firefox's drawing and no feature check can find it.
 - The white paper and the bookmark tail start their animations when `data-page` changes, not when `data-change` is set. `data-change` is set a frame earlier, so they would run ahead of the sheet.
 
 ## `src/components/folder/handwriting-first.svg`, `handwriting-second.svg`, `handwriting-third.svg`
@@ -30,6 +32,7 @@
 
 - The LinkedIn icon's `viewBox` is shifted so its letters share the name's baseline. Centred, they read as a second, crooked word.
 - The tails appear when `data-page` changes, not when `data-change` is set, a frame earlier. The tabs are translucent, so until they're captured the tails would double their colour.
+- While the tabs ride, they're cut at the folder's edge by their own `clip-path`, for the same Firefox reason as the bookmarks in `folder.astro`. The cut starts with the tails, when `data-page` changes.
 - On narrow layouts the tabs sit above the cover, so their touch areas can reach 14px over the folder: at 320px only 19px of each tab shows.
 
 ## `src/assets/fonts/afacad.woff2`
@@ -61,6 +64,7 @@
 ## `src/components/globe/title.astro`
 
 - The title's `px` sizes are units of the SVG, which grows and shrinks with the globe. On a full-size globe 14 of them are 0.875rem, and they follow the reader's text size because the globe does. Smaller globes get larger values, so the text stays around 12px or more.
+- The arc is given to `textPath` twice. Firefox (159 and 161) leaves out text that follows a path through `href` from the picture of a page that's leaving, so it uses the SVG 2 `path` attribute. Chrome and Safari don't support `path` and follow `href`. Source: [textPath path](https://svgwg.org/svg2-draft/text.html#TextPathElementPathAttribute).
 
 ## `src/components/globe/press.ts`
 
