@@ -183,7 +183,8 @@ const { page } = Astro.props;
     --fold-shadow: 14%;
     --fold-back: color-mix(in oklch, var(--color-text) var(--fold-ink), var(--color-surface));
     --cross-size: 0.875rem;
-    --cross-inset: 0.875rem;
+    --cross-start: 0.5rem;
+    --cross-end: 0.375rem;
 
     position: absolute;
     z-index: 1;
@@ -235,8 +236,8 @@ const { page } = Astro.props;
 
   .cross {
     position: absolute;
-    inset-block-end: calc(var(--cross-inset) - var(--cross-size) / 2);
-    inset-inline-start: calc(var(--cross-inset) - var(--cross-size) / 2);
+    inset-block-end: var(--cross-end);
+    inset-inline-start: var(--cross-start);
     width: var(--cross-size);
     height: var(--cross-size);
     overflow: visible;
