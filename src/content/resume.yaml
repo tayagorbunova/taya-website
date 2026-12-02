@@ -21,7 +21,7 @@ jobs:
     technologies: ["Next.js", "NestJS", "PostgreSQL", "Astro", "TypeScript"]
     intro: "Building my own products end to end, from design through frontend and backend to deployment."
     highlights:
-      - "Scend, a fragrance journal where each perfume becomes a stamp you design, with a log of what you wear (work in progress, link coming later)."
+      - "Scend, a personal fragrance journal (work in progress, link coming later)."
       - "Freelance product and frontend work."
   - places:
       - name: "ANNA Money"
