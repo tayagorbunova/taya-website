@@ -5,7 +5,7 @@ export const LINKEDIN = {
   icon: "M2.6 1a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM1.2 5.4H4v9.4H1.2zM5.9 5.4h2.7v1.3c.5-.9 1.5-1.5 2.9-1.5 2.6 0 3.4 1.6 3.4 4.2v5.4h-2.8V10c0-1.3-.3-2.3-1.6-2.3-1.2 0-1.8.9-1.8 2.3v4.8H5.9z",
 };
 
-export const GITHUB = {
+const GITHUB = {
   label: "GitHub",
   href: "https://github.com/tayagorbunova",
   viewBox: "0 0 16 16",
