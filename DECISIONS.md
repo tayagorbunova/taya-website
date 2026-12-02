@@ -43,7 +43,7 @@
 
 ## `src/components/globe/tour.ts`
 
-- Vladivostok is on the route twice. Choosing a town keeps the current stop when it's that town, and otherwise takes its next visit, so the loop doesn't jump back to the first one.
+- Vladivostok is on the route twice, and each visit has its own text. Choosing a town keeps the current stop when it's that town, and otherwise takes its next visit, so the loop doesn't jump back to the first one. Hovering over a town shows the text of the visit a click would go to.
 
 ## `src/components/globe/start.ts`
 

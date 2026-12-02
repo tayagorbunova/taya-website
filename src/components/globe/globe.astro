@@ -12,7 +12,8 @@ const RADIUS = 150;
 const SMALLEST_GAP = 2;
 
 const { title, towns, route } = Astro.props;
-const first = towns.find(({ id }) => id === route[0])!;
+const stops = route.map((stop) => ({ ...stop, town: towns.find(({ id }) => id === stop.town)! }));
+const first = stops[0]!.town;
 const pose = poseAt(first.place);
 const view = viewFrom(pose);
 
@@ -44,7 +45,7 @@ function areaOf({ region, country }: (typeof towns)[number]) {
 }
 ---
 
-<div class="globe" data-globe data-route={route.join(" ")}>
+<div class="globe" data-globe data-route={route.map(({ town }) => town).join(" ")}>
   <div class="ball" role="group" aria-label="Globe">
     <svg
       class="still"
@@ -77,12 +78,12 @@ function areaOf({ region, country }: (typeof towns)[number]) {
         <path class="play-icon" d="M2.5 1 9 5 2.5 9z" />
       </svg>
     </button>
-    <ul class="towns" role="list">
-      {towns.map((town) => (
-        <li class="town" data-town={town.id} data-selected={town === first ? "" : undefined}>
-          <p class="area">{areaOf(town)}</p>
-          <p class="name">{town.name}</p>
-          {town.text && <p class="note">{town.text}</p>}
+    <ul class="stops" role="list">
+      {stops.map((stop, index) => (
+        <li class="stop" data-selected={index === 0 ? "" : undefined}>
+          <p class="area">{areaOf(stop.town)}</p>
+          <p class="name">{stop.town.name}</p>
+          <p class="note">{stop.text}</p>
         </li>
       ))}
     </ul>
@@ -248,20 +249,20 @@ function areaOf({ region, country }: (typeof towns)[number]) {
     display: none;
   }
 
-  .towns {
+  .stops {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     list-style: none;
   }
 
-  .town {
+  .stop {
     grid-area: 1 / 1;
     opacity: 0;
     text-wrap: balance;
     user-select: none;
   }
 
-  .town[data-selected] {
+  .stop[data-selected] {
     z-index: 1;
     opacity: 1;
     user-select: auto;
@@ -310,7 +311,7 @@ function areaOf({ region, country }: (typeof towns)[number]) {
         scale 240ms ease-out;
     }
 
-    .town[data-selected] {
+    .stop[data-selected] {
       transition: opacity 240ms ease-out;
     }
   }
@@ -352,12 +353,12 @@ function areaOf({ region, country }: (typeof towns)[number]) {
       width: 100%;
     }
 
-    .towns {
+    .stops {
       grid-template-columns: repeat(auto-fill, minmax(min(var(--town-width), 100%), 1fr));
       gap: var(--town-space);
     }
 
-    .town {
+    .stop {
       grid-area: auto;
       opacity: 1;
       break-inside: avoid;

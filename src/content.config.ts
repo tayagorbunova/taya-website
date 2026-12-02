@@ -40,9 +40,10 @@ const town = z.strictObject({
   name: text,
   region: text.optional(),
   country: text,
-  text: text.optional(),
   place: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
 });
+
+const stop = z.strictObject({ town: townId, text });
 
 const about = defineCollection({
   loader: glob({ pattern: "about.yaml", base: "./src/content" }),
@@ -51,12 +52,12 @@ const about = defineCollection({
       summary: z.array(text).min(1),
       globeTitle: text,
       towns: z.array(town).min(1),
-      route: z.array(townId).min(1),
+      route: z.array(stop).min(1),
     })
-    .refine(({ towns, route }) => route.every((id) => towns.some((town) => town.id === id)), {
+    .refine(({ towns, route }) => route.every(({ town }) => towns.some(({ id }) => id === town)), {
       message: "Every stop on the route must be one of the towns.",
     })
-    .refine(({ towns, route }) => towns.every(({ id }) => route.includes(id)), {
+    .refine(({ towns, route }) => towns.every(({ id }) => route.some(({ town }) => town === id)), {
       message: "Every town must be on the route.",
     })
     .refine(({ towns }) => new Set(towns.map(({ id }) => id)).size === towns.length, {

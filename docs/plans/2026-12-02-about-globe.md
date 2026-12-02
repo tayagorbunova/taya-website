@@ -32,12 +32,14 @@ Measured on 2026-12-02 on this Mac, in a throwaway production build, in Chromium
   - Check: a short table of what was checked, what broke and what was fixed, including 320px, 200% zoom, high contrast and printing.
   - Result: passed in Chromium and WebKit. About's styles crossed the size where Astro puts them in a separate file, so every page now carries its styles in its own HTML (the owner's choice, one configuration line). This also fixes Resume's late stylesheet. A second fresh review of the whole page found ten more problems, mostly in how presses, drags and hovering work together; all are fixed and its tests pass in both engines at 1x and 2x.
 
-- [ ] 3. **A real phone**
+- [x] 3. **A real phone**
   - Changes: none, unless it isn't smooth.
   - Decisions: the owner opens the preview on their iPhone. If it stutters, the globe draws fewer pixels on phones first.
   - Check: the owner's yes.
+  - Result: the owner tried the Vercel preview on their iPhone and said it looks good. Nothing changed.
 
-- [ ] 4. **Cleaning up**
+- [x] 4. **Cleaning up**
   - Changes: the lab exploration is removed, after the owner approves the real page.
   - Decisions: the notes, the README and the decisions file are updated, with the map's source (Natural Earth, public domain).
   - Check: the production build has the globe and no lab code.
+  - Result: `src/lab/about` and its registry entry are removed. The map's source was already in the decisions file, and the README needed no change.

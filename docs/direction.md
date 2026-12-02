@@ -420,7 +420,9 @@ Reaction: try Edge without its line. It became **Plain**: the town in bold, the 
 
 **Decision (2026-12-02): Label is the pop-up to keep.** Caption, Plain and Tab were removed. The owner also removed the short biography and "How I work" from the page: About holds only the globe, centred on the sheet.
 
-Summary (2026-12-02): the owner asked to add their own summary above the globe, in three short paragraphs. It uses the Resume's text size, and the globe sits in the space below it, well above the middle (first in the middle; the owner asked twice to move it up a little, then a tiny bit down). The summary ends with a sentence that links to the Resume page.
+Real page (2026-12-02): the owner approved building it (`docs/plans/2026-12-02-about-globe.md`). The globe is now a plain Astro component with a small script, and it starts once the sheet has opened. The owner tried the preview on their iPhone and approved it, so the `/lab/about` exploration is removed.
+
+Summary (2026-12-02): the owner asked to add their own summary above the globe, in three short paragraphs. It uses the Resume's text size, and the globe sits in the space below it, well above the middle (first in the middle; the owner asked twice to move it up a little, then a tiny bit down, then up a bit again with tighter gaps between paragraphs). The summary ends with a sentence that links to the Resume page, followed in the same paragraph by "Feel free to reach out on LinkedIn or by email", both linked. The owner wasn't sure about adding Instagram, so it's left out for now.
 
 Globe title (`/lab/globe-title`, 2026-12-02): the owner wants a small title for the globe, something like "I've moved quite a lot", but isn't sure where it wouldn't look awkward. The lab shows the real About page with the title in four places, with controls for the wording and the look:
 
@@ -434,6 +436,22 @@ Reaction: work on Arc, and make it more subtle. Two quieter arcs replace it: **W
 Then (2026-12-02): the owner asked to try the arc at the bottom too. **Cradle** is Whisper and **Capitals hem** is Fine capitals, both curved along the bottom of the globe and read from left to right. Section, Lead-in and Caption were removed.
 
 **Decision (2026-12-02): Whisper**, with "I've moved around quite a bit", now on the real About page. The exploration is removed from the lab.
+
+Town text (2026-12-02): the owner wrote a line for each stop, and the second visit to Vladivostok has its own line. The lines are the owner's, with the English smoothed.
+
+Summary links (`/lab/about-links`, 2026-12-02): the full underlines on "my resume", "LinkedIn" and "email" feel noisy. The lab shows the real About page with three quieter looks:
+
+1. **Hairline:** keeps the underline, but thin and faint (25% of the text colour); it turns solid on hover. Controls: underline strength, thickness and gap.
+2. **Ink:** no underline; the links are crimson, and the underline only shows on hover. Controls: colour, weight, and whether hover underlines.
+3. **Marker:** no underline; a soft Dusty Rose band sits behind the lower third of each link and fills the whole word on hover. Controls: colour, band height and strength.
+
+Reaction: the owner tuned Hairline to 50% strength, 1px thick and a 0.225em gap, now its defaults.
+
+**Decision (2026-12-02): Hairline.** Ink and Marker are removed from the lab.
+
+Full version in the lab (2026-12-02): `/lab/about-links` has Rest, Hover, Keyboard focus, Pressed and Stress (a long wrapping link, one letter, emoji, Cyrillic, descenders, an address with no spaces and five links in a row, at 320px). Nothing broke at 320px, 200% zoom, larger text, in forced colours or in print.
+
+On the real page (2026-12-02): the owner approved it, so Hairline is now About's link style, and `/lab/about-links` is removed.
 
 ### LinkedIn and GitHub as bookmarks (`/lab/links`, 2026-12-01)
 

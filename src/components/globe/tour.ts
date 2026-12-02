@@ -9,7 +9,7 @@ type Tour = {
   start: number;
   turnSeconds: number;
   onMove: (pose: Pose) => void;
-  onSelect: (id: string) => void;
+  onSelect: (step: number) => void;
 };
 
 const STAY_SECONDS = 1.5;
@@ -53,15 +53,27 @@ export function createTour({
   }
 
   function turnToStop() {
-    const stop = stops[step]!;
+    onSelect(step);
+    turnTo(stops[step]!.pose);
+  }
 
-    onSelect(stop.id);
-    turnTo(stop.pose);
+  function stepOf(id: string) {
+    if (stops[step]!.id === id) {
+      return step;
+    }
+
+    const after = [...stops.slice(step + 1), ...stops.slice(0, step + 1)];
+
+    return stops.indexOf(after.find((stop) => stop.id === id)!);
+  }
+
+  function goTo(next: number) {
+    step = next;
+    turnToStop();
   }
 
   function goToNext() {
-    step = (step + 1) % stops.length;
-    turnToStop();
+    goTo((step + 1) % stops.length);
   }
 
   function move(current: Turn, seconds: number) {
@@ -116,7 +128,7 @@ export function createTour({
       if (isPlaying) {
         turnToStop();
       } else {
-        onSelect(stops[step]!.id);
+        onSelect(step);
       }
     },
 
@@ -129,14 +141,12 @@ export function createTour({
       isPlaying = false;
     },
 
+    stepOf,
+
+    goTo,
+
     choose(id: string) {
-      if (stops[step]!.id !== id) {
-        const after = [...stops.slice(step + 1), ...stops.slice(0, step + 1)];
-
-        step = stops.indexOf(after.find((stop) => stop.id === id)!);
-      }
-
-      turnTo(stops[step]!.pose);
+      goTo(stepOf(id));
     },
 
     still(isStill: boolean) {
@@ -168,8 +178,8 @@ export function createTour({
       return turn !== null;
     },
 
-    get current() {
-      return stops[step]!.id;
+    get step() {
+      return step;
     },
   };
 }

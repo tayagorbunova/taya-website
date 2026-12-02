@@ -3,15 +3,18 @@ import { getEntry } from "astro:content";
 import About from "@/components/about/about.astro";
 import Site from "@/layouts/site.astro";
 
-const entry = await getEntry("about", "about");
+const aboutEntry = await getEntry("about", "about");
+const resumeEntry = await getEntry("resume", "resume");
 
-if (!entry) {
+if (!aboutEntry) {
   throw new Error("src/content/about.yaml is missing.");
 }
 
-const about = entry.data;
+if (!resumeEntry) {
+  throw new Error("src/content/resume.yaml is missing.");
+}
 ---
 
 <Site page="about" description="About Taya Gorbunova, product engineer.">
-  <About about={about} />
+  <About about={aboutEntry.data} email={resumeEntry.data.email} />
 </Site>

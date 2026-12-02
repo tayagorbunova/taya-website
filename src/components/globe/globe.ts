@@ -4,7 +4,7 @@ import { createPress, type Point } from "./press";
 import { vectorOf, viewFrom, type LonLat, type Pose } from "./sphere";
 import { createTour } from "./tour";
 
-type Town = { id: string; dot: HTMLElement; label: HTMLElement; place: LonLat };
+type Town = { id: string; dot: HTMLElement; place: LonLat };
 
 const TURN_SECONDS = 0.6;
 const DRAG_DEGREES = 120;
@@ -17,16 +17,11 @@ function find<T extends Element>(globe: HTMLElement, selector: string) {
 }
 
 function readTowns(globe: HTMLElement) {
-  return [...globe.querySelectorAll<HTMLElement>(".dot")].map((dot): Town => {
-    const id = dot.dataset["town"]!;
-
-    return {
-      id,
-      dot,
-      label: find<HTMLElement>(globe, `.town[data-town="${id}"]`),
-      place: [Number(dot.dataset["lon"]), Number(dot.dataset["lat"])],
-    };
-  });
+  return [...globe.querySelectorAll<HTMLElement>(".dot")].map((dot): Town => ({
+    id: dot.dataset["town"]!,
+    dot,
+    place: [Number(dot.dataset["lon"]), Number(dot.dataset["lat"])],
+  }));
 }
 
 function distanceTo({ dot }: Town, at: Point) {
@@ -48,6 +43,7 @@ export function startGlobe(globe: HTMLElement) {
   const canvas = find<HTMLCanvasElement>(globe, "canvas");
   const play = find<HTMLButtonElement>(globe, ".play");
   const towns = readTowns(globe);
+  const labels = [...globe.querySelectorAll<HTMLElement>(".stop")];
   const route = globe.dataset["route"]!.split(" ");
   const paint = createPainter(canvas);
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -78,13 +74,12 @@ export function startGlobe(globe: HTMLElement) {
     }
   }
 
-  function select(id: string) {
+  function select(step: number) {
     for (const town of towns) {
-      const isSelected = town.id === id;
-
-      town.dot.setAttribute("aria-pressed", String(isSelected));
-      town.label.toggleAttribute("data-selected", isSelected);
+      town.dot.setAttribute("aria-pressed", String(town.id === route[step]));
     }
+
+    labels.forEach((label, index) => label.toggleAttribute("data-selected", index === step));
   }
 
   const tour = createTour({
@@ -95,17 +90,12 @@ export function startGlobe(globe: HTMLElement) {
     onSelect: select,
   });
 
-  function choose(id: string) {
-    select(id);
-    tour.choose(id);
-  }
-
   const press = createPress(ball, {
     onTap: (at) => {
       const town = nearestTown(towns, at, TAP_REACH);
 
       if (town) {
-        choose(town.id);
+        tour.choose(town.id);
       }
     },
     onDragStart: () => tour.hold(),
@@ -143,7 +133,7 @@ export function startGlobe(globe: HTMLElement) {
     const town = nearestTown(towns, pointer, HOVER_REACH);
 
     if (town) {
-      select(town.id);
+      select(tour.stepOf(town.id));
     }
   }
 
@@ -151,7 +141,7 @@ export function startGlobe(globe: HTMLElement) {
     const town = townOf((event.target as HTMLElement).dataset["town"]);
 
     if (event.detail === 0 && town) {
-      choose(town.id);
+      tour.choose(town.id);
     }
   }
 
@@ -162,7 +152,7 @@ export function startGlobe(globe: HTMLElement) {
       updateWatching(() => {
         isFocused = true;
       });
-      choose(dot.dataset["town"]!);
+      tour.choose(dot.dataset["town"]!);
     }
   }
 
@@ -189,7 +179,7 @@ export function startGlobe(globe: HTMLElement) {
     if (isStill) {
       tour.pause();
       showPlaying(false);
-      choose(route.at(-1)!);
+      tour.goTo(route.length - 1);
     }
   }
 
@@ -218,7 +208,7 @@ export function startGlobe(globe: HTMLElement) {
     updateWatching(() => {
       isHovered = false;
     });
-    select(tour.current);
+    select(tour.step);
   });
   ball.addEventListener("pointermove", handleHover);
   ball.addEventListener("click", handleKey);

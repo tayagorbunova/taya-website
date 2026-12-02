@@ -1,7 +1,6 @@
-import { about } from "./about/definition.ts";
 import type { Controls, Exploration, Stage, State, Version } from "./types.ts";
 
-export const EXPLORATIONS: Exploration[] = [about];
+export const EXPLORATIONS: Exploration[] = [];
 
 export function findExploration(id: string) {
   const exploration = EXPLORATIONS.find((candidate) => candidate.id === id);
