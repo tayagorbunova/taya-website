@@ -7,7 +7,7 @@ export const NOT_FOUND = { id: "not-found", label: "404" } as const;
 
 export const SHEETS = [...PAGES, NOT_FOUND] as const;
 
-export type Page = (typeof PAGES)[number];
+type Page = (typeof PAGES)[number];
 
 export type PageId = Page["id"];
 

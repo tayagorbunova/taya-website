@@ -1,4 +1,4 @@
-export type Logo = { viewBox: string; path: string } & (
+type Logo = { viewBox: string; path: string } & (
   { kind: "solid" } | { kind: "lines" } | { kind: "cutout"; cutout: string }
 );
 

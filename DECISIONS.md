@@ -1,22 +1,13 @@
 # Decisions
 
-## `src/lab/lab-integration.ts`
-
-- The lab is included in dev and in Vercel preview builds. Vercel sets `VERCEL_ENV` for every build, so `VERCEL_ENV === "preview"` tells a preview from production. Source: [Vercel system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables).
-
 ## `astro.config.ts`
 
 - `inlineStylesheets` is `"always"`, so a preloaded page includes its styles. With separate files, Resume opened unstyled until its stylesheet arrived, for about 150ms when the server took 150ms. Source: [inlineStylesheets](https://docs.astro.build/en/reference/configuration-reference/#buildinlinestylesheets).
-- Rejected: one shared stylesheet through Vite's `cssCodeSplit: false`. It puts the lab's styles on every page of Vercel preview builds.
 - `trailingSlash` is `"never"`, so `Astro.url`, the canonical links and the sitemap say `/about`, like the folder's links. With the default, built pages report `/about/`. Astro doesn't redirect prerendered pages itself, so `vercel.json` sends `/about/` to `/about`. Sources: [trailingSlash](https://docs.astro.build/en/reference/configuration-reference/#trailingslash), [Vercel trailingSlash](https://vercel.com/docs/project-configuration/vercel-json#trailingslash).
-
-## `stylelint.config.js`
-
-- Stylelint ignores `src/lab/**`. Explorations skip accessibility and polish, so the lab isn't held to the site's rules. A piece meets them when it moves into the site.
 
 ## `src/layouts/site.astro`
 
-- In windows larger than 1440×900, the wide layout grows as if zoomed, up to 1.6×, which the owner chose in the lab (2026-12-03). The root font size is multiplied by the window's size against 1440×900, so the folder, the text and the spacing grow together and follow the reader's own text size.
+- In windows larger than 1440×900, the wide layout grows as if zoomed, up to 1.6×, which the owner chose (2026-12-03). The root font size is multiplied by the window's size against 1440×900, so the folder, the text and the spacing grow together and follow the reader's own text size.
 - The scale divides one length by another, as in `100vw / 1440px`, which needs Chrome 140, Firefox 158 or Safari 26. Older browsers drop the declaration and keep the 1440 sizes. Source: [caniuse](https://caniuse.com/mdn-css_types_calc_typed_division_produces_unitless_number).
 - The page stops growing at 52rem, and the space between the bookmarks and the page at 8rem. Past those, the folder and the page stay together and the rest of the window is shared out on both sides. The page moves in from the edge only by the part of the window beyond 1440 wide, so windows 1440 wide or narrower look as before, short ones included.
 - A page that leaves to the right travels its own width, its distance from the window's edge and 48px more, so it clears the window wherever it sits.
@@ -95,7 +86,7 @@
 
 - The scroll fades have a duration of `1s`, which a scroll timeline ignores. Without one, the production build writes `animation-duration: 0s`, and both fades stay on.
 - The fades are 64px, or 12% of the window's height in windows under 533px tall, phones held sideways included. At 400% zoom a 1280×800 window is 200px tall in CSS pixels, and two 64px fades covered all but one line of the 126px text box.
-- On phones the sheet's corner is cut with a `mask`, which also cuts its `box-shadow`, so the shadow comes from `.shadow`, a layer behind the sheet. A shadow `filter` on `.page`, the element the view transition captures, made the sheet vanish halfway through closing (seen at 10 times slower in the lab, 2026-12-02).
+- On phones the sheet's corner is cut with a `mask`, which also cuts its `box-shadow`, so the shadow comes from `.shadow`, a layer behind the sheet. A shadow `filter` on `.page`, the element the view transition captures, made the sheet vanish halfway through closing (seen at 10 times slower, 2026-12-02).
 - The shadow is a picture, `sheet-shadow.svg`, stretched around the sheet with `border-image`, not a `drop-shadow` filter. During a move Chrome draws the new page live, so a filter runs again on every frame. On a Nothing Phone (A059, Chrome 158, 120 Hz) the filter dropped 50–55% of frames when opening and switching pages, and the picture 20–34% (measured over USB on a production build, 2026-12-03). A plain `box-shadow` was as fast, but it can't follow the cut corner.
 - The SVG's blur sizes are the filter's blur lengths used as `stdDeviation` as they are. That matched the filter in Chrome pixel for pixel at the sheet's edge; half of each, the usual `box-shadow` rule, came out much fainter. The owner chose Crisp edge (2026-12-03): the filter's outline and close shadow, with the wide shadow at 3.5% instead of 5% and a blur of 36 instead of 30. An earlier Softer version at half strength everywhere left the sheet's edge almost invisible on cream.
 - The close and wide shadows fade in around the corners further than the corner slices reach, so the stretched edge slices carry a little of that fade. Just below the fold the right edge is 1–2 shades lighter than the filter's for about 70px. Corner slices deep enough to hold the whole fade would be about 160px into the sheet and get squeezed on 320px-wide phones.
@@ -126,6 +117,9 @@
 - The swap sets `data-change` before it removes the old sheet. Removing a focused element makes the browser update styles at once, so a later `data-change` starts the folder without its transition.
 - Running moves finish before the view transition starts, because the browser drops `:hover` while it captures.
 - Astro adds a new `.astro-route-announcer` after each navigation and relies on the body being replaced, so the swap removes the old ones.
+- Opening or switching to a sheet puts focus on its text, and so does a direct visit. Space, Page Down and the arrow keys scroll the focused element's scroll box, and only the sheet's text scrolls on this site. With focus left on the bookmark or the body, the keys did nothing.
+- The sheet's text shows its focus ring only when the element that started the change showed one, so a click or tap leaves no ring. Safari's engine rings an element focused by script after a click, because a clicked link doesn't take focus there. The `focusVisible` option of `focus()` needs Chrome 145, Firefox 104 or Safari 18.4; older browsers ignore it and choose for themselves. Source: [focus()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus).
+- Closing a sheet while reading it puts focus on that sheet's bookmark. The 404 sheet has no bookmark, so closing it puts focus on the folder's first bookmark, the folder's first stop in the tab order.
 
 ## `src/page-transition/page-transition.css`
 
@@ -170,17 +164,11 @@
 
 ## `public/link-preview.png`
 
-- The link preview for every page, 1200 × 630, the size LinkedIn, Telegram and Slack show without cropping. It's a PNG because LinkedIn and Telegram don't show SVG previews. It was captured from the lab's Band exploration (2026-12-02), which showed the home page's paper band alone over the cover's frost, zoomed 370% on the olive background, with the favicon before the name. Chrome captured it headless at device scale 1: `--headless=new --window-size=1200,630 --force-device-scale-factor=1 --virtual-time-budget=8000 --screenshot`. Source: [Open Graph protocol](https://ogp.me/).
+- The link preview for every page, 1200 × 630, the size LinkedIn, Telegram and Slack show without cropping. It's a PNG because LinkedIn and Telegram don't show SVG previews. It shows the home page's paper band alone over the cover's frost, zoomed 370% on the olive background, with the favicon before the name. Chrome captured it headless at device scale 1 (2026-12-02): `--headless=new --window-size=1200,630 --force-device-scale-factor=1 --virtual-time-budget=8000 --screenshot`. Source: [Open Graph protocol](https://ogp.me/).
 
 ## `eslint.config.js`
 
 - The kebab-case file-name rule is off for `src/pages/404.astro`, because Astro builds the not-found page only from that name. A disable comment can't help: the rule reports at line 1, before the frontmatter where a comment could go. Source: [Astro custom 404 page](https://docs.astro.build/en/basics/astro-pages/#custom-404-error-page).
-
-## `src/page-transition/swap.ts`
-
-- Opening or switching to a sheet puts focus on its text, and so does a direct visit. Space, Page Down and the arrow keys scroll the focused element's scroll box, and only the sheet's text scrolls on this site. With focus left on the bookmark or the body, the keys did nothing.
-- The sheet's text shows its focus ring only when the element that started the change showed one, so a click or tap leaves no ring. Safari's engine rings an element focused by script after a click, because a clicked link doesn't take focus there. The `focusVisible` option of `focus()` needs Chrome 145, Firefox 104 or Safari 18.4; older browsers ignore it and choose for themselves. Source: [focus()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus).
-- Closing a sheet while reading it puts focus on that sheet's bookmark. The 404 sheet has no bookmark, so closing it puts focus on the folder's first bookmark, the folder's first stop in the tab order.
 
 ## `src/analytics.ts`
 

@@ -85,9 +85,9 @@ const { current } = Astro.props;
 <script>
   import { fitScene } from "./fit-scene";
 
-  for (const frame of document.querySelectorAll<HTMLElement>("[data-folder]")) {
-    fitScene(frame, frame.querySelector<HTMLElement>(".scene")!);
-  }
+  const frame = document.querySelector<HTMLElement>("[data-folder]")!;
+
+  fitScene(frame, frame.querySelector<HTMLElement>(".scene")!);
 </script>
 
 <style>

@@ -1,6 +1,6 @@
 export default {
   extends: ["taya-dev-standards/stylelint"],
-  ignoreFiles: ["dist/**", "src/lab/**", ".claude/**"],
+  ignoreFiles: ["dist/**", ".claude/**"],
   overrides: [
     {
       files: ["**/*.astro"],
