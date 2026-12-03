@@ -11,6 +11,4 @@ export function fitScene(frame: HTMLElement, scene: HTMLElement) {
 
   observer.observe(frame);
   observer.observe(scene);
-
-  return () => observer.disconnect();
 }

@@ -1,5 +1,5 @@
 ---
-import { LOGOS, type Logo, type Technology } from "@/data/technology-logos";
+import { LOGOS, type Technology } from "@/data/technology-logos";
 
 type Props = {
   names: Technology[];
@@ -7,7 +7,7 @@ type Props = {
 
 const { names } = Astro.props;
 
-const tags = names.map((name) => ({ name, logo: LOGOS[name] as Logo }));
+const tags = names.map((name) => ({ name, logo: LOGOS[name] }));
 ---
 
 <ul class="technologies" aria-label="Technologies">
