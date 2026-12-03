@@ -80,6 +80,9 @@
 - Presses are tracked on the whole globe, dots included, and a press only becomes a drag after it has moved 4px. Tracked on the canvas alone, a press on a dot couldn't drag, and a drag kept later clicks on dots from working.
 - A tap picks the town nearest to where the press started, not where it ended.
 - Dragging follows the pointer's position instead of `movementX`, which stays 0 in Playwright's WebKit.
+- A touch that moves more up or down than sideways is left to the page, so the page scrolls past the globe. Once it has moved more sideways, it turns the globe until the finger lifts: `touchmove` is cancelled while it drags. `touch-action: pan-y` alone didn't hold it, because Safari on iPhone started scrolling when a sideways drag turned upward (2026-12-03).
+- A touch left to the page is still watched, not dropped, and the browser ends it when it scrolls. A swipe that starts slightly downward then turns the globe once it goes sideways.
+- `touchmove` is cancelled only for one finger, so a pinch over the globe still zooms the page.
 
 ## `src/components/globe/globe.ts`
 
