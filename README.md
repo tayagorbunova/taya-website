@@ -1,14 +1,5 @@
-# taya-website
+# <a href="https://taya.works"><img src="public/icon.svg" width="28" alt=""></a> Taya Gorbunova
 
-Taya Gorbunova's personal site, built with [Astro](https://astro.build).
+Product engineer. This repo is my personal website and resume, live at [taya.works](https://taya.works).
 
-## Running it
-
-Needs Node 24 and pnpm.
-
-    pnpm install
-    pnpm dev
-
-The site opens at http://localhost:3200.
-
-`pnpm lint`, `pnpm check` and `pnpm build` run the same checks as CI.
+[About](https://taya.works/about) · [Resume](https://taya.works/resume) · [LinkedIn](https://www.linkedin.com/in/tayagorbunova/)
