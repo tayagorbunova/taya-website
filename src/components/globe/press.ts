@@ -7,7 +7,12 @@ type Press = {
   onDragEnd: () => void;
 };
 
-type Pressed = { pointer: number; start: Point; last: Point; isDragging: boolean };
+type Pressed = {
+  pointer: number;
+  start: Point;
+  last: Point;
+  motion: "still" | "moved" | "dragging";
+};
 
 const SMALLEST_DRAG = 4;
 
@@ -15,9 +20,9 @@ export function createPress(area: HTMLElement, { onTap, onDragStart, onDrag, onD
   let pressed: Pressed | null = null;
 
   function end(isTap: boolean) {
-    if (pressed?.isDragging) {
+    if (pressed?.motion === "dragging") {
       onDragEnd();
-    } else if (pressed && isTap) {
+    } else if (pressed?.motion === "still" && isTap) {
       onTap(pressed.start);
     }
 
@@ -32,7 +37,7 @@ export function createPress(area: HTMLElement, { onTap, onDragStart, onDrag, onD
     const at = { x: event.clientX, y: event.clientY };
 
     area.setPointerCapture(event.pointerId);
-    pressed = { pointer: event.pointerId, start: at, last: at, isDragging: false };
+    pressed = { pointer: event.pointerId, start: at, last: at, motion: "still" };
   });
 
   area.addEventListener("pointermove", (event) => {
@@ -41,19 +46,34 @@ export function createPress(area: HTMLElement, { onTap, onDragStart, onDrag, onD
     }
 
     const at = { x: event.clientX, y: event.clientY };
-    const travelled = Math.hypot(at.x - pressed.start.x, at.y - pressed.start.y);
+    const across = Math.abs(at.x - pressed.start.x);
+    const down = Math.abs(at.y - pressed.start.y);
 
-    if (!pressed.isDragging && travelled > SMALLEST_DRAG) {
-      pressed.isDragging = true;
-      onDragStart();
+    if (pressed.motion !== "dragging" && Math.hypot(across, down) > SMALLEST_DRAG) {
+      if (event.pointerType !== "mouse" && down > across) {
+        pressed.motion = "moved";
+      } else {
+        pressed.motion = "dragging";
+        onDragStart();
+      }
     }
 
-    if (pressed.isDragging) {
+    if (pressed.motion === "dragging") {
       onDrag(at.x - pressed.last.x, at.y - pressed.last.y);
     }
 
     pressed.last = at;
   });
+
+  area.addEventListener(
+    "touchmove",
+    (event) => {
+      if (pressed?.motion === "dragging" && event.touches.length === 1) {
+        event.preventDefault();
+      }
+    },
+    { passive: false },
+  );
 
   area.addEventListener("pointerup", (event) => {
     if (pressed?.pointer === event.pointerId) {
