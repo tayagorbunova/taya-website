@@ -18,7 +18,6 @@
 
 @page {
   size: A4;
-  /* stylelint-disable-next-line declaration-property-value-allowed-list -- @page can't read custom properties */
   margin: 14mm 0;
 }
 

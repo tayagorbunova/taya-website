@@ -33,8 +33,6 @@ const { job } = Astro.props;
 <style>
   .job {
     --job-gap: 0.5rem;
-    --job-technologies-space: 0.5rem 0.375rem;
-    --job-indent: 1.05em;
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -42,20 +40,18 @@ const { job } = Astro.props;
   }
 
   .technologies {
-    margin-block: var(--job-technologies-space);
+    margin-block: 0.5rem 0.375rem;
   }
 
   .text {
     max-width: var(--width-text);
-    font-size: var(--text-body);
-    line-height: 1.5;
     text-wrap: pretty;
   }
 
   .highlights {
     display: grid;
     gap: var(--job-gap);
-    padding-inline-start: var(--job-indent);
+    padding-inline-start: 1.05em;
     list-style: "–  ";
   }
 
@@ -64,16 +60,13 @@ const { job } = Astro.props;
   }
 
   @media print {
-    .job {
-      --job-technologies-space: 1rem 0.875rem;
-    }
-
     .job,
     .highlights {
       display: block;
     }
 
     .technologies {
+      margin-block: 1rem 0.875rem;
       break-after: avoid;
     }
 

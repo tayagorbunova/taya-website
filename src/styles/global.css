@@ -20,7 +20,6 @@
   --color-text-resume: var(--cream-100);
   --color-surface-not-found: var(--olive-400);
   --color-text-not-found: var(--crimson-700);
-  --text-body: 1rem;
   --text-small: 0.9rem;
   --text-label: 0.875rem;
   --width-text: 40rem;
@@ -49,6 +48,7 @@ html {
 body {
   background-color: var(--color-background);
   color: var(--color-text);
+  font-family: var(--font-text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }

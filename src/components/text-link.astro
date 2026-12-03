@@ -15,12 +15,10 @@ const { decoration = "underline", ...attributes } = Astro.props;
 <style>
   a {
     --underline-color: color-mix(in oklch, currentcolor 50%, transparent);
-    --underline-thickness: 1px;
-    --underline-gap: 0.225em;
 
     text-decoration-color: var(--underline-color);
-    text-decoration-thickness: var(--underline-thickness);
-    text-underline-offset: var(--underline-gap);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.225em;
   }
 
   .plain {
