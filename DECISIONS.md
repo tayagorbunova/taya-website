@@ -116,6 +116,7 @@
 ## `src/page-transition/clicks.ts`
 
 - The second click of a double-click does nothing. The folder moves under the pointer, so that click would hit something else: closing with a double-click would open About.
+- Taps during a move do nothing, which the owner chose after trying it on an iPhone (2026-12-03). A move lasts under half a second, and the bookmarks get no clicks while they're in a view transition.
 - A click on the sheet is recognised by its position, because an element in a view transition gets no clicks: they land on `<main>` behind it. While the browser captures the transition, every click lands on `<html>`. Without both checks, a double-click on a bookmark closes the page it just opened.
 
 ## `package.json`
