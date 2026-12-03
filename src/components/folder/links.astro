@@ -134,9 +134,7 @@ import { PROFILES } from "@/data/profiles";
     display: none;
   }
 
-  @media (width > 64.5em),
-    (width >= 55em) and (orientation: landscape),
-    (width >= 55em) and (height < 53.125em) {
+  @media (--wide-layout) {
     .links {
       --link-size: 1.5rem;
       --link-name-gap: 0.3125rem;
@@ -238,9 +236,7 @@ import { PROFILES } from "@/data/profiles";
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    @media (width > 64.5em),
-      (width >= 55em) and (orientation: landscape),
-      (width >= 55em) and (height < 53.125em) {
+    @media (--wide-layout) {
       .name {
         transition: opacity 160ms ease-out;
       }

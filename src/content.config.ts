@@ -23,7 +23,6 @@ const resume = defineCollection({
   schema: z.strictObject({
     name: text,
     role: text,
-    email: z.email(),
     location: text,
     availability: text,
     summary: text,

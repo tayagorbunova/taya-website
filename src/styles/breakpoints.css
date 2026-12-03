@@ -1,0 +1,5 @@
+@custom-media --wide-layout (width > 64.5em),
+  (width >= 55em) and (orientation: landscape),
+  (width >= 55em) and (height < 53.125em);
+
+@custom-media --tall-portrait (width >= 40em) and (orientation: portrait) and (width <= 64.5em) and (height >= 53.125em);

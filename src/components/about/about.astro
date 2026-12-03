@@ -3,14 +3,13 @@ import type { CollectionEntry } from "astro:content";
 import Globe from "@/components/globe/globe.astro";
 import Prose from "@/components/prose.astro";
 import TextLink from "@/components/text-link.astro";
-import { LINKEDIN } from "@/data/profiles";
+import { EMAIL, LINKEDIN } from "@/data/profiles";
 
 type Props = {
   about: CollectionEntry<"about">["data"];
-  email: CollectionEntry<"resume">["data"]["email"];
 };
 
-const { about, email } = Astro.props;
+const { about } = Astro.props;
 ---
 
 <div class="about">
@@ -26,7 +25,7 @@ const { about, email } = Astro.props;
       <TextLink href={LINKEDIN.href} target="_blank">
         {LINKEDIN.label}
       </TextLink>{" "}
-      or by <TextLink href={`mailto:${email}`}>email</TextLink>.
+      or by <TextLink href={EMAIL.href}>email</TextLink>.
     </p>
   </div>
   <div class="map">

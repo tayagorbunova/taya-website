@@ -5,6 +5,10 @@
 - `inlineStylesheets` is `"always"`, so a preloaded page includes its styles. With separate files, Resume opened unstyled until its stylesheet arrived, for about 150ms when the server took 150ms. Source: [inlineStylesheets](https://docs.astro.build/en/reference/configuration-reference/#buildinlinestylesheets).
 - `trailingSlash` is `"never"`, so `Astro.url`, the canonical links and the sitemap say `/about`, like the folder's links. With the default, built pages report `/about/`. Astro doesn't redirect prerendered pages itself, so `vercel.json` sends `/about/` to `/about`. Sources: [trailingSlash](https://docs.astro.build/en/reference/configuration-reference/#trailingslash), [Vercel trailingSlash](https://vercel.com/docs/project-configuration/vercel-json#trailingslash).
 
+## `postcss.config.js`
+
+- The layout media queries are written once, as `@custom-media` in `src/styles/breakpoints.css`, so their shared edges sit together. No browser supports `@custom-media` yet, so `postcss-custom-media` writes the full query into each `@media (--wide-layout)` and `@media (--tall-portrait)` at build time. `@csstools/postcss-global-data` makes the definitions visible to every component's styles without importing it. Sources: [MDN compat data](https://github.com/mdn/browser-compat-data/blob/main/css/at-rules/custom-media.json), [postcss-custom-media](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-custom-media), [postcss-global-data](https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-global-data).
+
 ## `src/layouts/site.astro`
 
 - In windows larger than 1440×900, the wide layout grows as if zoomed, up to 1.6×, which the owner chose (2026-12-03). The root font size is multiplied by the window's size against 1440×900, so the folder, the text and the spacing grow together and follow the reader's own text size.
@@ -14,7 +18,6 @@
 
 ## `src/components/folder/folder.astro`
 
-- The wide-layout media query is repeated here, in `links.astro`, `src/layouts/site.astro`, `src/components/page-sheet.astro` and `src/components/resume/nameplate.astro`, because CSS can't share a media query. Change all five together.
 - The narrow scene is 20rem wide, 1.25rem more than the folder on each side, so the LinkedIn and GitHub tabs fit next to the folder with large text too. At 320px with normal text the folder isn't scaled.
 - During the motion the bookmarks are a copy on top of the cover, so the copy is cut at the folder's edge and `.tails` draws the hidden ends under the cover. Without this the folder's edge jumps by 5px on phones when a page opens and closes. There the tails reach 2px past the edge, under the copy, so rounding can't open a gap. A longer reach covers the bookmarks' labels for a frame in Safari's engine.
 - On wide layouts the bookmarks are cut by their own `clip-path` while they ride, not by their view transition group's. Firefox (159 and 161) draws nothing of a group whose `clip-path` lies wholly outside the group's box, and there the visible part is all past the box's right edge. Phones keep the cut on the group: cut on the element, its edge is drawn 1px soft during the motion in Chrome.

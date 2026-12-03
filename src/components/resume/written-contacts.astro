@@ -1,16 +1,10 @@
 ---
 import ContactIcon from "./contact-icon.astro";
-import { contactsOf } from "./contacts";
-
-type Props = {
-  email: string;
-};
+import { CONTACTS } from "./contacts";
 
 const PREFIX = /^(mailto:|https:\/\/(www\.)?)/;
 
-const { email } = Astro.props;
-
-const contacts = contactsOf(email).map((contact) => ({
+const contacts = CONTACTS.map((contact) => ({
   ...contact,
   text: contact.href.replace(PREFIX, "").replace(/\/$/, ""),
 }));

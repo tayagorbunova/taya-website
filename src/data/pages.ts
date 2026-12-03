@@ -15,6 +15,10 @@ export type Sheet = (typeof SHEETS)[number];
 
 export type SheetId = Sheet["id"];
 
+export function bookmarkColors(id: SheetId) {
+  return `--fill: var(--color-surface-${id}); --ink: var(--color-text-${id})`;
+}
+
 export function isBookmarked(id: string | undefined): id is PageId {
   return PAGES.some((page) => page.id === id);
 }

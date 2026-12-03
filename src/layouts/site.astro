@@ -118,7 +118,7 @@ const preview = new URL(PREVIEW.path, Astro.site);
     view-transition-name: page;
   }
 
-  @media (width >= 40em) and (orientation: portrait) and (width <= 64.5em) and (height >= 53.125em) {
+  @media (--tall-portrait) {
     html {
       --folder-zoom: 1.6;
       --folder-peek: 3rem;
@@ -126,9 +126,7 @@ const preview = new URL(PREVIEW.path, Astro.site);
     }
   }
 
-  @media (width > 64.5em),
-    (width >= 55em) and (orientation: landscape),
-    (width >= 55em) and (height < 53.125em) {
+  @media (--wide-layout) {
     html {
       --layout: beside;
       --scale-width: 1440px;
