@@ -4,7 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import sharedConfig from "taya-dev-standards/eslint";
 
 export default [
-  { ignores: ["dist/", ".astro/"] },
+  { ignores: ["dist/", ".astro/", ".claude/"] },
 
   ...astro.configs.recommended,
 
