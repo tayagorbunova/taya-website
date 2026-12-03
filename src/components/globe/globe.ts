@@ -82,12 +82,18 @@ export function startGlobe(globe: HTMLElement) {
     labels.forEach((label, index) => label.toggleAttribute("data-selected", index === step));
   }
 
+  function showPlaying(isPlaying: boolean) {
+    play.dataset["state"] = isPlaying ? "playing" : "paused";
+    play.setAttribute("aria-label", isPlaying ? "Pause the globe" : "Play the globe");
+  }
+
   const tour = createTour({
     stops: route.map((id) => ({ id, pose: poseAt(townOf(id)!.place) })),
     start: isStill ? route.length - 1 : 0,
     turnSeconds: isStill ? 0 : TURN_SECONDS,
     onMove: draw,
     onSelect: select,
+    onFinish: () => showPlaying(false),
   });
 
   const press = createPress(ball, {
@@ -156,21 +162,14 @@ export function startGlobe(globe: HTMLElement) {
     }
   }
 
-  function showPlaying(isPlaying: boolean) {
-    play.dataset["state"] = isPlaying ? "playing" : "paused";
-    play.setAttribute("aria-label", isPlaying ? "Pause the globe" : "Play the globe");
-  }
-
   function togglePlay() {
-    const isPlaying = play.dataset["state"] === "playing";
-
-    if (isPlaying) {
+    if (tour.isPlaying) {
       tour.pause();
     } else {
       tour.play();
     }
 
-    showPlaying(!isPlaying);
+    showPlaying(tour.isPlaying);
   }
 
   function keepStill(isStill: boolean) {

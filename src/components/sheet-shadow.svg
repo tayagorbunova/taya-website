@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1260" viewBox="0 0 420 420">
+  <filter
+    id="shadow"
+    x="0"
+    y="0"
+    width="420"
+    height="420"
+    filterUnits="userSpaceOnUse"
+    color-interpolation-filters="sRGB"
+  >
+    <feGaussianBlur in="SourceAlpha" stdDeviation="0.5" result="edge-blur" />
+    <feFlood flood-opacity="0.14" />
+    <feComposite in2="edge-blur" operator="in" result="edge" />
+
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+    <feOffset dy="1" result="near-blur" />
+    <feFlood flood-opacity="0.08" />
+    <feComposite in2="near-blur" operator="in" result="near" />
+
+    <feGaussianBlur in="SourceAlpha" stdDeviation="36" />
+    <feOffset dx="-6" dy="10" result="far-blur" />
+    <feFlood flood-opacity="0.035" />
+    <feComposite in2="far-blur" operator="in" result="far" />
+
+    <feMerge>
+      <feMergeNode in="far" />
+      <feMergeNode in="near" />
+      <feMergeNode in="edge" />
+    </feMerge>
+  </filter>
+  <polygon points="120,120 252,120 300,168 300,300 120,300" filter="url(#shadow)" />
+</svg>

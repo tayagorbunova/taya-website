@@ -11,6 +11,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "resume-pdf": "astro build && node scripts/resume-pdf.ts",
     "check": "astro check",
     "lint": "astro sync && eslint --max-warnings 0 . && stylelint \"**/*.{css,astro}\" && prettier --check .",
     "format": "prettier --write ."
@@ -33,6 +34,8 @@
     "eslint-import-resolver-typescript": "4.4.5",
     "eslint-plugin-astro": "3.2.1",
     "eslint-plugin-react-hooks": "7.1.1",
+    "pdf-lib": "1.17.1",
+    "playwright": "1.65.2",
     "postcss-html": "2.0.0",
     "prettier": "3.9.10",
     "prettier-plugin-astro": "1.1.2",

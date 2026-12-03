@@ -27,7 +27,7 @@ const { page } = Astro.props;
         <path d="M5 5l14 14M19 5L5 19" vector-effect="non-scaling-stroke"></path>
       </svg>
     </a>
-    <div class="text" role="region" aria-label={page.label} tabindex="0">
+    <div class="page-text" role="region" aria-label={page.label} tabindex="0">
       <div class="content">
         <div class="bar">
           <div class="bookmark">
@@ -52,24 +52,14 @@ const { page } = Astro.props;
   }
 
   .shadow {
-    position: absolute;
-    inset: 0;
-    filter: drop-shadow(0 0 0.5px oklch(0% 0 0 / 14%)) drop-shadow(0 1px 3px oklch(0% 0 0 / 8%))
-      drop-shadow(-6px 10px 30px oklch(0% 0 0 / 5%));
-  }
+    --shadow-reach: 7.5rem;
 
-  .shadow::before {
-    content: "";
     position: absolute;
     inset: 0;
-    background-color: var(--color-surface);
-    clip-path: polygon(
-      0 0,
-      calc(100% - var(--fold-size)) 0,
-      100% var(--fold-size),
-      100% 100%,
-      0 100%
-    );
+    border-image-source: url("./sheet-shadow.svg");
+    border-image-slice: 504;
+    border-image-width: calc(var(--shadow-reach) + var(--fold-size));
+    border-image-outset: var(--shadow-reach);
   }
 
   .page-sheet {
@@ -83,16 +73,17 @@ const { page } = Astro.props;
     font-family: var(--font-text);
   }
 
-  .text {
+  .page-text {
     --text-size: 1.125rem;
     --edge: min(2.25rem, 6cqi);
     --text-padding: 1.5rem var(--edge) var(--edge);
+    --fade-size: min(64px, 12dvh);
 
     height: 100%;
     padding: var(--text-padding);
     overflow-y: auto;
     overscroll-behavior: contain;
-    scroll-padding-block: 64px;
+    scroll-padding-block: var(--fade-size);
     scrollbar-width: none;
     font-size: var(--text-size);
     line-height: 1.6;
@@ -100,7 +91,7 @@ const { page } = Astro.props;
   }
 
   @supports (animation-timeline: scroll(self)) {
-    .text {
+    .page-text {
       mask: linear-gradient(
         to bottom,
         transparent,
@@ -113,8 +104,8 @@ const { page } = Astro.props;
         fade-bottom 1s linear both;
       animation-timeline: scroll(self);
       animation-range:
-        0 64px,
-        calc(100% - 64px) 100%;
+        0 var(--fade-size),
+        calc(100% - var(--fade-size)) 100%;
     }
   }
 
@@ -132,13 +123,13 @@ const { page } = Astro.props;
 
   @keyframes fade-top {
     to {
-      --fade-top: 64px;
+      --fade-top: var(--fade-size);
     }
   }
 
   @keyframes fade-bottom {
     from {
-      --fade-bottom: 64px;
+      --fade-bottom: var(--fade-size);
     }
 
     to {
@@ -146,7 +137,7 @@ const { page } = Astro.props;
     }
   }
 
-  .text:focus-visible {
+  .page-text:focus-visible {
     outline: var(--focus-ring-width) solid var(--color-text);
     outline-offset: calc(-2 * var(--focus-ring-width));
   }
@@ -193,7 +184,6 @@ const { page } = Astro.props;
     width: var(--fold-size);
     height: var(--fold-size);
     color: var(--color-text);
-    -webkit-tap-highlight-color: transparent;
   }
 
   @media (hover: hover) {
@@ -288,6 +278,13 @@ const { page } = Astro.props;
       pointer-events: none;
     }
 
+    @media (scripting: none) {
+      .back:not(:focus-visible) {
+        clip-path: none;
+        pointer-events: auto;
+      }
+    }
+
     .back-label {
       display: inline;
     }
@@ -341,7 +338,7 @@ const { page } = Astro.props;
       mask: none;
     }
 
-    .text {
+    .page-text {
       --text-padding: 0 3.225rem;
 
       height: auto;

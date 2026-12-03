@@ -3,6 +3,7 @@ export const SCENE = ".scene";
 export const CV = ".folder .sheet";
 export const BOOKMARK = ".bookmark";
 export const PAGE = ".page";
+export const PAGE_TEXT = ".page-text";
 
 export const root = document.documentElement;
 

@@ -1,6 +1,6 @@
 import { swapFunctions } from "astro:transitions/client";
 import { isBookmarked, SHEETS, type PageId } from "@/data/pages";
-import { BOOKMARK, find, isPullUp, PAGE, pageOf, root, SCENE } from "./elements";
+import { BOOKMARK, find, isPullUp, PAGE, PAGE_TEXT, pageOf, root, SCENE } from "./elements";
 import { pathOf, pinsOf, stackPathOf } from "./path";
 import { preloadedPage, preloadPages } from "./preload";
 import { SETTLED } from "./settled";
@@ -69,6 +69,10 @@ function bookmarkOf(page: PageId) {
 
 function returnFocusFrom(page: string) {
   return isBookmarked(page) ? bookmarkOf(page) : find(BOOKMARK);
+}
+
+function focusPage(options: Pick<FocusOptions, "focusVisible">) {
+  document.querySelector<HTMLElement>(PAGE_TEXT)?.focus({ ...options, preventScroll: true });
 }
 
 function swapRoot(newDocument: Document) {
@@ -172,6 +176,7 @@ document.addEventListener("astro:before-swap", (event) => {
     const oldPage = document.querySelector(PAGE);
     const oldRect = oldPage?.getBoundingClientRect();
     const isReading = oldPage?.contains(document.activeElement);
+    const focusVisible = document.activeElement?.matches(":focus-visible") ?? false;
 
     finishMoves();
     swapRoot(newDocument);
@@ -192,10 +197,12 @@ document.addEventListener("astro:before-swap", (event) => {
       move(change, oldRect, viewTransition);
     }
 
-    const toFocus = pageOf(root) ?? from;
-
-    if (isReading && toFocus !== undefined) {
-      returnFocusFrom(toFocus).focus();
+    if (pageOf(root) !== undefined) {
+      focusPage({ focusVisible });
+    } else if (isReading && from !== undefined) {
+      returnFocusFrom(from).focus();
     }
   };
 });
+
+focusPage({ focusVisible: false });
