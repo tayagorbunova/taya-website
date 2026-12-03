@@ -25,6 +25,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open the home page, click or tap the Resume bookmark, then press Space, Page Down, ↓ or End.
 - **Visitor sees:** nothing moves. Focus stays on the bookmark (on the page body in WebKit). Page Down works only after clicking inside the text.
 - **Should see:** the page scrolls straight away, as it does with the mouse wheel or touch.
+- **Status:** fixed; opening a page puts focus on its text.
 
 ### Two globe towns can't be picked
 
@@ -33,6 +34,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open About, pause the globe, then click or tap St. Petersburg's dot and Batumi's dot.
 - **Visitor sees:** Moscow's dot covers St. Petersburg's, and Tbilisi's dot leaves 3px of Batumi's, so the click picks the neighbour. axe's target-size rule (WCAG 2.2, 2.5.8) also flags Vladivostok and Yekaterinburg as partly covered. Tab still reaches all nine towns. Lighthouse's touch-target check flags four dots too, which puts About at 97 for accessibility.
 - **Should see:** every town can be picked by mouse and touch.
+- **Status:** works as it is. A click or tap picks the dot nearest the pointer, not the button on top, so only tools that go by the top button fail. Taya picks Batumi and Tbilisi fine on her phone (2026-12-03). axe and Lighthouse still flag the dots.
 
 ### One line of text at 400% zoom
 
@@ -41,6 +43,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open About in a 1280×800 window and zoom to 400%.
 - **Visitor sees:** the page's tab and the bookmarks fill most of the height, so one line of text shows at a time. On the 404 page the bookmarks cut through "Nothing here". Nothing overflows sideways, so WCAG's reflow rule passes.
 - **Should see:** several lines of text at once.
+- **Status:** fixed; the fades are at most 12% of the window's height, so three to four lines are readable at 400%.
 
 ## Layout
 
@@ -51,6 +54,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open `/resume` in a 2560×1440 window.
 - **Visitor sees:** the folder stays 280px wide left of centre. The page sits 24px from the right edge and grows to 1312px, so the dates sit far from their text. The gap between folder and page is 175px at 1280, 208px at 1440, 363px at 1920, 513px at 2560 and 953px at 3440.
 - **Should see:** the folder and the page read as one group at every width.
+- **Status:** fixed; above 1440×900 the folder and page grow together up to 1.6×, the page stops at 52rem wide and the gap at 8rem, and spare room is shared on both sides (Taya chose Scaled in the lab).
 
 ### Home folder looks small on large screens
 
@@ -59,6 +63,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open the home page in a 2560×1440 window.
 - **Visitor sees:** the folder is 280px wide at every desktop size.
 - **Should see:** Taya's choice; it may be right as it is.
+- **Status:** fixed with the finding above; the folder grows with the window, to 448px at 2560×1440.
 
 ## Navigation
 
@@ -69,6 +74,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** turn JavaScript off, open `/about` in a 1440×900 window, and try to get back to the home folder with the mouse.
 - **Visitor sees:** clicking the folder, clicking outside and Esc do nothing, because they need JavaScript. "Back to the folder" shows only on keyboard focus (five Tabs, then Enter works). Only the browser's Back button returns home, and not after a direct visit.
 - **Should see:** a mouse path back to the folder, as phones have with the folded corner. Or Taya decides that's fine with JavaScript off.
+- **Status:** fixed; with JavaScript off, wide layouts show "Back to the folder" at the sheet's top right. With JavaScript on it still shows only on keyboard focus.
 
 ### iPad sideways has no way to a bookmark
 
@@ -77,6 +83,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** hold the iPad sideways, open the home page, and try to open Resume.
 - **Visitor sees:** the bookmarks show only on hover, so they never appear. A tap on the folder opens About, and Resume needs a second tap from there.
 - **Should see:** every bookmark one tap away. Taya suggests showing the bookmarks in full on touch screens; the look goes to the lab first.
+- **Status:** fixed; on wide screens that can't hover the bookmarks rest fully out and the cover stays closed (Taya's choice, without the lab).
 
 ## Globe
 
@@ -87,6 +94,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open About, drag the globe to another part of the world, and let go.
 - **Visitor sees:** the globe follows the finger, then turns straight back to the town it was on. The tour carries on from its current stop when the drag ends.
 - **Should see:** Taya's choice of what a drag leaves behind, such as staying put for a while, carrying on from the nearest town, or pausing.
+- **Status:** fixed; after a drag the globe stays where it was left for 4 seconds, then carries on with its tour (Taya chose Stay put).
 
 ### A dark box flashes when you tap the globe
 
@@ -95,6 +103,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open About and tap a town's dot.
 - **Visitor sees:** a dark box around the tapped spot. It looks like Safari's own tap highlight: the dots and the pause button are buttons, and only the folder and the folded corner turn the highlight off.
 - **Should see:** no browser highlight on any tappable part of the site.
+- **Status:** fixed; `global.css` turns the highlight off for the whole site.
 
 ## Speed on real phones
 
@@ -105,6 +114,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open About, close it with the folded corner, then open Resume and switch to About.
 - **Visitor sees:** the moves stutter a little; not badly, but clearly less smooth than on the iPhone or a desktop.
 - **Should see:** moves as smooth as on the iPhone. Round 2 kept 60 frames a second in Chrome with the CPU 6 times slower, so the cause is more likely the phone's drawing than the scripts. Record the moves on the phone itself through Chrome's remote debugging over USB.
+- **Status:** improved; the sheet's shadow filter was redrawn every frame of a move. It's now a picture, which halves the frames dropped when opening and switching pages on the phone (Taya chose the Crisp edge strength). Even with no shadow at all 13–19% still drop at 120 Hz.
 
 ### The globe uses battery while idle
 
@@ -113,6 +123,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open About and leave the globe on screen for about 6 minutes, with the phone unlocked.
 - **Visitor sees:** the battery fell from 34% to 32%, and the phone got slightly warm.
 - **Should see:** no more drain than the screen alone. Round 2 measured the globe at 5–6% of a 4-times-slower main thread, so compare with the same 6 minutes on the home page, where the globe isn't drawn.
+- **Status:** fixed; the globe tours its route twice, about 42 seconds, then pauses on Dubai and the play button starts two more rounds. On a 4-times-slower main thread the globe took about 20% while touring and takes 1% once paused, against 0.3% on Home (Taya chose two rounds).
 
 ## Build and files
 
@@ -123,6 +134,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open any page with the console open and wait three seconds.
 - **Visitor sees:** a warning that `/_astro/fonts/c9f987a5c9313a47.woff2` was preloaded but not used within a few seconds. The font downloads once and is used.
 - **Should see:** a clean console. Check once in real Safari.
+- **Status:** works as it is. WebKit fetches same-site fonts in no-cors mode, so it can't use the CORS preload that Chrome and Firefox use, and on repeat visits it downloads the 20KB font a second time. Removing the preload would clear the warning but start the font 5–20ms later in every browser, more on slow networks (Taya chose to leave it, 2026-12-03).
 
 ### Resume PDF names headless Chrome as its creator
 
@@ -131,12 +143,13 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - **Steps:** open the PDF's document properties.
 - **Visitor sees:** title "Resume | Taya Gorbunova", no author, and Creator set to the HeadlessChrome 158 user agent. Nothing else private is in the file.
 - **Should see:** Taya as author, a title that reads well as a document, and no browser string.
+- **Status:** fixed; `pnpm resume-pdf` prints the PDF and labels it "Taya Gorbunova, Product Engineer" by Taya Gorbunova, with no creator or producer.
 
 ## To confirm by eye
 
-- **Frosted cover:** headless Firefox (159 and real 161) and WebKit draw the photo, note and CV under the cover sharp, and the About label shows; Chrome blurs them. Round 2: real Safari 26.5 blurs it like Chrome, so in Safari the sharp cover was only how WebKit takes screenshots. Open the home page once in Firefox; if it's sharp there, it becomes a finding.
-- **Closing by tapping the folder:** in WebKit at 390×844 the tap landed on the Resume bookmark, which covers most of the folder strip that shows under an open page. Try it on the iPhone in round 3.
-- **SKB Kontur link:** `https://kontur.ru/` refused the script with 403; open it once by hand.
+- **Frosted cover:** headless Firefox (159 and real 161) and WebKit draw the photo, note and CV under the cover sharp, and the About label shows; Chrome blurs them. Round 2: real Safari 26.5 blurs it like Chrome, so in Safari the sharp cover was only how WebKit takes screenshots. Open the home page once in Firefox; if it's sharp there, it becomes a finding. Done 2026-12-03: Taya saw it look right in Firefox, so the sharp cover was only how headless Firefox takes screenshots.
+- **Closing by tapping the folder:** in WebKit at 390×844 the tap landed on the Resume bookmark, which covers most of the folder strip that shows under an open page. Try it on the iPhone in round 3. Done 2026-12-03: on Taya's iPhone a tap on the folder strip closes the page.
+- **SKB Kontur link:** `https://kontur.ru/` refused the script with 403; open it once by hand. Done 2026-12-03: in a real browser it opens Kontur's home page with no redirect.
 
 ## Not covered yet
 
@@ -145,7 +158,7 @@ Devices in round 3: Taya's iPhone and iPad in Safari, and her Nothing Phone in C
 - Safari's console, which safaridriver can't read, so the font preload warning above is still unchecked in real Safari.
 - The iPad upright size (820×1180) in real Safari, which doesn't fit its 851px-tall window.
 - Round 3's Content checks: proofreading, the CV, the PDF's wording, search previews and favicons.
-- Whether the device steps Taya didn't flag passed, including VoiceOver, TalkBack and closing by tapping the folder.
+- Whether the device steps Taya didn't flag passed, including VoiceOver and TalkBack.
 - Everything in round 4, and section 10's offline, mouse-and-touch, translation and reader checks.
 
 ## Passed in round 1

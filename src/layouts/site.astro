@@ -130,22 +130,42 @@ const preview = new URL(PREVIEW.path, Astro.site);
     (width >= 55em) and (height < 53.125em) {
     html {
       --layout: beside;
+      --scale-width: 1440px;
+      --scale-height: 900px;
+      --largest-scale: 1.6;
+      --window-scale: clamp(
+        1,
+        min(100vw / var(--scale-width), 100dvh / var(--scale-height)),
+        var(--largest-scale)
+      );
       --bookmarks-width: 5.125rem;
       --page-margin: 1.5rem;
+      --page-widest: 52rem;
+      --group-gap: 8rem;
       --page-height: calc(100dvh - 2 * var(--page-margin));
       --page-covered: 0px;
       --page-fit: min(
         56vw,
         var(--page-height) / 1.06,
-        100vw - var(--folder-width) - var(--bookmarks-width) - 3 * var(--page-margin)
+        100vw - var(--folder-width) - var(--bookmarks-width) - 3 * var(--page-margin),
+        var(--page-widest)
       );
       --page-width: var(--page-fit);
-      --page-away: calc(100% + 72px);
+      --page-room: calc(
+        100vw - var(--page-margin) - var(--page-width) - var(--folder-width) -
+          var(--bookmarks-width)
+      );
+      --page-shift: min(var(--page-room) / 2 - var(--group-gap), (100vw - var(--scale-width)) / 2);
+      --page-end: calc(var(--page-margin) + max(0px, var(--page-shift)));
+      --page-away: calc(100% + var(--page-end) + 48px);
       --page-growth: cubic-bezier(0.25, 0.1, 0.25, 1);
       --opening-time: 400ms;
       --closing-time: 300ms;
       --bookmarks-clip: none;
       --folder-edge-cut: inset(-2.5rem -10rem -2.5rem 100%);
+
+      /* stylelint-disable-next-line rule-selector-property-disallowed-list, declaration-property-unit-allowed-list -- multiplies the reader's text size, never replaces it */
+      font-size: calc(100% * var(--window-scale));
     }
 
     @supports (width: round(down, 1px, 1px)) {
@@ -159,7 +179,7 @@ const preview = new URL(PREVIEW.path, Astro.site);
     }
 
     .page {
-      inset-inline: auto var(--page-margin);
+      inset-inline: auto var(--page-end);
     }
   }
 
