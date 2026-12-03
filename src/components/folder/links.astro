@@ -30,6 +30,7 @@ import { PROFILES } from "@/data/profiles";
     --link-gap: 0.25rem;
     --link-fill: oklch(80% 0.008 248 / 30%);
     --link-fill-pressed: oklch(72% 0.01 248 / 45%);
+    --link-edge: oklch(100% 0 0 / 45%);
     --link-zoom: calc(var(--scale, 1) * var(--folder-zoom));
 
     display: grid;
@@ -73,7 +74,7 @@ import { PROFILES } from "@/data/profiles";
   .link::before {
     z-index: -1;
     inset: 0;
-    border: 1px solid oklch(100% 0 0 / 45%);
+    border: 1px solid var(--link-edge);
     border-inline-start: 0;
     border-radius: inherit;
     background-color: var(--link-fill);
