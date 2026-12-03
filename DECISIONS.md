@@ -178,3 +178,9 @@
 - Opening or switching to a sheet puts focus on its text, and so does a direct visit. Space, Page Down and the arrow keys scroll the focused element's scroll box, and only the sheet's text scrolls on this site. With focus left on the bookmark or the body, the keys did nothing.
 - The sheet's text shows its focus ring only when the element that started the change showed one, so a click or tap leaves no ring. Safari's engine rings an element focused by script after a click, because a clicked link doesn't take focus there. The `focusVisible` option of `focus()` needs Chrome 145, Firefox 104 or Safari 18.4; older browsers ignore it and choose for themselves. Source: [focus()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus).
 - Closing a sheet while reading it puts focus on that sheet's bookmark. The 404 sheet has no bookmark, so closing it puts focus on the folder's first bookmark, the folder's first stop in the tab order.
+
+## `src/analytics.ts`
+
+- Analytics uses the package's generic `inject()`, not its Astro component (`@vercel/analytics/astro`). The component renders a `<vercel-analytics>` element meant for `<head>`, but the HTML parser moves unknown elements into `<body>`. `swap.ts` never replaces the body, so the component counted only the first page load. The injected script counts each `pushState` and `popstate`, so every page switch, back and forward is one view. Source: [Vercel Web Analytics package](https://vercel.com/docs/analytics/package).
+- The script tag that `inject()` adds to `<head>` is removed on the first page switch, because the new page's head doesn't have it. The script has already run by then, so tracking continues.
+- `PUBLIC_VERCEL_OBSERVABILITY_BASEPATH` and `PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG` are set by Vercel, not this repo. They're passed to `inject()` the same way the package's Astro component passes them (`dist/astro/index.astro` in `@vercel/analytics` 2.0.1).
