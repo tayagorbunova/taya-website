@@ -1,3 +1,10 @@
+export const EMAIL = {
+  label: "Email",
+  href: "mailto:gorbunovataisia@gmail.com",
+  viewBox: "0 0 16 16",
+  icon: "M2.2 3.2h11.6a1 1 0 0 1 1 1v7.6a1 1 0 0 1-1 1H2.2a1 1 0 0 1-1-1V4.2a1 1 0 0 1 1-1ZM1.6 4.3 8 9l6.4-4.7",
+};
+
 export const LINKEDIN = {
   label: "LinkedIn",
   href: "https://www.linkedin.com/in/tayagorbunova/",

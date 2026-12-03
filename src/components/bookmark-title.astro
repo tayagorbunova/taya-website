@@ -1,5 +1,5 @@
 ---
-import type { Sheet } from "@/data/pages";
+import { bookmarkColors, type Sheet } from "@/data/pages";
 
 type Props = {
   page: Sheet;
@@ -8,10 +8,7 @@ type Props = {
 const { page } = Astro.props;
 ---
 
-<h2
-  class="bookmark-title"
-  style={`--fill: var(--color-surface-${page.id}); --ink: var(--color-text-${page.id})`}
->
+<h2 class="bookmark-title" style={bookmarkColors(page.id)}>
   {page.label}
 </h2>
 
@@ -35,7 +32,7 @@ const { page } = Astro.props;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
-    filter: drop-shadow(-1.5px 2px 2px oklch(0% 0 0 / 16%));
+    filter: var(--shadow-bookmark);
   }
 
   @media (forced-colors: active) {

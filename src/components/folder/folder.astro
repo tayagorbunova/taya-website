@@ -7,7 +7,7 @@ import HandwritingSecond from "./handwriting-second.svg";
 import HandwritingThird from "./handwriting-third.svg";
 import Links from "./links.astro";
 import polaroid from "./polaroid.png";
-import { PAGES, type PageId } from "@/data/pages";
+import { PAGES, bookmarkColors, type PageId } from "@/data/pages";
 
 type Props = {
   current?: PageId | undefined;
@@ -31,9 +31,7 @@ const { current } = Astro.props;
       <nav aria-label="Sections">
         <ul class="bookmarks">
           {PAGES.map((page) => (
-            <li
-              style={`--fill: var(--color-surface-${page.id}); --ink: var(--color-text-${page.id})`}
-            >
+            <li style={bookmarkColors(page.id)}>
               <a
                 class="bookmark"
                 href={`/${page.id}`}
@@ -46,7 +44,7 @@ const { current } = Astro.props;
         </ul>
         <div class="tails" aria-hidden="true">
           {PAGES.map((page) => (
-            <span class="tail" style={`--fill: var(--color-surface-${page.id})`} />
+            <span class="tail" style={bookmarkColors(page.id)} />
           ))}
         </div>
       </nav>
@@ -126,9 +124,7 @@ const { current } = Astro.props;
       );
   }
 
-  @media (width > 64.5em),
-    (width >= 55em) and (orientation: landscape),
-    (width >= 55em) and (height < 53.125em) {
+  @media (--wide-layout) {
     .frame {
       --scene-width: 32.5rem;
       --scene-height: 33.75rem;
@@ -251,9 +247,7 @@ const { current } = Astro.props;
     inset: 0;
   }
 
-  @media (width > 64.5em),
-    (width >= 55em) and (orientation: landscape),
-    (width >= 55em) and (height < 53.125em) {
+  @media (--wide-layout) {
     .folder {
       --folder-text-label: 0.6375rem;
     }
@@ -351,9 +345,7 @@ const { current } = Astro.props;
     background-color: var(--color-surface);
   }
 
-  @media (width > 64.5em),
-    (width >= 55em) and (orientation: landscape),
-    (width >= 55em) and (height < 53.125em) {
+  @media (--wide-layout) {
     .paper {
       inset: var(--cv-top) var(--cv-right) 0 auto;
       width: var(--path-length, auto);
@@ -654,7 +646,7 @@ const { current } = Astro.props;
     color: var(--ink);
     font-family: var(--font-text);
     text-decoration: none;
-    filter: drop-shadow(-1.5px 2px 2px oklch(0% 0 0 / 16%));
+    filter: var(--shadow-bookmark);
     pointer-events: auto;
     translate: 0 calc(-1 * var(--lift));
     outline-offset: calc(var(--focus-ring-offset) / var(--scale, 1));
@@ -724,7 +716,7 @@ const { current } = Astro.props;
     inset-inline-start: calc(1.75rem + var(--n) * 5.4375rem);
     width: 5.125rem;
     background-color: var(--fill);
-    filter: drop-shadow(-1.5px 2px 2px oklch(0% 0 0 / 16%));
+    filter: var(--shadow-bookmark);
   }
 
   .links {
@@ -739,9 +731,7 @@ const { current } = Astro.props;
     transition: visibility var(--move-time);
   }
 
-  @media (width > 64.5em),
-    (width >= 55em) and (orientation: landscape),
-    (width >= 55em) and (height < 53.125em) {
+  @media (--wide-layout) {
     .bookmarks {
       inset: 0;
       height: auto;
@@ -831,9 +821,7 @@ const { current } = Astro.props;
       transition: translate 200ms cubic-bezier(0.215, 0.61, 0.355, 1);
     }
 
-    @media (width > 64.5em),
-      (width >= 55em) and (orientation: landscape),
-      (width >= 55em) and (height < 53.125em) {
+    @media (--wide-layout) {
       :global(html:not([data-page])) .bookmark {
         transition: translate var(--folder-speed) var(--folder-ease-spring);
         transition-delay: calc(

@@ -24,10 +24,10 @@ const { resume } = Astro.props;
       location={resume.location}
       availability={resume.availability}
     >
-      <ContactIcons slot="contacts" email={resume.email} spacing="tight" />
+      <ContactIcons slot="contacts" spacing="tight" />
     </Nameplate>
     <div class="contacts">
-      <WrittenContacts email={resume.email} />
+      <WrittenContacts />
     </div>
     <p class="summary">
       <Prose text={resume.summary} />

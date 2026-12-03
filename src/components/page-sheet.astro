@@ -233,9 +233,7 @@ const { page } = Astro.props;
     overflow: visible;
   }
 
-  @media (width > 64.5em),
-    (width >= 55em) and (orientation: landscape),
-    (width >= 55em) and (height < 53.125em) {
+  @media (--wide-layout) {
     .shadow {
       display: none;
     }
