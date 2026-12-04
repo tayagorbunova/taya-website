@@ -4,6 +4,7 @@
 
 - `inlineStylesheets` is `"always"`, so every page carries its styles in its own HTML and the preloader in `preload.ts` can skip waiting for stylesheets. With separate files, Resume opened unstyled until its stylesheet arrived: about 150ms when the server took 150ms. Source: [inlineStylesheets](https://docs.astro.build/en/reference/configuration-reference/#buildinlinestylesheets).
 - `trailingSlash` is `"never"`, so `Astro.url`, the canonical links and the sitemap say `/about`. With the default, built pages report `/about/`. Astro doesn't redirect prerendered pages, so `vercel.json` sends `/about/` to `/about`. Sources: [trailingSlash](https://docs.astro.build/en/reference/configuration-reference/#trailingslash), [Vercel trailingSlash](https://vercel.com/docs/project-configuration/vercel-json#trailingslash).
+- `vite.build.cssTarget` is Vite 8's default browser list. Astro builds with `target: "esnext"`, and Vite uses the build target for CSS too. Without `cssTarget`, Lightning CSS, which minifies the CSS, adds no browser prefixes. The folder's frosted cover then loses its blur in Safari before 18. In Chrome before 120, the folder's masks and the sheet's scroll fade don't apply. Vite moves its list with each major version, so update this one with it. Source: [cssTarget](https://vite.dev/config/build-options#build-csstarget).
 
 ## `stylelint.config.js`
 
@@ -101,7 +102,7 @@
 - `data-change` is set before the view transition starts. If the bookmarks get their transition name later, Chrome leaves them out of the first and last frame.
 - `data-change` is set before the old sheet is removed. Removing a focused element makes the browser update styles at once, so a later `data-change` starts the folder without its transition.
 - Running moves finish before the view transition starts, because the browser drops `:hover` while it captures.
-- Astro adds a new `.astro-route-announcer` after each navigation and relies on the body being replaced, so the swap removes the old ones.
+- Astro adds a new `.astro-route-announcer` after each navigation and relies on the body being replaced, so the swap removes the old ones. The class isn't documented, and no swap function handles it. If Astro renames it, the old announcers pile up at the end of the page. A screen reader reading the whole page then reads out every old title.
 - Opening a sheet, or visiting it directly, puts focus on its text. Space, Page Down and the arrow keys scroll the focused element's scroll box, and only the sheet's text scrolls on this site. With focus left on the bookmark or the body, the keys did nothing.
 - The sheet's text shows its focus ring only when the element that started the change showed one. Safari's engine rings an element focused by script after a click, because a clicked link doesn't take focus there. The `focusVisible` option of `focus()` needs Chrome 145, Firefox 104 or Safari 18.4; older browsers choose for themselves. Source: [focus()](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus).
 
