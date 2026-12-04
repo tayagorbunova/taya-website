@@ -41,15 +41,7 @@ const BARCODE_WIDTH = BARS_AND_GAPS.reduce((total, width) => total + width, 0);
     --pass-white: oklch(99.67% 0.0054 95.1);
     --pass-navy: oklch(28.83% 0.0503 265.9);
     --pass-inset: 1.375rem;
-    --pass-gap: 0.25rem;
     --pass-route-gap: 0.1875rem;
-    --pass-details-gap: 0.5rem;
-    --pass-stub-padding: 0.375rem 0.375rem 0.4375rem;
-    --pass-text-header: 0.3125rem;
-    --pass-text-code: 0.9375rem;
-    --pass-text-city: 0.2625rem;
-    --pass-text-details: 0.3rem;
-    --pass-text-seat: 0.5rem;
 
     display: grid;
     grid-template-columns: 1fr 2.125rem;
@@ -61,14 +53,13 @@ const BARCODE_WIDTH = BARS_AND_GAPS.reduce((total, width) => total + width, 0);
       0 0 0 0.5px oklch(0% 0 0 / 8%),
       -1px 1.5px 2px oklch(0% 0 0 / 16%);
     color: var(--crimson-700);
-    font-family: var(--font-text);
   }
 
   .header {
     padding-inline-start: var(--pass-inset);
     background-color: var(--crimson-700);
     color: var(--pass-white);
-    font-size: var(--pass-text-header);
+    font-size: 0.3125rem;
     font-weight: 500;
     line-height: 2.2;
     letter-spacing: 0.16em;
@@ -78,7 +69,7 @@ const BARCODE_WIDTH = BARS_AND_GAPS.reduce((total, width) => total + width, 0);
   .body {
     display: grid;
     align-content: center;
-    gap: var(--pass-gap);
+    gap: 0.25rem;
     padding-inline-start: var(--pass-inset);
   }
 
@@ -91,7 +82,7 @@ const BARCODE_WIDTH = BARS_AND_GAPS.reduce((total, width) => total + width, 0);
   }
 
   .code {
-    font-size: var(--pass-text-code);
+    font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1;
     letter-spacing: 0.02em;
@@ -106,7 +97,7 @@ const BARCODE_WIDTH = BARS_AND_GAPS.reduce((total, width) => total + width, 0);
   }
 
   .city {
-    font-size: var(--pass-text-city);
+    font-size: 0.2625rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     opacity: 0.75;
@@ -114,9 +105,9 @@ const BARCODE_WIDTH = BARS_AND_GAPS.reduce((total, width) => total + width, 0);
 
   .details {
     display: flex;
-    gap: var(--pass-details-gap);
+    gap: 0.5rem;
     color: var(--pass-navy);
-    font-size: var(--pass-text-details);
+    font-size: 0.3rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     opacity: 0.7;
@@ -128,12 +119,12 @@ const BARCODE_WIDTH = BARS_AND_GAPS.reduce((total, width) => total + width, 0);
     grid-column: 2;
     grid-template-rows: auto 1fr;
     gap: var(--pass-route-gap);
-    padding: var(--pass-stub-padding);
+    padding: 0.375rem 0.375rem 0.4375rem;
     background-color: var(--rose-200);
   }
 
   .seat {
-    font-size: var(--pass-text-seat);
+    font-size: 0.5rem;
     font-weight: 600;
     text-align: center;
   }

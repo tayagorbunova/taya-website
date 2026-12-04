@@ -35,20 +35,14 @@ const { about } = Astro.props;
 
 <style>
   .about {
-    --about-gap: 1.5rem;
-
     display: grid;
     grid-template: auto minmax(0, 1fr) auto minmax(0, 6fr) / minmax(0, 1fr);
   }
 
   .summary {
-    --summary-gap: 0.5em;
-
     display: grid;
-    gap: var(--summary-gap);
+    gap: 0.5em;
     max-width: var(--width-text);
-    font-size: var(--text-body);
-    line-height: 1.5;
     text-wrap: pretty;
   }
 
@@ -56,6 +50,6 @@ const { about } = Astro.props;
     display: grid;
     grid-row: 3;
     justify-items: center;
-    padding-block-start: var(--about-gap);
+    padding-block-start: 1.5rem;
   }
 </style>

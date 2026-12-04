@@ -55,7 +55,7 @@ const preview = new URL(PREVIEW.path, Astro.site);
     <main>
       <Folder current={isBookmarked(page) ? page : undefined} />
       {current && (
-        <div class="page">
+        <div class="page" data-open-page>
           <PageSheet page={current}>
             <slot name="corner" slot="corner" />
             <slot />

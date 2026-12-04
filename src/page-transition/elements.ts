@@ -1,9 +1,9 @@
-export const FOLDER = ".folder";
-export const SCENE = ".scene";
-export const CV = ".folder .sheet";
-export const BOOKMARK = ".bookmark";
-export const PAGE = ".page";
-export const PAGE_TEXT = ".page-text";
+export const FOLDER = "[data-folder]";
+export const SCENE = "[data-scene]";
+export const CV = "[data-cv]";
+export const BOOKMARK = "[data-bookmark]";
+export const PAGE = "[data-open-page]";
+export const PAGE_TEXT = "[data-page-text]";
 
 export const root = document.documentElement;
 

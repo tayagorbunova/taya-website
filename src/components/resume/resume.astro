@@ -65,9 +65,7 @@ const { resume } = Astro.props;
   }
 
   .header {
-    --header-gap: 1.375rem;
-
-    gap: var(--header-gap);
+    gap: 1.375rem;
   }
 
   .contacts {
@@ -76,8 +74,6 @@ const { resume } = Astro.props;
 
   .summary {
     max-width: var(--width-text);
-    font-size: var(--text-body);
-    line-height: 1.5;
     text-wrap: pretty;
   }
 
@@ -106,10 +102,8 @@ const { resume } = Astro.props;
     }
 
     .contacts {
-      --contacts-space: -0.375rem;
-
       display: block;
-      margin-block-start: var(--contacts-space);
+      margin-block-start: -0.375rem;
     }
 
     .summary {

@@ -25,15 +25,9 @@ const { name, role, location, availability } = Astro.props;
 
 <style>
   .nameplate {
-    --name-size: 1.375rem;
-    --name-gap: 0.375rem;
-    --contacts-gap: 0.75rem;
-    --location-gap: 0.5rem;
-    --location-space: 0.6875rem 0.2125rem;
-
     display: flex;
     flex-wrap: wrap;
-    gap: var(--name-gap) var(--contacts-gap);
+    gap: 0.375rem 0.75rem;
     align-items: center;
   }
 
@@ -41,7 +35,7 @@ const { name, role, location, availability } = Astro.props;
     flex: 1 1 auto;
     min-width: 0;
     color: var(--color-text);
-    font-size: var(--name-size);
+    font-size: 1.4375rem;
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.01em;
@@ -68,22 +62,18 @@ const { name, role, location, availability } = Astro.props;
   .location {
     display: flex;
     align-items: center;
-    gap: var(--location-gap);
-    margin-block: var(--location-space);
-    font-size: var(--text-body);
+    gap: 0.5rem;
+    margin-block: 0.6875rem 0.2125rem;
     line-height: 1.4;
   }
 
   @container (width >= 42rem) {
     .nameplate {
-      --name-gap: 0.425rem;
-      --location-space: -0.25rem -0.11rem;
-
       display: grid;
       grid-template:
         "name location" auto
         "role availability" auto / minmax(0, 1fr) fit-content(65%);
-      column-gap: var(--column-gap);
+      gap: 0.425rem var(--column-gap);
       align-items: baseline;
     }
 
@@ -97,6 +87,7 @@ const { name, role, location, availability } = Astro.props;
 
     .location {
       grid-area: location;
+      margin-block: -0.25rem -0.11rem;
       align-self: center;
       justify-self: end;
     }
@@ -109,8 +100,8 @@ const { name, role, location, availability } = Astro.props;
   }
 
   @media (--wide-layout) {
-    .nameplate {
-      --name-size: 1.625rem;
+    .name {
+      font-size: 1.625rem;
     }
 
     .contacts {
@@ -120,10 +111,11 @@ const { name, role, location, availability } = Astro.props;
 
   @media print {
     .nameplate {
-      --name-size: 1.625rem;
-      --nameplate-padding: 0.3125rem;
+      padding-block-start: 0.3125rem;
+    }
 
-      padding-block-start: var(--nameplate-padding);
+    .name {
+      font-size: 1.625rem;
     }
 
     .contacts {

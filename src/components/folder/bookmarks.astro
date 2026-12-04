@@ -1,0 +1,284 @@
+---
+import { PAGES, bookmarkColors, type PageId } from "@/data/pages";
+
+type Props = {
+  current?: PageId | undefined;
+};
+
+const { current } = Astro.props;
+---
+
+<nav aria-label="Sections">
+  <ul class="tabs">
+    {PAGES.map((page) => (
+      <li style={bookmarkColors(page.id)}>
+        <a
+          class="bookmark"
+          data-bookmark
+          href={`/${page.id}`}
+          aria-current={page.id === current ? "page" : undefined}
+        >
+          <span class="label">{page.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="tails" aria-hidden="true">
+    {PAGES.map((page) => (
+      <span class="tail" style={bookmarkColors(page.id)} />
+    ))}
+  </div>
+</nav>
+
+<style>
+  .tabs {
+    --out: var(--open);
+
+    position: absolute;
+    inset: -4.5rem -1rem calc(100% - var(--bookmarks-tuck));
+    overflow: clip;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  :global(html[data-change]) .tabs {
+    view-transition-name: bookmarks;
+  }
+
+  :is(.tabs, .tails) > :nth-child(1) {
+    --n: 0;
+    --layer: 3;
+  }
+
+  :is(.tabs, .tails) > :nth-child(2) {
+    --n: 1;
+  }
+
+  .bookmark,
+  .tail {
+    position: absolute;
+    z-index: var(--layer, 1);
+    inset-inline-start: calc(1.75rem + var(--n) * 5.4375rem);
+    width: 5.125rem;
+    filter: var(--shadow-bookmark);
+  }
+
+  .bookmark {
+    --lift: 0rem;
+    --hover-lift: 0.1875rem;
+
+    inset-block-start: calc(4.5rem - var(--folder-tab));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(var(--folder-tab) + 0.75rem);
+    padding: 0 0 0.75rem;
+    border-radius: 0.1875rem 0.1875rem 0 0;
+    color: var(--ink);
+    text-decoration: none;
+    pointer-events: auto;
+    translate: 0 calc(-1 * var(--lift));
+    outline-offset: calc(var(--focus-ring-offset) / var(--scale, 1));
+  }
+
+  .bookmark:focus-visible {
+    --lift: var(--hover-lift);
+
+    outline: calc(var(--focus-ring-width) / var(--scale, 1)) solid transparent;
+  }
+
+  @media (hover: hover) {
+    .bookmark:hover {
+      --lift: var(--hover-lift);
+    }
+  }
+
+  .bookmark[aria-current] {
+    --lift: 0.375rem;
+  }
+
+  .bookmark::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--fill);
+  }
+
+  .bookmark::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--folder-tab) - 2.75rem) -0.15625rem 0;
+  }
+
+  .label {
+    font-size: 0.825rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .bookmark:focus-visible .label {
+    text-decoration: underline;
+    text-decoration-thickness: calc(1px / var(--scale, 1));
+    text-underline-offset: 0.2em;
+  }
+
+  .tails {
+    position: absolute;
+    inset: -0.125rem -1rem calc(100% - var(--bookmarks-tuck));
+    display: none;
+    overflow: clip;
+  }
+
+  :global(html[data-change]) .tails {
+    display: block;
+  }
+
+  .tail {
+    inset-block: -0.75rem;
+    background-color: var(--fill);
+  }
+
+  @media (--wide-layout) {
+    .tabs {
+      inset: 0;
+      overflow: visible;
+    }
+
+    @media (hover: none) {
+      .tabs {
+        --out: 1;
+      }
+    }
+
+    .bookmark,
+    .tail {
+      inset-block-start: calc(2.5rem + var(--n) * 2.5rem);
+      inset-inline-start: auto;
+    }
+
+    .bookmark {
+      --hover-lift: 0.375rem;
+
+      inset-inline-end: -0.5rem;
+      justify-content: flex-end;
+      width: max-content;
+      min-width: 3.625rem;
+      min-height: 2.125rem;
+      padding: 0 0.625rem 0 0;
+      border-radius: 0 0.1875rem 0.1875rem 0;
+      translate: calc(var(--out) * (100% - 0.5rem + var(--lift))) 0;
+    }
+
+    .bookmark[aria-current] {
+      --lift: 0.75rem;
+    }
+
+    :global(html[data-page]) .bookmark {
+      translate: calc(100% + 0.25rem + var(--lift)) 0;
+    }
+
+    .bookmark::before {
+      inset-inline-start: auto;
+      width: 10.625rem;
+    }
+
+    .bookmark::after {
+      inset: 0;
+    }
+
+    .label {
+      font-size: 0.6375rem;
+    }
+
+    @media (pointer: coarse) {
+      .bookmark::after {
+        inset-block: -0.1875rem;
+      }
+    }
+
+    .tails {
+      inset: 0;
+      overflow: visible;
+    }
+
+    :global(html[data-change]) .tabs {
+      clip-path: var(--folder-edge-cut);
+    }
+
+    :global(html:is([data-change="forward"], [data-change="back"])) .tabs {
+      view-transition-name: none;
+      clip-path: none;
+    }
+
+    :global(html:is([data-change="forward"], [data-change="back"])) .tails {
+      display: none;
+    }
+
+    .tail {
+      inset-block-end: auto;
+      inset-inline-end: 0;
+      width: 6rem;
+      height: 2.125rem;
+      filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tabs {
+      animation: tabs-in var(--folder-in-time) var(--folder-ease-out) both;
+    }
+
+    .bookmark {
+      transition: translate 200ms cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    @media (--wide-layout) {
+      .tabs {
+        animation: none;
+      }
+
+      :global(html:not([data-page])) .bookmark {
+        transition: translate var(--folder-speed) var(--folder-ease-spring);
+        transition-delay: calc(
+          var(--out) * var(--n) * 50ms + (1 - var(--out)) * (1 - var(--n)) * 30ms
+        );
+      }
+
+      :global(html:not([data-page])) .bookmark:is(:hover, :focus-visible) {
+        transition-delay: 0ms;
+      }
+
+      :global(html[data-change="closing"]:not([data-page])) .tail:first-child {
+        width: 10rem;
+        transform-origin: 100% 50%;
+        animation: tuck var(--move-time) var(--move-curve) both;
+      }
+    }
+
+    :global(html:is([data-change="opening"], [data-change="closing"])) .bookmark {
+      transition: translate var(--move-time) var(--move-curve);
+    }
+  }
+
+  @keyframes tabs-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes tuck {
+    from {
+      transform: scaleX(0.6);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bookmark {
+      border: 1px solid;
+    }
+  }
+</style>
