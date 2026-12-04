@@ -14,6 +14,7 @@ const { current } = Astro.props;
       <li style={bookmarkColors(page.id)}>
         <a
           class="bookmark"
+          data-bookmark
           href={`/${page.id}`}
           aria-current={page.id === current ? "page" : undefined}
         >

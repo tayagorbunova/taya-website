@@ -46,7 +46,7 @@ function areaOf({ region, country }: (typeof towns)[number]) {
 ---
 
 <div class="globe" data-globe data-route={route.map(({ town }) => town).join(" ")}>
-  <div class="ball" role="group" aria-label="Globe">
+  <div class="ball" data-ball role="group" aria-label="Globe">
     <svg
       class="still"
       viewBox={`${-RADIUS} ${-RADIUS} ${2 * RADIUS} ${2 * RADIUS}`}
@@ -72,7 +72,7 @@ function areaOf({ region, country }: (typeof towns)[number]) {
     ))}
   </div>
   <div class="side">
-    <button type="button" class="play" data-state="playing" aria-label="Pause the globe">
+    <button type="button" class="play" data-play data-state="playing" aria-label="Pause the globe">
       <svg viewBox="0 0 10 10" fill="currentcolor" aria-hidden="true">
         <path class="pause-icon" d="M2 1h2v8H2zM6 1h2v8H6z" />
         <path class="play-icon" d="M2.5 1 9 5 2.5 9z" />
@@ -80,7 +80,7 @@ function areaOf({ region, country }: (typeof towns)[number]) {
     </button>
     <ul class="stops" role="list">
       {stops.map((stop, index) => (
-        <li class="stop" data-selected={index === 0 ? "" : undefined}>
+        <li class="stop" data-stop data-selected={index === 0 ? "" : undefined}>
           <p class="area">{areaOf(stop.town)}</p>
           <p class="name">{stop.town.name}</p>
           <p class="note">{stop.text}</p>

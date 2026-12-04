@@ -17,7 +17,7 @@ function find<T extends Element>(globe: HTMLElement, selector: string) {
 }
 
 function readTowns(globe: HTMLElement) {
-  return [...globe.querySelectorAll<HTMLElement>(".dot")].map((dot): Town => ({
+  return [...globe.querySelectorAll<HTMLElement>("[data-town]")].map((dot): Town => ({
     id: dot.dataset["town"]!,
     dot,
     place: [Number(dot.dataset["lon"]), Number(dot.dataset["lat"])],
@@ -39,11 +39,11 @@ function nearestTown(towns: Town[], at: Point, reach: number) {
 }
 
 export function startGlobe(globe: HTMLElement) {
-  const ball = find<HTMLElement>(globe, ".ball");
+  const ball = find<HTMLElement>(globe, "[data-ball]");
   const canvas = find<HTMLCanvasElement>(globe, "canvas");
-  const play = find<HTMLButtonElement>(globe, ".play");
+  const play = find<HTMLButtonElement>(globe, "[data-play]");
   const towns = readTowns(globe);
-  const labels = [...globe.querySelectorAll<HTMLElement>(".stop")];
+  const labels = [...globe.querySelectorAll<HTMLElement>("[data-stop]")];
   const route = globe.dataset["route"]!.split(" ");
   const paint = createPainter(canvas);
   const motion = matchMedia("(prefers-reduced-motion: reduce)");

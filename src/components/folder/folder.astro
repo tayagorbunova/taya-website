@@ -17,9 +17,9 @@ type Props = {
 const { current } = Astro.props;
 ---
 
-<div class="frame" data-folder>
-  <div class="scene">
-    <div class="folder">
+<div class="frame" data-frame>
+  <div class="scene" data-scene>
+    <div class="folder" data-folder>
       <div class="shadow far"></div>
       <div class="shadow near"></div>
       <div class="back"></div>
@@ -37,7 +37,7 @@ const { current } = Astro.props;
         <Links />
       </div>
 
-      <div class="sheet" aria-hidden="true">
+      <div class="sheet" data-cv aria-hidden="true">
         <Cv />
       </div>
       <Image class="photo" src={polaroid} width={117} densities={[1.5, 2, 3]} priority alt="" />
@@ -65,11 +65,12 @@ const { current } = Astro.props;
 </div>
 
 <script>
+  import { SCENE } from "@/page-transition/elements";
   import { fitScene } from "./fit-scene";
 
-  const frame = document.querySelector<HTMLElement>("[data-folder]")!;
+  const frame = document.querySelector<HTMLElement>("[data-frame]")!;
 
-  fitScene(frame, frame.querySelector<HTMLElement>(".scene")!);
+  fitScene(frame, frame.querySelector<HTMLElement>(SCENE)!);
 </script>
 
 <style>
