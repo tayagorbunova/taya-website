@@ -8,7 +8,7 @@
 
 ## `stylelint.config.js`
 
-- Font sizes, margins, paddings and gaps take plain values, an exception to the shared rule. The site has no spacing or type scale, so the rule only produced one-off variables. Colours still need a variable.
+- Font sizes, margins, paddings and gaps take plain values, an exception to the shared rule. The site has no spacing scale, and only one step of its type scale is shared, so the rule only produced one-off variables. Colours still need a variable.
 
 ## `src/layouts/site.astro`
 
@@ -134,6 +134,10 @@
 ## `src/data/technology-logos.ts`
 
 - Thirteen logos: eleven are Simple Icons 16.39.0 (CC0). AngularJS is Devicon (MIT); its notice is served at `/licenses/devicon.txt`. React Aria is Adobe's own mark from react-aria.adobe.com.
+
+## `src/styles/global.css`
+
+- Reading text sizes come from a scale of ×1.125 steps from 16 px, rounded to whole pixels: 14, 16, 18, 20, 23, 26, 29 and 32 px. `--text-small` is the one step that several components share; the others are plain sizes in their components. Text drawn on the folder, its tabs and links, the sheet's bookmark title, the CV, the boarding pass and the globe title follows its drawing instead.
 
 ## `src/styles/print.css`
 

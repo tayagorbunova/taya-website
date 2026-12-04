@@ -20,8 +20,7 @@
   --color-text-resume: var(--cream-100);
   --color-surface-not-found: var(--olive-400);
   --color-text-not-found: var(--crimson-700);
-  --text-small: 0.9rem;
-  --text-label: 0.875rem;
+  --text-small: 0.875rem;
   --width-text: 40rem;
   --column-gap: 1.5rem;
   --focus-ring-width: 2px;
