@@ -16,16 +16,20 @@
 ## `src/components/folder/folder.astro`
 
 - The narrow scene is 20rem wide, 1.25rem more than the folder on each side, so the LinkedIn and GitHub tabs fit beside the folder with large text too. At 320px with normal text the folder isn't scaled.
-- While a page opens or closes, the bookmarks are a copy on top of the cover, cut at the folder's edge, and `.tails` draws their hidden ends under the cover. Without this the folder's edge jumps by 5px on phones. There the tails reach 2px past the edge, under the copy, so rounding can't open a gap; a longer reach covers the bookmarks' labels for a frame in Safari's engine.
-- On wide layouts the bookmarks are cut by their own `clip-path` while they ride, not by their view transition group's. Firefox draws nothing of a group whose `clip-path` lies wholly outside the group's box, and there the visible part is all past the box's right edge. Phones keep the cut on the group, because on the element Chrome draws its edge 1px soft during the motion.
 - The folder fades in under a page-coloured veil (`.scene::after`), not with its own `opacity`. An `opacity` animation limits what `backdrop-filter` blurs inside it: the folder's edge was crisp while it faded in and then turned soft in Safari's engine, and stayed crisp for good in desktop Chrome. Source: [backdrop root](https://drafts.csswg.org/filter-effects-2/#BackdropRoot).
 - In Firefox the cover opens flat, by 15° instead of 22°. Firefox blurs what's behind a cover turned in 3D as if it were turned too, so the photo and the note slid with the cover. The flat turn is a `scaleX` by the cosine of the angle, so the folder keeps its `perspective` and the flap stays turned in 3D. `@supports (-moz-appearance: none)` picks out Firefox, because no feature check can find a drawing bug.
-- The white paper and the bookmark tail start their animations when `data-page` changes, not when `data-change` is set. `data-change` is set a frame earlier, so they would run ahead of the sheet.
+- The white paper starts its animation when `data-page` changes, not when `data-change` is set. `data-change` is set a frame earlier, so the paper would run ahead of the sheet.
+
+## `src/components/folder/bookmarks.astro`
+
+- While a page opens or closes, the bookmarks are a copy on top of the cover, cut at the folder's edge, and `.tails` draws their hidden ends under the cover. Without this the folder's edge jumps by 5px on phones. There the tails reach 2px past the edge, under the copy, so rounding can't open a gap; a longer reach covers the bookmarks' labels for a frame in Safari's engine.
+- On wide layouts the bookmarks are cut by their own `clip-path` while they ride, not by their view transition group's. Firefox draws nothing of a group whose `clip-path` lies wholly outside the group's box, and there the visible part is all past the box's right edge. Phones keep the cut on the group, because on the element Chrome draws its edge 1px soft during the motion.
+- The first tail's tuck starts when `data-page` changes, like the white paper in `folder.astro`, so it doesn't run ahead of the sheet.
 
 ## `src/components/folder/links.astro`
 
 - The tails appear when `data-page` changes, not when `data-change` is set a frame earlier. The tabs are translucent, so until they're captured the tails would double their colour.
-- While the tabs ride, they're cut at the folder's edge by their own `clip-path`, for the same Firefox reason as the bookmarks in `folder.astro`. The cut starts with the tails.
+- While the tabs ride, they're cut at the folder's edge by their own `clip-path`, for the same Firefox reason as the bookmarks in `bookmarks.astro`. The cut starts with the tails.
 - On narrow layouts the tabs sit above the cover (`z-index` 6 over 5 in `folder.astro`), so their touch areas can reach 14px over the folder: at 320px only 19px of each tab shows.
 
 ## `src/assets/fonts/afacad.woff2`

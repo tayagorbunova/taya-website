@@ -1,13 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import BoardingPass from "./boarding-pass.astro";
+import Bookmarks from "./bookmarks.astro";
 import Cv from "./cv.astro";
 import HandwritingFirst from "./handwriting-first.svg";
 import HandwritingSecond from "./handwriting-second.svg";
 import HandwritingThird from "./handwriting-third.svg";
 import Links from "./links.astro";
 import polaroid from "./polaroid.png";
-import { PAGES, bookmarkColors, type PageId } from "@/data/pages";
+import type { PageId } from "@/data/pages";
 
 type Props = {
   current?: PageId | undefined;
@@ -28,26 +29,9 @@ const { current } = Astro.props;
         <div class="paper"></div>
       </div>
 
-      <nav aria-label="Sections">
-        <ul class="bookmarks">
-          {PAGES.map((page) => (
-            <li style={bookmarkColors(page.id)}>
-              <a
-                class="bookmark"
-                href={`/${page.id}`}
-                aria-current={page.id === current ? "page" : undefined}
-              >
-                <span class="bookmark-label">{page.label}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div class="tails" aria-hidden="true">
-          {PAGES.map((page) => (
-            <span class="tail" style={bookmarkColors(page.id)} />
-          ))}
-        </div>
-      </nav>
+      <div class="bookmarks">
+        <Bookmarks current={current} />
+      </div>
 
       <div class="links">
         <Links />
@@ -157,7 +141,6 @@ const { current } = Astro.props;
     --cv-bottom: 0.875rem;
     --cv-left: 1.25rem;
     --open: 0;
-    --bookmarks-out: var(--open);
 
     position: absolute;
     inset-inline-start: 1.25rem;
@@ -200,10 +183,6 @@ const { current } = Astro.props;
       animation: veil-out var(--folder-in-time) var(--folder-ease-out) both;
     }
 
-    .bookmarks {
-      animation: tabs-in var(--folder-in-time) var(--folder-ease-out) both;
-    }
-
     :global(html[data-page]) .folder {
       --cover-time: var(--move-time);
       --cover-curve: var(--move-curve);
@@ -227,12 +206,6 @@ const { current } = Astro.props;
   @keyframes veil-out {
     from {
       opacity: 1;
-    }
-  }
-
-  @keyframes tabs-in {
-    from {
-      opacity: 0;
     }
   }
 
@@ -270,7 +243,14 @@ const { current } = Astro.props;
     inset: -3.75rem -3.75rem -12.5rem -12.5rem;
     pointer-events: none;
 
-    clip-path: polygon(0 0, 12.5rem 0, 12.5rem 27.5rem, 100% 27.5rem, 100% 100%, 0 100%);
+    clip-path: polygon(
+      0 0,
+      12.5rem 0,
+      12.5rem calc(100% - 12.5rem),
+      100% calc(100% - 12.5rem),
+      100% 100%,
+      0 100%
+    );
   }
 
   .near {
@@ -293,10 +273,7 @@ const { current } = Astro.props;
 
     content: "";
     position: absolute;
-    inset-block-start: 3.75rem;
-    inset-inline-start: calc(12.5rem - var(--dx));
-    width: calc(var(--folder-width) + var(--dx));
-    height: calc(23.75rem + var(--dy));
+    inset: 3.75rem 3.75rem calc(12.5rem - var(--dy)) calc(12.5rem - var(--dx));
     background-color: var(--shadow-colour);
     clip-path: polygon(
       var(--dx) 0,
@@ -598,114 +575,7 @@ const { current } = Astro.props;
 
   .bookmarks {
     position: absolute;
-    inset: -4.5rem -1rem auto;
-    height: calc(4.5rem + var(--bookmarks-tuck));
-    overflow: clip;
-    list-style: none;
-    pointer-events: none;
-  }
-
-  :global(html[data-change]) .bookmarks {
-    view-transition-name: bookmarks;
-  }
-
-  :is(.bookmarks, .tails) > :nth-child(1) {
-    --n: 0;
-    --layer: 3;
-  }
-
-  :is(.bookmarks, .tails) > :nth-child(2) {
-    --n: 1;
-  }
-
-  .bookmark {
-    --lift: 0rem;
-    --hover-lift: 0.1875rem;
-
-    position: absolute;
-    z-index: var(--layer, 1);
-    inset-block-start: calc(4.5rem - var(--folder-tab));
-    inset-inline-start: calc(1.75rem + var(--n) * 5.4375rem);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 5.125rem;
-    min-height: calc(var(--folder-tab) + 0.75rem);
-    padding: 0 0 0.75rem;
-    border-radius: 0.1875rem 0.1875rem 0 0;
-    color: var(--ink);
-    text-decoration: none;
-    filter: var(--shadow-bookmark);
-    pointer-events: auto;
-    translate: 0 calc(-1 * var(--lift));
-    outline-offset: calc(var(--focus-ring-offset) / var(--scale, 1));
-  }
-
-  .bookmark:focus-visible {
-    --lift: var(--hover-lift);
-
-    outline: calc(var(--focus-ring-width) / var(--scale, 1)) solid transparent;
-  }
-
-  @media (hover: hover) {
-    .bookmark:hover {
-      --lift: var(--hover-lift);
-    }
-  }
-
-  .bookmark[aria-current] {
-    --lift: 0.375rem;
-  }
-
-  .bookmark::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
     inset: 0;
-    border-radius: inherit;
-    background-color: var(--fill);
-  }
-
-  .bookmark::after {
-    content: "";
-    position: absolute;
-    inset: calc(var(--folder-tab) - 2.75rem) -0.15625rem 0;
-  }
-
-  .bookmark-label {
-    font-size: 0.825rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .bookmark:focus-visible .bookmark-label {
-    text-decoration: underline;
-    text-decoration-thickness: calc(1px / var(--scale, 1));
-    text-underline-offset: 0.2em;
-  }
-
-  .tails {
-    position: absolute;
-    inset: -0.125rem -1rem auto;
-    display: none;
-    height: calc(0.125rem + var(--bookmarks-tuck));
-    overflow: clip;
-  }
-
-  :global(html[data-change]) .tails {
-    display: block;
-  }
-
-  .tail {
-    position: absolute;
-    z-index: var(--layer, 1);
-    inset-block: -0.75rem;
-    inset-inline-start: calc(1.75rem + var(--n) * 5.4375rem);
-    width: 5.125rem;
-    background-color: var(--fill);
-    filter: var(--shadow-bookmark);
   }
 
   .links {
@@ -721,79 +591,6 @@ const { current } = Astro.props;
   }
 
   @media (--wide-layout) {
-    .bookmarks {
-      inset: 0;
-      height: auto;
-      overflow: visible;
-      animation: none;
-    }
-
-    .bookmark {
-      --hover-lift: 0.375rem;
-
-      inset-block-start: calc(2.5rem + var(--n) * 2.5rem);
-      inset-inline: auto -0.5rem;
-      justify-content: flex-end;
-      width: max-content;
-      min-width: 3.625rem;
-      min-height: 2.125rem;
-      padding: 0 0.625rem 0 0;
-      border-radius: 0 0.1875rem 0.1875rem 0;
-      translate: calc(var(--bookmarks-out) * (100% - 0.5rem + var(--lift))) 0;
-    }
-
-    .bookmark[aria-current] {
-      --lift: 0.75rem;
-    }
-
-    @media (hover: none) {
-      .folder {
-        --bookmarks-out: 1;
-      }
-    }
-
-    :global(html[data-page]) .bookmark {
-      translate: calc(100% + 0.25rem + var(--lift)) 0;
-    }
-
-    .bookmark::before {
-      inset-inline-start: auto;
-      width: 10.625rem;
-    }
-
-    .bookmark::after {
-      inset: 0;
-    }
-
-    .bookmark-label {
-      font-size: 0.6375rem;
-    }
-
-    @media (pointer: coarse) {
-      .bookmark::after {
-        inset-block: -0.1875rem;
-      }
-    }
-
-    .tails {
-      inset: 0;
-      height: auto;
-      overflow: visible;
-    }
-
-    :global(html[data-change]) .bookmarks {
-      clip-path: var(--folder-edge-cut);
-    }
-
-    :global(html:is([data-change="forward"], [data-change="back"])) .bookmarks {
-      view-transition-name: none;
-      clip-path: none;
-    }
-
-    :global(html:is([data-change="forward"], [data-change="back"])) .tails {
-      display: none;
-    }
-
     .links {
       z-index: 1;
       inset-block-end: 0.75rem;
@@ -802,55 +599,6 @@ const { current } = Astro.props;
 
     :global(html[data-page]) .links {
       visibility: visible;
-    }
-
-    .tail {
-      inset: calc(2.5rem + var(--n) * 2.5rem) 0 auto auto;
-      width: 6rem;
-      height: 2.125rem;
-      filter: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .bookmark {
-      transition: translate 200ms cubic-bezier(0.215, 0.61, 0.355, 1);
-    }
-
-    @media (--wide-layout) {
-      :global(html:not([data-page])) .bookmark {
-        transition: translate var(--folder-speed) var(--folder-ease-spring);
-        transition-delay: calc(
-          var(--bookmarks-out) * var(--n) * 50ms + (1 - var(--bookmarks-out)) * (1 - var(--n)) *
-            30ms
-        );
-      }
-
-      :global(html:not([data-page])) .bookmark:is(:hover, :focus-visible) {
-        transition-delay: 0ms;
-      }
-
-      :global(html[data-change="closing"]:not([data-page])) .tail:first-child {
-        width: 10rem;
-        transform-origin: 100% 50%;
-        animation: tuck var(--move-time) var(--move-curve) both;
-      }
-    }
-
-    :global(html:is([data-change="opening"], [data-change="closing"])) .bookmark {
-      transition: translate var(--move-time) var(--move-curve);
-    }
-  }
-
-  @keyframes tuck {
-    from {
-      transform: scaleX(0.6);
-    }
-  }
-
-  @media (forced-colors: active) {
-    .bookmark {
-      border: 1px solid;
     }
   }
 
