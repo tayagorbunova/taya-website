@@ -208,7 +208,7 @@ function areaOf({ region, country }: (typeof towns)[number]) {
     border-radius: 50%;
     background: none;
     color: var(--color-text);
-    translate: -0.625rem 0;
+    justify-self: center;
     cursor: pointer;
   }
 
@@ -243,6 +243,7 @@ function areaOf({ region, country }: (typeof towns)[number]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     list-style: none;
+    text-align: center;
   }
 
   .stop {
@@ -290,6 +291,12 @@ function areaOf({ region, country }: (typeof towns)[number]) {
     .play {
       position: absolute;
       inset-block-end: calc(100% + var(--play-gap));
+      justify-self: start;
+      translate: -0.625rem 0;
+    }
+
+    .stops {
+      text-align: start;
     }
   }
 
